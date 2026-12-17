@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مراجعة الفيزياء – الأسبوع الأول (الفصل الأول)</title>
+<meta name="claude:search" content="Arabic physics review quiz for Egyptian Thanaweya Amma students: week 1 on chapter 1 (electric current, Ohm's law, resistance and resistor combinations). 35 multiple-choice and numeric questions with redrawn circuit diagrams and graphs, instant checking with worked explanations, a question navigator, saved progress and a final score breakdown. Right-to-left, mobile-friendly, light and dark modes.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1320;--card:#181d2e;--ink:#eef0f6;--mute:#9aa3b8;--line:#2a3148;--brand:#7a9bff;--brandink:#0f1320;--ok:#5fd3a6;--okbg:#12342a;--bad:#ff8a80;--badbg:#3b1b1b;--c1:#f0a24d;--c2:#5fd3a6;--c3:#7a9bff;--c4:#f07cd0}
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;line-height:1.75;font-size:16px}
+button{font-family:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--brand);color:var(--brandink);padding:20px 16px 26px}
+.top .in{max-width:720px;margin:auto}
+.brand{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:13px;opacity:.95}.brand b{font-size:20px;letter-spacing:.5px;font-weight:700}.top h1{margin:0;font-size:21px;font-weight:700}
+.top p{margin:2px 0 0;opacity:.9;font-size:14px}
+#app{max-width:720px;margin:-14px auto 0;padding:0 14px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}
+.note{font-size:13px;color:var(--mute);margin-top:14px;text-align:center}
+.btn{border:0;border-radius:12px;padding:11px 18px;font-size:16px;font-weight:600;cursor:pointer;background:var(--brand);color:var(--brandink)}
+.btn:disabled{background:var(--line);color:var(--mute);cursor:not-allowed}
+.btn.alt{background:transparent;color:var(--brand);border:1px solid var(--brand)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.row .btn{flex:1;min-width:110px}
+</style>
+<header class="top"><div class="in"><div class="brand"><b dir="ltr">Phyzika</b><span dir="ltr">Eng. Mostafa Ghazy</span></div><h1>مراجعة الفيزياء – الأسبوع الأول</h1><p>الصف الثالث الثانوي · الفصل الأول: التيار الكهربي وقانون أوم</p></div></header>
+<main id="app"></main>
+
+<style>
+.wk h3{margin:0 0 4px;font-size:18px}
+.wk .m{margin:0;font-size:14px;color:var(--mute)}
+.wk .pb{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:10px 0 4px}
+.wk .pb i{display:block;height:100%;background:var(--ok)}
+.wk.lock{opacity:.7}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--brand);transition:width .25s}
+.qh{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute);gap:8px}
+.lv{border-radius:20px;padding:1px 10px;border:1px solid var(--line);white-space:nowrap}
+.lv.e{color:var(--ok);border-color:var(--ok)}.lv.m{color:var(--brand);border-color:var(--brand)}.lv.h{color:var(--bad);border-color:var(--bad)}
+.lesson{font-size:13px;font-weight:700;color:var(--brand);margin-top:10px}
+.q{font-size:18px;font-weight:600;margin:6px 0 4px}
+.opt{display:block;width:100%;text-align:right;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;margin-top:8px;font-size:16px;cursor:pointer}
+.opt.sel{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 12%,var(--card))}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.no{border-color:var(--bad);background:var(--badbg)}
+.nm{width:100%;font:inherit;font-size:17px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);margin-top:10px}
+.nm:focus{outline:2px solid var(--brand);border-color:var(--brand)}
+.numrow{display:flex;gap:10px;align-items:center;margin-top:10px}
+.numrow input{flex:1;min-width:0;font:inherit;font-size:20px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);text-align:center}
+.numrow input:focus{outline:2px solid var(--brand);border-color:var(--brand)}
+.numrow .u{font-weight:700;color:var(--mute);min-width:40px}
+.fb{border-radius:12px;padding:12px 14px;margin-top:12px;font-size:15px}
+.fb.ok{background:var(--okbg);color:var(--ok)}
+.fb.no{background:var(--badbg);color:var(--bad)}
+.fb .ex{color:var(--ink);margin-top:4px}
+.fb .ex p{margin:0 0 8px}
+.tb{border-collapse:collapse;margin:10px auto;font-size:15px;direction:rtl}
+.tb td,.tb th{border:1px solid var(--line);padding:4px 16px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 0;font-size:14px;cursor:pointer}
+.chip.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.chip.no{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.chip.cur{outline:2px solid var(--brand)}
+.score{text-align:center}
+.score .big{font-size:48px;font-weight:700;color:var(--brand);line-height:1.2}
+.bd{display:grid;grid-template-columns:1fr auto;gap:2px 12px;text-align:right;margin-top:10px;font-size:15px}
+.bd b{direction:ltr}
+.rev{border-top:1px solid var(--line);padding:10px 0;font-size:15px}
+.rev b{color:var(--bad)}
+.fig{display:block;width:100%;max-width:380px;height:auto;margin:10px auto;direction:ltr;color:var(--ink)}
+.fig .w{stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fig .thin{stroke-width:1.3}.fig .dash{stroke-dasharray:4 3}
+.fig .d{fill:currentColor}
+.fig .t{fill:currentColor;font:600 12px Cairo,system-ui,sans-serif}
+.fig .tm{fill:currentColor;font:700 11px Cairo,system-ui,sans-serif}
+.fig .s{font-size:8px;baseline-shift:sub}
+.fig .c1{stroke:var(--c1)}.fig .c2{stroke:var(--c2)}.fig .c3{stroke:var(--c3)}.fig .c4{stroke:var(--c4)}
+.fig .wire2{stroke:var(--c3);stroke-width:4}
+.fig .cyl{fill:color-mix(in srgb,var(--c1) 35%,var(--card));stroke:currentColor;stroke-width:1.6}
+.fig .cylb{fill:color-mix(in srgb,var(--c3) 35%,var(--card));stroke:currentColor;stroke-width:1.6}
+</style>
+
+<script>
+/* ============ مكتبة الرسم ============ */
+const sv=(w,h,b)=>`<svg class="fig" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="رسم توضيحي للسؤال">${b}</svg>`;
+const W=(...p)=>`<polyline class="w" points="${p.join(' ')}"/>`;
+const D=(x,y)=>`<circle class="d" cx="${x}" cy="${y}" r="3"/>`;
+const T=(x,y,s,a='middle',c='t')=>`<text class="${c}" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`;
+const L=(x1,y1,x2,y2,c='w')=>`<line class="${c}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+const AR=(x1,y1,x2,y2,lab,lx=0,ly=-8)=>{const a=Math.atan2(y2-y1,x2-x1),f=(k)=>[(x2-8*Math.cos(a+k)).toFixed(1),(y2-8*Math.sin(a+k)).toFixed(1)];const p=f(.45),q=f(-.45);
+ return L(x1,y1,x2,y2,'w thin')+`<polygon class="d" points="${x2},${y2} ${p[0]},${p[1]} ${q[0]},${q[1]}"/>`+(lab?T((x1+x2)/2+lx,(y1+y2)/2+ly,lab):'')};
+const arc=(cx,cy,r,a1,a2)=>{const p=a=>[cx+r*Math.cos(a*Math.PI/180),cy-r*Math.sin(a*Math.PI/180)];const [x1,y1]=p(a1),[x2,y2]=p(a2);return `<path class="w thin" d="M${x1.toFixed(1)} ${y1.toFixed(1)} A${r} ${r} 0 0 0 ${x2.toFixed(1)} ${y2.toFixed(1)}"/>`};
+const SYM={
+ res:'<polyline class="w" points="-20,0 -15,0 -12,-6 -6,6 0,-6 6,6 12,-6 15,0 20,0"/>',
+ vres:'<polyline class="w" points="-20,0 -15,0 -12,-6 -6,6 0,-6 6,6 12,-6 15,0 20,0"/><line class="w thin" x1="-16" y1="12" x2="14" y2="-12"/><polygon class="d" points="15,-13 8,-11 13,-6"/>',
+ bat:'<line class="w" x1="-3.5" y1="-11" x2="-3.5" y2="11"/><line class="w" style="stroke-width:3.5" x1="3.5" y1="-6" x2="3.5" y2="6"/>',
+ met:'<circle class="w" r="11" style="fill:var(--card)"/>',
+ lamp:'<circle class="w" r="11" style="fill:var(--card)"/><path class="w thin" d="M-7.8 -7.8L7.8 7.8M-7.8 7.8L7.8 -7.8"/>',
+ sw:'<circle class="d" cx="-10" cy="0" r="2"/><circle class="d" cx="10" cy="0" r="2"/><line class="w" x1="-10" y1="0" x2="9" y2="-11"/>'
+};
+const HALF={res:20,vres:20,bat:4,met:11,lamp:11,sw:10};
+function C(kind,x1,y1,x2,y2,lab='',o={}){
+ const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len,mx=(x1+x2)/2,my=(y1+y2)/2,h=HALF[kind],ang=Math.atan2(dy,dx)*180/Math.PI;
+ let g=L(x1,y1,mx-ux*h,my-uy*h)+L(mx+ux*h,my+uy*h,x2,y2)+`<g transform="translate(${mx} ${my}) rotate(${ang.toFixed(2)})">${SYM[kind]}</g>`;
+ if(kind==='met')g+=T(mx,my+4,lab,'middle','tm');
+ else if(lab)g+=T(mx+(o.lx||0),my+(o.ly===undefined?-14:o.ly),lab,o.a||'middle');
+ return g;
+}
+const sub=(a,b)=>`${a}<tspan class="s">${b}</tspan>`;
+const VB=sub('V','B');
+/* ============ الأشكال ============ */
+const FIG={};
+FIG.l1q2=sv(300,150,
+ L(40,125,262,125)+L(40,125,40,12)+T(270,129,'t (s)','start')+T(40,9,'I (A)')+
+ [1,2,3,4,5].map(k=>T(40+36*k,141,k)).join('')+T(33,89,'2','end')+T(33,49,'4','end')+
+ L(40,85,220,85,'w thin dash')+L(40,45,148,45,'w thin dash')+
+ [112,148,184,220].map((x,i)=>L(x,125,x,[85,45,45,85][i],'w thin dash')).join('')+
+ W('40,85','112,85','148,45','184,45','220,85')+D(40,85));
+FIG.l1q14=sv(300,150,
+ L(40,130,272,130)+L(40,130,40,8)+T(280,134,'ℓ','start')+T(34,12,'R','end')+
+ `<line class="w c1" x1="40" y1="130" x2="150" y2="20"/><line class="w c2" x1="40" y1="130" x2="240" y2="14.5"/>`+
+ T(156,18,'x','start')+T(246,16,'y','start')+arc(40,130,60,0,30)+arc(40,130,92,30,45)+
+ T(112,124,'30°','start')+T(118,76,'15°','start'));
+FIG.l1q15=sv(300,150,
+ L(40,130,272,130)+L(40,130,40,8)+T(285,147,'1/Vol (m⁻³)','end')+T(34,12,'R (Ω)','end')+
+ `<line class="w c3" x1="40" y1="130" x2="240" y2="118"/><line class="w c2" x1="40" y1="130" x2="240" y2="92"/><line class="w c1" x1="40" y1="130" x2="240" y2="55"/><line class="w c4" x1="40" y1="130" x2="150" y2="18"/>`+
+ T(246,121,'(1)','start')+T(246,95,'(2)','start')+T(246,58,'(3)','start')+T(156,18,'(4)','start'));
+FIG.l1q18=sv(300,150,
+ L(40,130,262,130)+L(40,130,40,12)+T(270,134,'ℓ (m)','start')+T(34,10,'R (Ω)','end')+
+ L(40,130,220,38.8,'w c3')+
+ L(220,130,220,38.8,'w thin dash')+L(40,38.8,220,38.8,'w thin dash')+
+ [[100,'50'],[160,'100'],[220,'150']].map(a=>L(a[0],127,a[0],133,'w thin')+T(a[0],146,a[1])).join('')+
+ [[99.6,'8'],[69.2,'16'],[38.8,'24']].map(a=>L(37,a[0],43,a[0],'w thin')+T(33,a[0]+4,a[1],'end')).join(''));
+FIG.l1q19=(()=>{let s='';const cap=['أ','ب','ج','د'];
+ for(let i=0;i<4;i++){const o=24+i*86;
+  s+=L(o,95,o,18)+L(o,95,o+72,95)+T(o-4,15,'V','end')+T(o+74,99,'I','start')+T(o+34,114,'('+cap[i]+')');
+  s+=[`<line class="w c3" x1="${o}" y1="95" x2="${o+68}" y2="28"/>`,
+      `<path class="w c3" d="M${o} 95 C${o+30} 94 ${o+52} 85 ${o+62} 24"/>`,
+      `<line class="w c3" x1="${o}" y1="30" x2="${o+68}" y2="92"/>`,
+      `<line class="w c3" x1="${o}" y1="45" x2="${o+68}" y2="45"/>`][i];}
+ return sv(372,122,s)})();
+FIG.l1q27=sv(390,165,
+ // الدائرة 1
+ C('bat',20,25,170,25,'('+VB+')₁',{ly:-17})+W('20,25','20,115')+W('170,25','170,115')+
+ W('20,115','45,115')+W('145,115','170,115')+`<rect class="cyl" x="45" y="108" width="100" height="14" rx="3"/>`+
+ T(95,102,'r')+L(45,138,145,138,'w thin')+L(45,134,45,142,'w thin')+L(145,134,145,142,'w thin')+T(95,153,'3ℓ')+
+ // الدائرة 2
+ C('bat',215,25,365,25,'('+VB+')₂ = 2('+VB+')₁',{ly:-17})+W('215,25','215,115')+W('365,25','365,115')+
+ W('215,115','258,115')+W('322,115','365,115')+`<rect class="cyl" x="258" y="101" width="64" height="28" rx="3"/>`+
+ T(290,96,'2r')+L(258,138,322,138,'w thin')+L(258,134,258,142,'w thin')+L(322,134,322,142,'w thin')+T(290,153,'2ℓ')+
+ T(95,80,'(1)')+T(290,80,'(2)'));
+FIG.l2q5=sv(340,60,C('res',10,30,105,30,sub('R','1')+' = 3R')+C('res',125,30,220,30,sub('R','2')+' = 4R')+C('res',240,30,335,30,sub('R','3')+' = 6R'));
+FIG.l2q8=sv(300,200,
+ `<polygon class="w wire2" points="150,18 220,82 150,146 80,82" style="stroke-linejoin:round"/>`+
+ T(150,12,'b')+T(68,100,'a','end')+T(238,100,'c','start')+T(150,162,'d')+
+ T(105,42,'R','end')+T(195,42,'R','start')+T(195,126,'R','start')+T(105,126,'R','end')+
+ W('80,82','30,82','30,175')+C('bat',30,175,270,175,'',{})+W('270,175','270,82','230,82')+
+ `<polygon class="d" points="224,82 234,77 234,87"/>`+T(266,68,'زالق','middle')+D(80,82)+D(220,82));
+FIG.l2q9=sv(390,215,
+ W('105,22','105,45')+T(105,14,'A')+C('res',105,45,235,45,'40 Ω')+C('res',235,45,345,45,'20 Ω')+D(345,45)+T(360,49,'B','start')+
+ C('res',105,45,105,115,'40 Ω',{lx:-27,ly:4})+C('res',35,115,105,115,'60 Ω',{ly:22})+D(35,115)+T(26,119,'D','end')+
+ C('res',105,115,235,115,'80 Ω')+W('235,45','235,115')+C('res',235,115,235,185,'10 Ω',{lx:27,ly:4})+D(235,185)+T(235,205,'C')+
+ D(105,45)+D(105,115)+D(235,45)+D(235,115));
+FIG.l2q17=sv(360,150,
+ AR(2,80,34,80,'I',0,-8)+W('34,80','34,45','125,45')+`<rect class="cyl" x="125" y="30" width="50" height="30" rx="3"/>`+W('175,45','310,45','310,80')+
+ W('34,80','34,115','75,115')+`<rect class="cylb" x="75" y="108" width="150" height="14" rx="3"/>`+W('225,115','310,115','310,80')+
+ AR(310,80,350,80,'I',0,-8)+D(34,80)+D(310,80)+
+ T(150,24,sub('X','')+' : ℓ ، A')+T(150,142,'Y : 3ℓ ، A/3')+AR(60,38,100,38,sub('I','1'),0,-6)+AR(40,108,70,108,sub('I','2'),0,-6));
+FIG.l2q18=sv(340,115,
+ AR(2,58,22,58,'I',0,-8)+`<rect class="cyl" x="22" y="36" width="170" height="44" rx="4"/><rect class="cylb" x="192" y="45" width="98" height="26" rx="4"/>`+AR(290,58,330,58,'I',0,-8)+
+ T(22,28,'x')+T(192,28,'y')+T(290,28,'z')+T(107,62,'(xy)')+T(241,62,'(yz)')+
+ L(22,98,192,98,'w thin')+L(22,94,22,102,'w thin')+L(192,94,192,102,'w thin')+T(107,112,'2ℓ')+
+ L(192,98,290,98,'w thin')+L(290,94,290,102,'w thin')+T(241,112,'ℓ'));
+FIG.l2q22=sv(340,150,
+ AR(2,110,40,110,'',0,0)+W('40,110','40,45')+C('res',40,45,130,45,'10 Ω',{ly:22})+C('res',130,45,230,45,'20 Ω')+W('230,45','300,45')+AR(250,45,300,45,'0.2 A',0,-10)+
+ C('res',40,110,130,110,'30 Ω',{ly:22})+W('130,110','130,45')+D(40,110)+D(130,45)+
+ W('55,45','55,18')+C('met',55,18,115,18,'V')+W('115,18','115,45'));
+FIG.l2q23=sv(330,195,
+ AR(2,98,34,98,'')+T(22,88,'2 Amp')+
+ C('res',34,98,155,28,'8 Ω',{lx:-24,ly:-6})+C('res',155,28,276,98,'2 Ω',{lx:24,ly:-6})+
+ C('res',34,98,155,168,'2 Ω',{lx:-24,ly:20})+C('res',155,168,276,98,'4 Ω',{lx:24,ly:20})+
+ W('276,98','320,98')+D(34,98)+D(155,28)+D(276,98)+D(155,168)+
+ T(26,113,'A','end')+T(286,113,'B','start')+T(155,18,'D')+T(155,188,'C'));
+FIG.l2q25=sv(340,160,
+ AR(0,80,40,80,'I',0,-8)+W('40,80','40,48')+C('res',40,48,150,48,'5 Ω',{ly:22})+C('res',150,48,270,48,'10 Ω')+W('270,48','270,80')+
+ W('40,80','40,118')+C('res',40,118,270,118,'10 Ω',{ly:22})+W('270,80','270,118')+AR(270,80,320,80,'I',0,-8)+D(40,80)+D(270,80)+
+ W('55,48','55,18')+C('met',55,18,135,18,'V')+W('135,18','135,48'));
+FIG.l2q27=sv(350,170,
+ AR(0,88,40,88,'I',0,-8)+D(40,88)+W('40,88','40,45')+C('res',40,45,145,45,'2R')+C('res',145,45,290,45,'4R',{ly:22})+
+ W('40,88','40,125')+C('res',40,125,290,125,'3R',{ly:-14})+W('290,45','290,125')+D(290,88)+AR(290,88,340,88,'I',0,-8)+
+ W('168,45','168,16')+C('met',168,16,266,16,'V₁')+W('266,16','266,45')+
+ W('115,125','115,155')+C('met',115,155,215,155,'V₂')+W('215,155','215,125'));
+FIG.l2q31=sv(300,170,
+ C('bat',40,140,260,140,'20 V',{ly:22})+C('res',40,140,40,45,'10 Ω',{lx:-24,ly:4})+W('40,45','90,45')+
+ C('res',90,45,230,45,'5 Ω')+AR(100,24,140,24,'1 A',0,-6)+W('90,45','90,92')+C('res',90,92,230,92,'R',{ly:22})+W('230,92','230,45')+
+ W('230,45','260,45','260,140')+D(90,45)+D(230,45));
+FIG.l2q34=sv(340,180,
+ C('res',40,35,150,35,sub('R','1'))+T(40,28,'b','end')+T(152,28,'a','start')+C('bat',150,35,290,35,VB+' , r = 0',{ly:22})+
+ W('40,35','40,100','80,100')+AR(22,55,22,90,sub('I','1'),-12,4)+
+ C('res',80,100,250,100,'2R')+W('80,100','80,148')+C('res',80,148,250,148,'R',{ly:22})+W('250,148','250,100')+W('290,35','290,100','250,100')+
+ D(80,100)+D(250,100)+T(68,92,'x','end')+T(262,92,'y','start')+AR(92,90,126,90,sub('I','2'),0,-6)+AR(92,140,126,140,sub('I','3'),0,-6));
+FIG.l2q37=sv(330,170,
+ C('bat',40,30,290,30,VB+' = 24 V , r = 0 Ω',{ly:-14})+W('40,30','40,108')+C('res',40,108,115,108,'4 Ω',{ly:22})+
+ W('115,108','115,78')+C('sw',115,78,170,78,'K')+C('res',170,78,270,78,'12 Ω')+W('270,78','270,108')+
+ W('115,108','115,140')+C('res',115,140,215,140,'6 Ω',{ly:22})+C('met',215,140,270,140,'A')+W('270,140','270,108')+
+ W('270,108','290,108','290,30')+D(115,108)+D(270,108));
+FIG.l2q41=sv(300,195,
+ C('bat',40,45,260,45,VB+' , r = 0',{ly:22})+W('128,45','128,16')+C('met',128,16,172,16,'V₁')+W('172,16','172,45')+
+ C('met',40,45,40,140,'A')+W('260,45','260,140')+C('vres',40,140,260,140,'R',{ly:-16})+
+ W('125,140','125,172')+C('met',125,172,175,172,'V₂')+W('175,172','175,140'));
+FIG.l2q42=sv(340,195,
+ C('bat',40,45,300,45,VB+' , r = 0',{ly:22})+W('148,45','148,16')+C('met',148,16,192,16,'V₁')+W('192,16','192,45')+
+ C('sw',40,45,40,95,'K',{lx:-14,ly:4})+W('40,95','40,140')+
+ C('met',40,140,100,140,'A')+C('res',100,140,200,140,'R',{ly:-14})+C('vres',200,140,300,140,sub('R','V'),{ly:-20})+W('300,45','300,140')+
+ W('110,140','110,172')+C('met',110,172,190,172,'V₂')+W('190,172','190,140')+
+ W('210,140','210,172')+C('met',210,172,290,172,'V₃')+W('290,172','290,140'));
+FIG.l2q43=sv(300,190,
+ C('bat',40,40,260,40,VB+' , r = 0',{ly:22})+W('128,40','128,14')+C('met',128,14,172,14,'V')+W('172,14','172,40')+
+ C('met',40,40,40,85,'A')+W('40,85','40,150')+W('260,40','260,150')+
+ C('lamp',40,105,260,105,'A',{ly:-18})+C('lamp',40,150,260,150,'B',{ly:-18})+D(40,105)+D(260,105));
+FIG.l2q46=sv(300,170,
+ C('res',40,40,150,40,'12 Ω')+C('res',150,40,260,40,'63 Ω',{ly:22})+W('260,40','260,130')+C('bat',40,130,260,130,'+7.8 V , r = 0',{ly:22})+W('40,130','40,40')+
+ W('165,40','165,12')+C('met',165,12,245,12,'V')+W('245,12','245,40'));
+const TBL20='<table class="tb"><tr><th>السلك</th><th>الطول</th><th>نصف القطر</th></tr><tr><td>A</td><td>L</td><td>r</td></tr><tr><td>B</td><td>2L</td><td>2r</td></tr><tr><td>C</td><td>3L</td><td>3r</td></tr></table>';
+/* ============ الأسئلة (35) ============ */
+const LES={1:'الدرس الأول: التيار الكهربي وقانون أوم والمقاومة الكهربية',2:'الدرس الثاني: توصيل المقاومات'};
+const QS=[
+{l:1,d:'سهل',q:'التيار الكهربي خلال موصل معدني متصل بقطبي مصدر جهد عبارة عن سريان .........',o:['إلكترونات حرة من الطرف الأقل جهدًا إلى الطرف الأعلى جهدًا','إلكترونات حرة من الطرف الأعلى جهدًا إلى الطرف الأقل جهدًا','أيونات موجبة من الطرف الأقل جهدًا إلى الطرف الأعلى جهدًا','أيونات موجبة من الطرف الأعلى جهدًا إلى الطرف الأقل جهدًا'],a:0,e:'الإلكترونات سالبة الشحنة فتنجذب نحو الطرف الأعلى جهدًا، وحاملات الشحنة في الموصلات المعدنية هي الإلكترونات الحرة وليست الأيونات.'},
+{l:1,d:'متوسط',f:'l1q2',q:'يمثل الشكل العلاقة بين شدة التيار المار عبر مقطع من موصل مع الزمن. فإن كمية الكهرباء المارة عبر المقطع خلال الخمس ثوانٍ = ......... كولوم',o:['2','4','14','20'],a:2,e:'كمية الكهرباء = المساحة تحت منحنى (I – t). مستطيل القاعدة 5 × 2 = 10، ثم مثلث الصعود ½ × 1 × 2 = 1، ثم مستطيل 1 × 2 = 2، ثم مثلث الهبوط 1. المجموع = 14 C.'},
+{l:1,d:'سهل',q:'أي التغيرات التالية يؤدي إلى نقص المقاومة الكهربية لمادة موصل معدني؟',o:['توصيل الموصل ببطارية ذات ق.د.ك عالية','توصيل الموصل ببطارية ذات ق.د.ك منخفضة','زيادة درجة حرارة الموصل','نقص درجة حرارة الموصل'],a:3,e:'تزداد مقاومة الموصل المعدني بارتفاع درجة الحرارة وتقل بانخفاضها، أما ق.د.ك البطارية فلا تغيّر مقاومة الموصل.'},
+{l:1,d:'متوسط',q:'سلك قطر مقطعه 4 cm وطوله 5 m مصنوع من النحاس، له مقاومة نوعية تساوي 1.72 × 10⁻⁸ Ω.m، فإن مقاومة السلك تساوي .........',o:['6.84 × 10⁻⁵ Ω','6.84 × 10⁻⁷ Ω','1.72 × 10⁻⁶ Ω','6.35 × 10⁻⁶ Ω'],a:0,e:'A = πr² = π(2×10⁻²)² ≈ 1.2566×10⁻³ m². R = ρL/A = (1.72×10⁻⁸ × 5) / 1.2566×10⁻³ ≈ 6.84×10⁻⁵ Ω.'},
+{l:1,d:'متوسط',q:'سلك معدني من مادة معينة، طوله (L) ومساحة مقطعه (A) ومقاومته الكهربية (R). أي الاختيارات التالية يؤدي إلى الحصول على أكبر قيمة للمقاومة الكهربية دون تغيير درجة الحرارة ومادة السلك؟',o:['سحب السلك بانتظام إلى ضعف طوله الأصلي','سحب السلك بانتظام إلى ثلاثة أمثال طوله الأصلي','استبدال السلك بآخر طوله أربعة أمثال الأصلي وله نفس مساحة المقطع (A)','استبدال السلك بآخر طوله ستة أمثال الأصلي وله نفس مساحة المقطع (A)'],a:1,e:'عند السحب يبقى الحجم ثابتًا فتتناسب المقاومة مع مربع الطول: ضعف الطول ⟵ 4R، ثلاثة أمثال الطول ⟵ 9R. أما السلك البديل بطول 4L ونفس المساحة ⟵ 4R وبطول 6L ⟵ 6R. إذن أكبر مقاومة 9R.'},
+{l:1,d:'متوسط',q:'سلك معدني مقاومته 5 Ω، إذا أعيد تشكيله بحيث أصبح قطره يساوي نصف قيمته الأصلية، فإن مقاومة السلك تزداد بمقدار ......... (دون تغيير درجة الحرارة)',o:['80 Ω','20 Ω','75 Ω','15 Ω'],a:2,e:'نصف القطر ⟵ المساحة ÷ 4، والحجم ثابت ⟵ الطول × 4. R ∝ L/A ⟵ R × 16 = 80 Ω. الزيادة = 80 − 5 = 75 Ω.'},
+{l:1,d:'صعب',f:'l1q14',q:'سلكان طويلان (y ، x) من النحاس ومختلفان في السمك، ويمكن تغيير الطول المأخوذ من كل منهما. والشكل البياني المقابل يمثل العلاقة بين المقاومة (R) والطول (ℓ) المأخوذ من كل سلك، فتكون النسبة بين مساحتي مقطعي السلكين (A<sub>x</sub> / A<sub>y</sub>) هي .........',o:['1/3','3/1','1/√3','√3/1'],a:2,e:'R = (ρ/A)·ℓ فميل الخط = ρ/A، وρ واحدة لأن السلكين من النحاس. ميل الخط x = tan 45° = 1 (لأن 30° + 15° = 45°)، وميل الخط y = tan 30° = 1/√3. المساحة تتناسب عكسيًا مع الميل: A<sub>x</sub>/A<sub>y</sub> = ميل y ÷ ميل x = 1/√3.'},
+{l:1,d:'صعب',f:'l1q15',q:'يوضح الشكل البياني المقابل العلاقة بين المقاومة الكهربية (R) لعدة مجموعات من الأسلاك متساوية الطول وكل مجموعة مصنوعة من مادة مختلفة ومقلوب حجم السلك (1/Vol) في كل مجموعة، فيكون ترتيب معامل التوصيل الكهربي (σ) للمواد المصنوع منها مجموعة الأسلاك كالآتي ......... (دون تغيير درجة الحرارة)',o:['σ₁ > σ₂ > σ₃ > σ₄','σ₄ > σ₃ > σ₂ > σ₁','σ₃ > σ₁ > σ₄ > σ₂','σ₂ > σ₁ > σ₄ > σ₃'],a:0,e:'A = Vol/ℓ ⟹ R = ρℓ/A = ρℓ² × (1/Vol). الطول ثابت فميل كل خط ∝ ρ. الميل الأكبر ⟵ ρ أكبر ⟵ σ = 1/ρ أصغر. ترتيب الميل (4) > (3) > (2) > (1)، إذن σ₁ > σ₂ > σ₃ > σ₄.'},
+{l:1,d:'متوسط',f:'l1q18',q:'الشكل البياني المقابل يمثل العلاقة بين المقاومة الكهربية (R) على المحور الرأسي لمجموعة أسلاك من نفس المادة مساحة مقطع كل منها 0.1 cm² والطول (ℓ) لكل من هذه الأسلاك على المحور الأفقي. فإن المقاومة النوعية لمادة هذه الأسلاك (ρ) تساوي .........',o:['2.4 × 10⁻⁷ Ω.m','3.6 × 10⁻⁷ Ω.m','1.2 × 10⁻⁶ Ω.m','1.6 × 10⁻⁶ Ω.m'],a:3,e:'ميل الخط = R/ℓ = 24/150 = 0.16 Ω/m. المساحة A = 0.1 × 10⁻⁴ = 10⁻⁵ m². ρ = الميل × A = 0.16 × 10⁻⁵ = 1.6 × 10⁻⁶ Ω.m.'},
+{l:1,d:'سهل',f:'l1q19',q:'أيّ شكل بياني مما يلي يمثل العلاقة الصحيحة بين فرق الجهد بين طرفي مقاومة ثابتة (V) وقراءة الأميتر (I) عند ثبوت درجة الحرارة؟',o:['الشكل (أ)','الشكل (ب)','الشكل (ج)','الشكل (د)'],a:0,e:'من قانون أوم V = IR، وR ثابتة، فالعلاقة بين V وI خط مستقيم يمر بنقطة الأصل وميله = R.'},
+{l:1,d:'متوسط',q:'سلك نحاسي طوله 30 مترًا ومساحة مقطعه 2 × 10⁻⁶ m²، فرق الجهد بين طرفيه 3 فولت ومقاومته النوعية 1.79 × 10⁻⁸ Ω.m، وبالتالي فإن شدة التيار الكهربي المار خلال السلك ......... A',o:['0.805','1.240','11.17','0.089'],a:2,e:'R = ρL/A = (1.79×10⁻⁸ × 30) / (2×10⁻⁶) ≈ 0.2685 Ω. I = V/R = 3 / 0.2685 ≈ 11.17 A.'},
+{l:1,d:'سهل',q:'إذا كانت النسبة بين شدة التيار المار في موصل إلى فرق الجهد بين طرفيه = 0.5 A/V، فإن فرق الجهد بين طرفيه عندما يمر به تيار شدته 1.5 A تساوي .........',o:['6 V','3 V','1.5 V','0.75 V'],a:1,e:'I/V = 1/R = 0.5 ⟹ R = 2 Ω. إذن V = I × R = 1.5 × 2 = 3 V.'},
+{l:1,d:'صعب',f:'l1q27',q:'سلكان (1) و (2) مصنوعان من نفس المادة، وطول السلك (1) يساوي 3ℓ ونصف قطره r، بينما طول السلك (2) يساوي 2ℓ ونصف قطره 2r كما هو موضح بالشكل المقابل. فإن النسبة بين (I₁ / I₂) تساوي ......... (القوة الدافعة للبطارية في الدائرة الثانية ضعف الأولى، ومقاومة البطاريتين مهملة)',o:['12/1','1/12','3/2','1/6'],a:1,e:'R ∝ L/r². فبالوحدات النسبية: R₁ ∝ 3ℓ/r² = 3 ، R₂ ∝ 2ℓ/(4r²) = 0.5. I = V/R إذن I₁/I₂ = (V₁/V₂) × (R₂/R₁) = (1/2) × (0.5/3) = 1/12.'},
+{l:1,d:'متوسط',q:'سلك نحاسي يمر به تيار شدته 2 A عندما يكون فرق الجهد بين طرفيه 20 V، فإن مقاومته عندما يتم سحبه وزيادة طوله إلى الضعف تساوي .........',o:['5 Ω','10 Ω','20 Ω','40 Ω'],a:3,e:'R = V/I = 10 Ω. بالسحب يتضاعف الطول وتنقص المساحة للنصف (الحجم ثابت) فتزداد المقاومة 4 أمثال: 10 × 4 = 40 Ω.'},
+{l:2,d:'سهل',q:'عند توصيل مقاومتين مختلفتين معًا على التوازي، فإن المقاومة المكافئة لهما تكون .........',o:['مساوية لمجموع المقاومتين','لها قيمة متوسطة بين قيمتي المقاومتين','أقل من المقاومة الصغرى','أكبر من المقاومة الكبرى'],a:2,e:'1/R = 1/R₁ + 1/R₂ ، فالمقاومة المكافئة للتوازي دائمًا أقل من أصغر مقاومة في المجموعة.'},
+{l:2,d:'متوسط',q:'لديك مقاومتان كهربيتان، مقاومة إحداهما 3 أمثال المقاومة الأخرى، وعند توصيل المقاومتين على التوازي كانت المقاومة المكافئة لهما تساوي 3 Ω، فإن قيمة المقاومة المكافئة عند توصيلهما على التوالي تساوي .........',o:['12 Ω','8 Ω','16 Ω','4 Ω'],a:2,e:'المقاومتان R و 3R. على التوازي: (R × 3R)/(4R) = 3R/4 = 3 ⟹ R = 4 Ω والأخرى 12 Ω. على التوالي: 4 + 12 = 16 Ω.'},
+{l:2,d:'متوسط',f:'l2q5',q:'لديك ثلاث مقاومات كما بالشكل المقابل، عند توصيلها على التوازي كانت المقاومة المكافئة تساوي 4 Ω، لذلك فإن قيمة المقاومة المكافئة عند توصيلها على التوالي تساوي .........',o:['9 Ω','27 Ω','13 Ω','39 Ω'],a:3,e:'1/R<sub>eq</sub> = 1/3R + 1/4R + 1/6R = 9/12R = 3/4R ⟹ R<sub>eq</sub> = 4R/3 = 4 ⟹ R = 3 Ω. على التوالي: 3R + 4R + 6R = 13R = 39 Ω.'},
+{l:2,d:'متوسط',q:'سلك منتظم مقاومته 120 Ω قُطع إلى أطوال متساوية ووُصلت القطع معًا على التوازي فكانت المقاومة الكلية 1.2 Ω، فإن عدد القطع التي قُسِّم إليها السلك يساوي .........',o:['6','10','12','24'],a:1,e:'إذا قُسِّم السلك إلى n قطعة فمقاومة كل قطعة = 120/n، وعلى التوازي تكون المقاومة الكلية = (120/n) ÷ n = 120/n² = 1.2 ⟹ n² = 100 ⟹ n = 10.'},
+{l:2,d:'صعب',f:'l2q8',q:'سلك منتظم المقطع تم تشكيله على هيئة إطار مربع abcd، كل جانب منه مقاومته R. اتصل أحد قطبي بطارية بالنقطة a على الإطار كما بالشكل المقابل، فإن النقطة التي إذا اتصل بها القطب الآخر للبطارية يمر خلال الدائرة أقل شدة تيار هي .........',o:['a','b','c','d'],a:2,e:'أقل تيار يعني أكبر مقاومة مكافئة بين نقطتي التوصيل. بين a و c (متقابلتان): مساران متوازيان كل منهما 2R ⟹ R<sub>eq</sub> = R. بين a و b (متجاورتان): R على التوازي مع 3R ⟹ 0.75R. أما التوصيل عند النقطة a نفسها فيعطي قصرًا وأكبر تيار. إذن النقطة c.'},
+{l:2,d:'صعب',f:'l2q9',q:'وُصلت عدة مقاومات كما بالشكل. أي نقطتين مما يلي يُوصل بهما طرفا بطارية للحصول على أقل قيمة للمقاومة المكافئة؟',o:['B ، C','A ، B','C ، D','A ، D'],a:0,e:'نحسب المقاومة المكافئة لكل اختيار: (B ، C): 20 + 10 = 30 Ω. (A ، B): [40 على التوازي مع (40 + 80)] = 30 Ω ثم + 20 = 50 Ω. (C ، D): 10 + [80 على التوازي مع (40 + 40)] + 60 = 10 + 40 + 60 = 110 Ω. (A ، D): [40 على التوازي مع (40 + 80)] = 30 Ω ثم + 60 = 90 Ω. الأقل هو 30 Ω عند B و C.'},
+{l:2,d:'متوسط',f:'l2q17',q:'يوضح الشكل جزءًا من دائرة كهربية مغلقة، يحتوي على موصلين معدنيين X ، Y مصنوعين من نفس المادة، مساحة مقطعيهما A و (1/3)A على الترتيب، وطولاهما ℓ و 3ℓ. يمر بالسلك X تيارًا شدته I₁ وفي السلك Y تيارًا شدته I₂، فإن النسبة (I₁ / I₂) تساوي .........',o:['1/9','9/1','1/3','3/1'],a:1,e:'R<sub>X</sub> = ρℓ/A ، R<sub>Y</sub> = ρ(3ℓ)/(A/3) = 9ρℓ/A = 9R<sub>X</sub>. السلكان على التوازي فلهما نفس فرق الجهد، والتيار يتناسب عكسيًا مع المقاومة: I₁/I₂ = R<sub>Y</sub>/R<sub>X</sub> = 9/1.'},
+{l:2,d:'متوسط',f:'l2q18',q:'موصلان كهربيان (xy) و (yz) مصنوعان من نفس المادة وموصولان معًا كما هو موضح في الشكل. إذا كانت مساحة المقطع العرضي للموصل (xy) تساوي ثلاثة أمثال مساحة المقطع العرضي للموصل (yz)، فإن العلاقة بين فرق الجهد عبر الموصل (xy) وفرق الجهد عبر الموصل (yz) هي .........',o:['V<sub>xy</sub> = 3 V<sub>yz</sub>','V<sub>xy</sub> = 2 V<sub>yz</sub>','V<sub>xy</sub> = 1.5 V<sub>yz</sub>','V<sub>xy</sub> = 2 V<sub>yz</sub> / 3'],a:3,e:'الموصلان على التوالي فالتيار واحد، وV = IR فنسبة الجهدين = نسبة المقاومتين. R<sub>xy</sub> = ρ(2ℓ)/(3A) = (2/3)·ρℓ/A ، R<sub>yz</sub> = ρℓ/A. إذن V<sub>xy</sub> = (2/3) V<sub>yz</sub>.'},
+{l:2,d:'صعب',q:'سلك منتظم مقاومته 9 Ω قُسِّم إلى ثلاثة أجزاء متساوية Z ، Y ، X. سُحب الجزء X ليصبح طوله ضعف طوله الأصلي، وأعيد تشكيل الجزء Y ليصبح مساحة مقطعه ضعف مساحته الأصلية، بينما تُرك الجزء Z كما هو. ثم وُصل الجزءان X و Z معًا على التوازي ووُصلا مع Y على التوالي، ثم وُصلت المجموعة ببطارية قوتها الدافعة 12.6 V (مقاومتها الداخلية مهملة). فإن شدة التيار في الدائرة تساوي .........',o:['2.25 A','3.75 A','4 A','1.2 A'],a:2,e:'كل جزء = 9 ÷ 3 = 3 Ω. الجزء X: الطول × 2 والمساحة ÷ 2 (الحجم ثابت) ⟹ R<sub>X</sub> = 3 × 4 = 12 Ω. الجزء Y: المساحة × 2 والطول ÷ 2 ⟹ R<sub>Y</sub> = 3/4 = 0.75 Ω. الجزء Z = 3 Ω. X و Z على التوازي: (12 × 3)/15 = 2.4 Ω. المقاومة الكلية = 2.4 + 0.75 = 3.15 Ω. I = 12.6 / 3.15 = 4 A.'},
+{l:2,d:'صعب',tbl:TBL20,q:'يعطي الجدول المقابل بيانات الطول ونصف القطر لثلاثة أسلاك معدنية أسطوانية A و B و C من النحاس. إذا وُصلت الأسلاك الثلاثة على التوالي مع بطارية مقاومتها الداخلية مهملة، فإن .........',o:['مقاومات الأسلاك A و B و C متساوية','مقاومة السلك C تساوي نصف مقاومة السلك B','شدة التيار في السلك B تساوي ضعف شدة التيار في السلك A','فرق الجهد بين طرفي السلك A يساوي ثلاثة أمثال فرق الجهد بين طرفي السلك C'],a:3,e:'R = ρL/(πr²): R<sub>A</sub> = R ، R<sub>B</sub> = (2/4)R = R/2 ، R<sub>C</sub> = (3/9)R = R/3. على التوالي التيار واحد في الأسلاك الثلاثة، وفرق الجهد يتناسب مع المقاومة: V<sub>A</sub>/V<sub>C</sub> = R ÷ (R/3) = 3.'},
+{l:2,d:'متوسط',f:'l2q22',q:'من الشكل المقابل قراءة الفولتميتر = .........',o:['0.3 V','1.2 V','1.5 V','2 V'],a:2,e:'المقاومتان 10 Ω و 30 Ω على التوازي: R = (10 × 30)/40 = 7.5 Ω. التيار الكلي 0.2 A يمر في المقاومة 20 Ω ثم يتوزع، والفولتميتر موصل على التوازي مع المجموعة فقراءته V = 0.2 × 7.5 = 1.5 V.'},
+{l:2,d:'صعب',f:'l2q23',q:'من الشكل المقابل، فرق الجهد بين النقطتين C و D يساوي .........',o:['6 V','7.5 V','1.25 V','3.5 V'],a:3,e:'الفرع A–D–B: 8 + 2 = 10 Ω، والفرع A–C–B: 2 + 4 = 6 Ω. التيار 2 A يتوزع عكسيًا مع المقاومة: I<sub>ADB</sub> = 2 × 6/16 = 0.75 A ، I<sub>ACB</sub> = 1.25 A. V<sub>AD</sub> = 0.75 × 8 = 6 V ، V<sub>AC</sub> = 1.25 × 2 = 2.5 V. إذن V<sub>CD</sub> = 6 − 2.5 = 3.5 V.'},
+{l:2,d:'متوسط',f:'l2q25',q:'في الشكل، إذا كانت قراءة الفولتميتر 20 فولت فإن شدة التيار الكلي (I) يساوي .........',o:['5 A','10 A','15 A','20 A'],a:1,e:'الفولتميتر موصل على المقاومة 5 Ω فقط: I في الفرع العلوي = 20/5 = 4 A. مقاومة الفرع العلوي = 5 + 10 = 15 Ω فجهده = 4 × 15 = 60 V. الفرع السفلي 10 Ω له نفس الجهد: I = 60/10 = 6 A. التيار الكلي = 4 + 6 = 10 A.'},
+{l:2,d:'متوسط',f:'l2q27',q:'الشكل المقابل يمثل جزءًا من دائرة كهربية مغلقة. باستخدام البيانات الموضحة على الشكل، فإن النسبة بين (قراءة الفولتميتر V₁ / قراءة الفولتميتر V₂) تساوي .........',o:['1/2','1/1','3/4','2/3'],a:3,e:'الفرعان على التوازي فلهما نفس فرق الجهد V. الفولتميتر V₂ موصل على المقاومة 3R وهي الفرع السفلي كله فقراءته V. الفرع العلوي مقاومته 2R + 4R = 6R فتيّاره V/6R، وقراءة V₁ على 4R = (V/6R) × 4R = 2V/3. إذن V₁/V₂ = 2/3.'},
+{l:2,d:'متوسط',f:'l2q31',q:'في الدائرة الكهربية المقابلة (البطارية مقاومتها الداخلية مهملة) قيمة المقاومة R تساوي .........',o:['5 Ω','10 Ω','15 Ω','20 Ω'],a:1,e:'فرق الجهد على المقاومة 5 Ω = 1 × 5 = 5 V وهو نفسه فرق الجهد على R. جهد المقاومة 10 Ω = 20 − 5 = 15 V فالتيار الكلي = 15/10 = 1.5 A، وتيار R = 1.5 − 1 = 0.5 A. إذن R = 5 / 0.5 = 10 Ω.'},
+{l:2,d:'صعب',f:'l2q34',q:'في الشكل، إذا كان فرق الجهد بين (x , y) يساوي V، وكان فرق الجهد بين (a , b) يساوي 6V (أي ستة أمثاله)، فأيٌّ من القيم الآتية يمكن أن تمثل R<sub>1</sub> و R على الترتيب؟ (البطارية مقاومتها الداخلية مهملة)',o:['R₁ = 24 Ω ، R = 8 Ω','R₁ = 12 Ω ، R = 3 Ω','R₁ = 6 Ω ، R = 2 Ω','R₁ = 3 Ω ، R = 12 Ω'],a:1,e:'2R و R على التوازي بين x و y: R<sub>xy</sub> = (2R × R)/(3R) = 2R/3. التيار الكلي I₁ يمر في R₁ ثم في هذه المجموعة: V<sub>ab</sub> = I₁R₁ = 6 × V<sub>xy</sub> = 6 × I₁(2R/3) = 4I₁R ⟹ R₁ = 4R. الاختيار الوحيد الذي تحقق فيه R₁ = 4R هو R₁ = 12 Ω ، R = 3 Ω.'},
+{l:2,d:'متوسط',f:'l2q37',q:'في الشكل المقابل: النسبة بين قراءة الأميتر قبل وبعد فتح المفتاح K تساوي .........',o:['6/5','5/6','4/5','5/4'],a:1,e:'قبل الفتح (K مغلق): 12 Ω و 6 Ω على التوازي = 4 Ω، المقاومة الكلية = 4 + 4 = 8 Ω ⟹ I = 24/8 = 3 A، وجهد المجموعة = 3 × 4 = 12 V ⟹ قراءة الأميتر = 12/6 = 2 A. بعد الفتح: المقاومة الكلية = 4 + 6 = 10 Ω ⟹ قراءة الأميتر = 24/10 = 2.4 A. النسبة = 2 / 2.4 = 5/6.'},
+{l:2,d:'سهل',f:'l2q41',q:'الشكل المقابل دائرة كهربية، عند زيادة قيمة المقاومة (R) فإن قراءة V₁ ......... وقراءة V₂ .........',o:['V₁ لا تتغير ، V₂ لا تتغير','V₁ تزداد ، V₂ تزداد','V₁ تزداد ، V₂ لا تتغير','V₁ لا تتغير ، V₂ تزداد'],a:0,e:'مقاومة البطارية الداخلية مهملة (r = 0) فيبقى فرق الجهد بين طرفيها ثابتًا = V<sub>B</sub>. الفولتميتر V₁ يقيس جهد البطارية، والفولتميتر V₂ موصل على المقاومة R وهي المقاومة الوحيدة في الدائرة فتساوي قراءته V<sub>B</sub> أيضًا. الذي يتغير هو التيار فقط.'},
+{l:2,d:'متوسط',f:'l2q42',q:'في الدائرة الكهربية المغلقة الموضحة، عند نقص القيمة المأخوذة من المقاومة المتغيرة (R<sub>V</sub>) فإن .........',o:['قراءة A تزيد ، V₁ ثابتة ، V₂ تزيد ، V₃ تقل','قراءة A تزيد ، V₁ ثابتة ، V₂ تقل ، V₃ تزيد','قراءة A تقل ، V₁ ثابتة ، V₂ تقل ، V₃ تزيد','قراءة A تزيد ، V₁ تزيد ، V₂ تزيد ، V₃ تقل'],a:0,e:'بنقص R<sub>V</sub> تقل المقاومة الكلية فيزيد التيار (قراءة A تزيد). المقاومة الداخلية مهملة فجهد البطارية ثابت: V₁ = V<sub>B</sub>. V₂ = I·R تزيد، وV₃ = V<sub>B</sub> − V₂ تقل.'},
+{l:2,d:'سهل',f:'l2q43',q:'في الدائرة الكهربية الموضحة، مصباحان A ، B متماثلان ومتصلان معًا على التوازي، إذا تم توصيل مصباح آخر مماثل لهما على التوازي معهما فإن قراءة الأميتر (A) ......... وقراءة الفولتميتر (V) .........',o:['تقل – تزداد','تزداد – تقل','تزداد – لا تتأثر','تقل – لا تتأثر'],a:2,e:'إضافة مصباح على التوازي تقلل المقاومة المكافئة فيزداد التيار الكلي الذي يقيسه الأميتر. والمقاومة الداخلية للبطارية مهملة فيبقى فرق الجهد (قراءة الفولتميتر) ثابتًا.'},
+{l:2,d:'صعب',f:'l2q46',t:'num',ans:18,tol:0.01,u:'Ω',q:'في الدائرة الموضحة، إذا تم توصيل الفولتميتر على التوازي مع المقاومة 63 Ω تصبح قراءة الفولتميتر 4.2 V. احسب مقاومة الفولتميتر (بالأوم).',e:'مع الفولتميتر: جهد المقاومة 12 Ω = 7.8 − 4.2 = 3.6 V ⟹ التيار الكلي I = 3.6/12 = 0.3 A. تيار المقاومة 63 Ω = 4.2/63 ≈ 0.0667 A. تيار الفولتميتر = 0.3 − 0.0667 = 0.2333 A. إذن R<sub>V</sub> = 4.2 / 0.2333 = 18 Ω.'}
+];
+QS.forEach((q,i)=>{q.i=i;q.lv=q.d==='سهل'?'e':q.d==='متوسط'?'m':'h'});
+</script>
+
+<script>
+/* ============ المحرك ============ */
+const $=s=>document.querySelector(s),app=$('#app'),KEY='phys-w1-v1',N=QS.length;
+let st={cur:0,ans:{},ord:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.ans)st=s}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const AD='٠١٢٣٤٥٦٧٨٩';
+const parseNum=s=>Number(s.replace(/[٠-٩]/g,d=>AD.indexOf(d)).replace(/[٫,]/g,'.').replace(/\s/g,''));
+const done=()=>Object.keys(st.ans).length, right=()=>Object.values(st.ans).filter(a=>a.ok).length;
+const RUN=/[A-Za-z0-9ΩσρπμℓΔ°√][A-Za-z0-9ΩσρπμℓΔ°√²³⁻⁰¹⁴⁵⁶⁷⁸⁹×÷=+−\-\/().,:₀-₉·%>⟹⟵\u0001 ]*[A-Za-z0-9ΩσρπμℓΔ°√)²³⁻⁰¹⁴⁵⁶⁷⁸⁹%\u0002]|[A-Za-z0-9ΩσρπμℓΔ°√]/g;
+const bx=s=>s.replace(/<sub>(.*?)<\/sub>/g,'\u0001$1\u0002').replace(/[^\u0600-\u06FF]+/g,m=>{let a=m.match(/^[\s:،.؟=⟹⟵]*/)[0];let z=m.slice(a.length).match(/[\s:،.؟=⟹⟵]*$/)[0];{const c0=m.slice(a.length,m.length-z.length);const o=(c0.match(/\(/g)||[]).length,k=(c0.match(/\)/g)||[]).length;if(o>k&&c0.endsWith('('))z='('+z;if(k>o&&c0.startsWith(')'))a=a+')'}const c=m.slice(a.length,m.length-z.length);return /[A-Za-z0-9\u0001]/.test(c)?a+'<bdi dir="ltr">'+c+'</bdi>'+z:m}).replace(/\u0001/g,'<sub>').replace(/\u0002/g,'</sub>');
+const bi=s=>s.replace(/<sub>(.*?)<\/sub>/g,'\u0001$1\u0002').replace(RUN,m=>'<bdi dir="ltr">'+m+'</bdi>').replace(/\u0001/g,'<sub>').replace(/\u0002/g,'</sub>');
+const SHEET='https://script.google.com/macros/s/AKfycbyBQ14FgzLeAtdday3Bp1ezUkgTf0tER8yVH0WmqKvoYHVDwc7mx5n-4aEBU_Q4orD2lw/exec';
+let sendMsg='';
+function send(){
+  const by=f=>{const m={};QS.forEach(q=>{const k=f(q);m[k]=m[k]||{t:0,r:0};m[k].t++;if(st.ans[q.i]&&st.ans[q.i].ok)m[k].r++});return m};
+  const bl=by(q=>q.l),bd=by(q=>q.d);
+  const detail=QS.map(q=>{const a=st.ans[q.i];if(!a)return (q.i+1)+': لم يُحل';const t=q.t==='num'?a.val:String(q.o[a.pick]).replace(/<[^>]+>/g,'').slice(0,40);return (q.i+1)+': '+(a.ok?'صح':'غلط')+' ('+t+')'}).join(' | ');
+  const d={week:1,name:st.name||'',score:right(),total:N,easy:bd['سهل'].r+'/'+bd['سهل'].t,med:bd['متوسط'].r+'/'+bd['متوسط'].t,hard:bd['صعب'].r+'/'+bd['صعب'].t,l1:bl[1].r+'/'+bl[1].t,l2:bl[2].r+'/'+bl[2].t,detail};
+  sendMsg='جارٍ إرسال نتيجتك للمدرس...';const el=$('#snd');if(el)el.textContent=sendMsg;
+  return fetch(SHEET,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(()=>{st.sent=1;save();sendMsg='تم إرسال نتيجتك للمدرس ✅'}).catch(()=>{sendMsg='تعذر الإرسال. تأكد من الإنترنت ثم اضغط إعادة الإرسال.'}).then(()=>{const e=$('#snd');if(e)e.textContent=sendMsg;const b=$('#resend');if(b)b.style.display=st.sent?'none':''});
+}
+let pick=null,navOpen=false,confirmReset=false;
+
+function home(){
+  const dn=done(),rt=right();
+  app.innerHTML=`<article class="card wk"><div style="font-size:12px;color:var(--brand);font-weight:700">الأسبوع 1</div>
+  <h3>الفصل الأول – الدرسان الأول والثاني</h3>
+  <p class="m">${N} سؤالًا (7 سهل · 18 متوسط · 10 صعب) · قانون أوم والمقاومة، وتوصيل المقاومات</p>
+  <div class="pb"><i style="width:${dn/N*100}%"></i></div>
+  <p class="m">${dn?`حللت ${dn} من ${N} · الصحيحة ${rt}`:'لم تبدأ بعد'}</p>
+  <input class="nm" id="nm" placeholder="اكتب اسمك الثلاثي" maxlength="60" autocomplete="name" value="${(st.name||'').replace(/"/g,'&quot;')}">
+  <div class="row"><button class="btn" id="go">${dn?(dn>=N?'عرض النتيجة':'أكمل من حيث توقفت'):'ابدأ الحل'}</button>
+  ${dn?`<button class="btn alt" id="rs">${confirmReset?'تأكيد مسح الإجابات؟':'إعادة من الأول'}</button>`:''}</div></article>
+  <article class="card wk lock"><div style="font-size:12px;color:var(--mute);font-weight:700">الأسبوع 2</div><h3>الدرسان الثالث والرابع</h3><p class="m">يُنشر قريبًا</p></article>
+  <p class="note">تُحفظ إجاباتك وتقدمك على هذا الجهاز، وعند إنهاء كل الأسئلة تُرسل نتيجتك لمدرسك.</p>`;
+  const nm=$('#nm'),go0=$('#go');const chk=()=>{st.name=nm.value.trim();save();go0.disabled=st.name.length<3};nm.oninput=chk;chk();
+  $('#go').onclick=()=>{if(dn>=N)return result();let i=st.cur;if(st.ans[i]){i=0;while(st.ans[i]&&i<N-1)i++}show(i)};
+  const rs=$('#rs');if(rs)rs.onclick=()=>{if(!confirmReset){confirmReset=true;home();return}st={cur:0,ans:{},ord:{},name:st.name};save();confirmReset=false;home()};
+  window.scrollTo(0,0);
+}
+
+function show(i){
+  st.cur=i;save();pick=null;
+  const q=QS[i],a=st.ans[i],num=q.t==='num';
+  if(!num&&!st.ord[i]){st.ord[i]=shuffle(q.o.map((_,k)=>k));save()}
+  const opts=num?`<div class="numrow"><input id="num" type="text" inputmode="decimal" dir="ltr" placeholder="اكتب الإجابة" ${a?'disabled value="'+a.val+'"':''}><span class="u" dir="ltr">${q.u}</span></div>`
+   :st.ord[i].map(k=>{let c='opt';if(a){if(k===q.a)c+=' ok';else if(k===a.pick)c+=' no'}return `<button class="${c}" data-k="${k}" ${a?'disabled':''}>${bi(q.o[k])}</button>`}).join('');
+  let fb='';
+  if(a){const right=num?`<bdi dir="ltr">${q.ans} ${q.u}</bdi>`:bi(q.o[q.a]);
+    fb=`<div class="fb ${a.ok?'ok':'no'}"><b>${a.ok?'إجابة صحيحة 👏':'إجابة غير صحيحة'}</b>${a.ok?'':`<div>الإجابة الصحيحة: ${right}</div>`}<div class="ex">${q.e.split(/\.\s+/).map(x=>x.trim()).filter(Boolean).map(x=>`<p>${bx(x.replace(/\.$/,'')+'.')}</p>`).join('')}</div></div>`}
+  const last=i===N-1;
+  app.innerHTML=`<div class="card"><div class="qh"><span>سؤال ${i+1} من ${N}</span><span class="lv ${q.lv}">${q.d}</span></div>
+  <div class="bar"><i style="width:${(i+(a?1:0))/N*100}%"></i></div>
+  <div class="lesson">${LES[q.l]}</div>
+  <div class="q">${bi(q.q)}</div>${q.tbl||''}${q.f?FIG[q.f]:''}
+  <div id="inp">${opts}</div><div id="fb">${fb}</div>
+  <div class="row"><button class="btn alt" id="pv" ${i?'':'disabled'}>السابق</button>
+  <button class="btn" id="go" ${a?'':'disabled'}>${a?(last?'عرض النتيجة':'التالي'):'تحقق'}</button></div>
+  <div class="row"><button class="btn alt" id="nv">${navOpen?'إخفاء قائمة الأسئلة':'قائمة الأسئلة'}</button><button class="btn alt" id="hm">الرئيسية</button></div>
+  ${navOpen?`<div class="grid">${QS.map(x=>`<button class="chip ${st.ans[x.i]?(st.ans[x.i].ok?'ok':'no'):''} ${x.i===i?'cur':''}" data-j="${x.i}">${x.i+1}</button>`).join('')}</div>`:''}</div>`;
+  const go=$('#go');
+  if(!num&&!a)app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{app.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pick=+b.dataset.k;go.disabled=false});
+  if(num&&!a){const inp=$('#num');inp.oninput=()=>{go.disabled=!inp.value.trim()||isNaN(parseNum(inp.value))};inp.onkeydown=e=>{if(e.key==='Enter'&&!go.disabled)go.click()}}
+  go.onclick=()=>{if(a){last?result():show(i+1);return}
+    let ok,rec;
+    if(num){const v=$('#num').value,x=parseNum(v);ok=Math.abs(x-q.ans)<=Math.abs(q.ans)*q.tol+1e-9;rec={val:v,ok}}
+    else{ok=pick===q.a;rec={pick,ok}}
+    st.ans[i]=rec;save();show(i)};
+  $('#pv').onclick=()=>show(i-1);
+  $('#hm').onclick=()=>{navOpen=false;home()};
+  $('#nv').onclick=()=>{navOpen=!navOpen;show(i)};
+  app.querySelectorAll('.chip').forEach(c=>c.onclick=()=>show(+c.dataset.j));
+  if(a)$('#fb').scrollIntoView({block:'nearest'});
+}
+
+function result(){
+  const dn=done(),rt=right(),p=Math.round(rt/N*100);
+  const by=(f)=>{const m={};QS.forEach(q=>{const k=f(q);m[k]=m[k]||{t:0,r:0};m[k].t++;if(st.ans[q.i]&&st.ans[q.i].ok)m[k].r++});return m};
+  const bl=by(q=>q.l),bd=by(q=>q.d);
+  const msg=p>=90?'ممتاز! مستواك رائع':p>=70?'جيد جدا، راجع الأخطاء وستصل للمستوى الأعلى':p>=50?'مقبول، راجع الشرح جيدا وأعد المحاولة':'تحتاج مراجعة الدرسين ثم حاول مرة أخرى';
+  const wrong=QS.filter(q=>st.ans[q.i]&&!st.ans[q.i].ok),skipped=N-dn;
+  app.innerHTML=`<div class="card score"><div>نتيجتك في الأسبوع الأول</div><div class="big" dir="ltr">${rt} / ${N}</div><div>${p}% – ${msg}</div>
+  ${skipped?`<div class="note">لم تحل ${skipped} سؤالًا بعد.</div>`:''}
+  <div class="bd"><span>الدرس الأول</span><b>${bl[1].r} / ${bl[1].t}</b><span>الدرس الثاني</span><b>${bl[2].r} / ${bl[2].t}</b>
+  <span>الأسئلة السهلة</span><b>${bd['سهل'].r} / ${bd['سهل'].t}</b><span>الأسئلة المتوسطة</span><b>${bd['متوسط'].r} / ${bd['متوسط'].t}</b><span>الأسئلة الصعبة</span><b>${bd['صعب'].r} / ${bd['صعب'].t}</b></div>
+  ${skipped?'':`<div class="note" id="snd">${st.sent?'تم إرسال نتيجتك للمدرس ✅':''}</div><div class="row"><button class="btn alt" id="resend" style="${st.sent?'display:none':''}">إعادة الإرسال</button></div>`}
+  <div class="row"><button class="btn alt" id="hm">الرئيسية</button>${skipped?'<button class="btn" id="rest">حل المتبقي</button>':''}</div></div>
+  ${wrong.length?`<div class="card"><b>أسئلة تحتاج مراجعة (${wrong.length})</b>${wrong.map(q=>`<div class="rev"><div>سؤال ${q.i+1}: ${bi(q.q)}</div>${q.f?FIG[q.f]:''}<div style="margin-top:6px">${bi(q.e)}</div><button class="btn alt" style="margin-top:8px;padding:6px 14px;font-size:14px" data-j="${q.i}">افتح السؤال</button></div>`).join('')}</div>`:''}`;
+  $('#hm').onclick=home;
+  if(!skipped){const rb=$('#resend');if(rb)rb.onclick=send;if(!st.sent)send()}
+  const r=$('#rest');if(r)r.onclick=()=>{let i=0;while(st.ans[i]&&i<N-1)i++;show(i)};
+  app.querySelectorAll('button[data-j]').forEach(b=>b.onclick=()=>show(+b.dataset.j));
+  window.scrollTo(0,0);
+}
+home();
+</script>
+</body>
+</html>
