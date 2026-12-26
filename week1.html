@@ -23,7 +23,7 @@ button{font-family:inherit}
 .top p{margin:2px 0 0;opacity:.9;font-size:14px}
 #app{max-width:720px;margin:-14px auto 0;padding:0 14px 40px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}
-.note{font-size:13px;color:var(--mute);margin-top:14px;text-align:center}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.25;font-size:.95em}.fr>span{padding:0 4px}.fr>span:first-child{border-bottom:1.5px solid currentColor}.note{font-size:13px;color:var(--mute);margin-top:14px;text-align:center}
 .btn{border:0;border-radius:12px;padding:11px 18px;font-size:16px;font-weight:600;cursor:pointer;background:var(--brand);color:var(--brandink)}
 .btn:disabled{background:var(--line);color:var(--mute);cursor:not-allowed}
 .btn.alt{background:transparent;color:var(--brand);border:1px solid var(--brand)}
@@ -281,9 +281,14 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 const AD='٠١٢٣٤٥٦٧٨٩';
 const parseNum=s=>Number(s.replace(/[٠-٩]/g,d=>AD.indexOf(d)).replace(/[٫,]/g,'.').replace(/\s/g,''));
 const done=()=>Object.keys(st.ans).length, right=()=>Object.values(st.ans).filter(a=>a.ok).length;
-const RUN=/[A-Za-z0-9ΩσρπμℓΔ°√][A-Za-z0-9ΩσρπμℓΔ°√²³⁻⁰¹⁴⁵⁶⁷⁸⁹×÷=+−\-\/().,:₀-₉·%>⟹⟵\u0001 ]*[A-Za-z0-9ΩσρπμℓΔ°√)²³⁻⁰¹⁴⁵⁶⁷⁸⁹%\u0002]|[A-Za-z0-9ΩσρπμℓΔ°√]/g;
-const bx=s=>s.replace(/<sub>(.*?)<\/sub>/g,'\u0001$1\u0002').replace(/[^\u0600-\u06FF]+/g,m=>{let a=m.match(/^[\s:،.؟=⟹⟵]*/)[0];let z=m.slice(a.length).match(/[\s:،.؟=⟹⟵]*$/)[0];{const c0=m.slice(a.length,m.length-z.length);const o=(c0.match(/\(/g)||[]).length,k=(c0.match(/\)/g)||[]).length;if(o>k&&c0.endsWith('('))z='('+z;if(k>o&&c0.startsWith(')'))a=a+')'}const c=m.slice(a.length,m.length-z.length);return /[A-Za-z0-9\u0001]/.test(c)?a+'<bdi dir="ltr">'+c+'</bdi>'+z:m}).replace(/\u0001/g,'<sub>').replace(/\u0002/g,'</sub>');
-const bi=s=>s.replace(/<sub>(.*?)<\/sub>/g,'\u0001$1\u0002').replace(RUN,m=>'<bdi dir="ltr">'+m+'</bdi>').replace(/\u0001/g,'<sub>').replace(/\u0002/g,'</sub>');
+const RUN=/[(A-Za-z0-9ΩσρπμℓΔ°√][A-Za-z0-9ΩσρπμℓΔ°√²³⁻⁰¹⁴⁵⁶⁷⁸⁹×÷=+−\-\/().,:₀-₉·%>⟹⟵\u0001\u0002 ]*[A-Za-z0-9ΩσρπμℓΔ°√)²³⁻⁰¹⁴⁵⁶⁷⁸⁹%\u0002]|[A-Za-z0-9ΩσρπμℓΔ°√]/g;
+const bx0=s=>s.replace(/<sub>(.*?)<\/sub>/g,'\u0001$1\u0002').replace(/[^\u0600-\u06FF]+/g,m=>{let a=m.match(/^[\s:،.؟=⟹⟵]*/)[0];let z=m.slice(a.length).match(/[\s:،.؟=⟹⟵]*$/)[0];{const c0=m.slice(a.length,m.length-z.length);const o=(c0.match(/\(/g)||[]).length,k=(c0.match(/\)/g)||[]).length;if(o>k&&c0.endsWith('('))z='('+z;if(k>o&&c0.startsWith(')'))a=a+')'}const c=m.slice(a.length,m.length-z.length);return /[A-Za-z0-9\u0001]/.test(c)?a+'<bdi dir="ltr">'+c+'</bdi>'+z:m}).replace(/\u0001/g,'<sub>').replace(/\u0002/g,'</sub>');
+const bi0=s=>s.replace(/<sub>(.*?)<\/sub>/g,'\u0001$1\u0002').replace(RUN,m=>'<bdi dir="ltr">'+m+'</bdi>').replace(/\u0001/g,'<sub>').replace(/\u0002/g,'</sub>');
+
+const FRA="(?:\\([^()]*(?:\\([^()]*\\)[^()]*)*\\)|[A-Za-z0-9ΩσρπμℓΔ°√²³⁻⁰¹⁴⁵⁶⁷⁸⁹·₀-₉]|\\.(?=\\d)|\\u0001[^\\u0002]*\\u0002)+";
+const FRR=new RegExp("("+FRA+")\\s*\\/\\s*("+FRA+")","g");
+const frac=h=>h.replace(/<bdi dir="ltr">([\s\S]*?)<\/bdi>/g,(m,c)=>'<bdi dir="ltr">'+c.replace(/<sub>(.*?)<\/sub>/g,'\u0001$1\u0002').replace(FRR,(x,n,d)=>{const t=s=>s.replace(/^\((.*)\)$/,(a,b)=>/^[^()]*(\([^()]*\)[^()]*)*$/.test(b)?b:a);return '<span class="fr"><span>'+t(n)+'</span><span>'+t(d)+'</span></span>'}).replace(/\u0001/g,'<sub>').replace(/\u0002/g,'</sub>')+'</bdi>');
+const bx=s=>frac(bx0(s)),bi=s=>frac(bi0(s));
 const SHEET='https://script.google.com/macros/s/AKfycbyBQ14FgzLeAtdday3Bp1ezUkgTf0tER8yVH0WmqKvoYHVDwc7mx5n-4aEBU_Q4orD2lw/exec';
 let sendMsg='';
 function send(){
