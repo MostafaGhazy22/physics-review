@@ -34,7 +34,8 @@ const WEEKS=[
  {n:2,file:'week2.html',t:'الفصل الأول – الدرسان الثالث والرابع',d:'35 سؤالًا · قانون أوم للدائرة المغلقة والقدرة الكهربية، وقانونا كيرشوف'},
  {n:1,file:'week1.html',t:'الفصل الأول – الدرسان الأول والثاني',d:'35 سؤالًا · قانون أوم والمقاومة، وتوصيل المقاومات'}
 ];
-document.getElementById('list').innerHTML=WEEKS.map(w=>`<a class="card" href="${w.file}"><div class="w">الأسبوع ${w.n}</div><h3>${w.t}</h3><div class="m">${w.d}</div><span class="go">ابدأ</span></a>`).join('');
+const stat=w=>{try{const s=JSON.parse(localStorage.getItem('phys-w'+w.n+'-v1')||'null');if(!s||!s.ans)return null;const a=Object.values(s.ans);const d=a.length,r=a.filter(x=>x.ok).length;return{d,r}}catch(e){return null}};
+document.getElementById('list').innerHTML=WEEKS.map(w=>{const t=stat(w),N=35;const p=t?`<div class="pbar"><i style="width:${t.d/N*100}%"></i></div><div class="m">${t.d>=N?'✅ خلّصت · نتيجتك '+t.r+' / '+N:'بدأت · حللت '+t.d+' من '+N}</div>`:'';return `<a class="card" href="${w.file}"><div class="w">الأسبوع ${w.n}</div><h3>${w.t}</h3><div class="m">${w.d}</div>${p}<span class="go">${t?(t.d>=N?'عرض النتيجة':'أكمل'):'ابدأ'}</span></a>`}).join('');
 </script>
 <style id="phz">
 :root{--bg:#050811;--card:#0b1122;--ink:#e8f1ff;--mute:#8d9bb8;--line:#1b2845;--brand:#00f0ff;--brandink:#031018;--pink:#ff2e93;--ok:#34e0a1;--okbg:#062a21;--bad:#ff5c7a;--badbg:#2b0d19;--c1:#ffb454;--c2:#34e0a1;--c3:#00f0ff;--c4:#ff2e93}
@@ -73,6 +74,7 @@ a.card:hover{border-color:rgba(0,240,255,.55);box-shadow:inset 0 1px 0 rgba(0,24
 .fig .cyl{fill:rgba(0,240,255,.12)}
 
 .brand .logo{height:34px;width:auto;display:block}.brand b{display:none}
+.pbar{height:6px;background:#101a33;border-radius:6px;overflow:hidden;margin:10px 0 4px}.pbar i{display:block;height:100%;background:linear-gradient(90deg,#00f0ff,#34e0a1)}
 </style>
 </body>
 </html>
