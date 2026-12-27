@@ -14,7 +14,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,
 button{font-family:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJQSFlaSUtBIExvZ28iPgogIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMwNTA4MTEiLz4KICA8cGF0aCBkPSJNIDMuNSAxOS4yIEMgNi4yIDE5LjggOC4yIDUuNCAxMi4wIDUuMCBDIDE0LjAgNC44IDE1LjEgNy42IDE1LjggMTEuNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRjVGN0ZBIiBzdHJva2Utd2lkdGg9IjIuNzUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0gMTUuOCAxMS40IEMgMTYuNiAxNS4wIDE3LjYgMTguOCAyMC42IDE5LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGMkU5MyIgc3Ryb2tlLXdpZHRoPSIyLjc1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNIDUuNiAxNi4yIFEgMTIuMiAxMS42IDIwLjIgMTIuMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDBGMEZGIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo="></head>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJQSFlaSUtBIExvZ28iPgogIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMwNTA4MTEiLz4KICA8cGF0aCBkPSJNIDMuNSAxOS4yIEMgNi4yIDE5LjggOC4yIDUuNCAxMi4wIDUuMCBDIDE0LjAgNC44IDE1LjEgNy42IDE1LjggMTEuNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRjVGN0ZBIiBzdHJva2Utd2lkdGg9IjIuNzUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0gMTUuOCAxMS40IEMgMTYuNiAxNS4wIDE3LjYgMTguOCAyMC42IDE5LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGMkU5MyIgc3Ryb2tlLXdpZHRoPSIyLjc1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNIDUuNiAxNi4yIFEgMTIuMiAxMS42IDIwLjIgMTIuMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDBGMEZGIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo="><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#050811"><link rel="apple-touch-icon" href="icon-192.png">
+</head>
 <body>
 <style>
 .top{background:var(--brand);color:var(--brandink);padding:20px 16px 26px}
@@ -319,12 +320,12 @@ function home(){
   <p class="m">${N} سؤالًا (7 سهل · 18 متوسط · 10 صعب) · قانون أوم والمقاومة، وتوصيل المقاومات</p>
   <div class="pb"><i style="width:${dn/N*100}%"></i></div>
   <p class="m">${dn?`حللت ${dn} من ${N} · الصحيحة ${rt}`:'لم تبدأ بعد'}</p>
-  <input class="nm" id="nm" placeholder="اكتب اسمك الثلاثي" maxlength="60" autocomplete="name" value="${(st.name||'').replace(/"/g,'&quot;')}">
+  <input class="nm" id="nm" placeholder="اكتب اسمك الثلاثي" maxlength="60" autocomplete="name" value="${(st.name||'').replace(/"/g,'&quot;')}"><div class="note" id="nh" style="display:none">اكتب اسمك من كلمتين على الأقل (يفضّل الاسم الثلاثي) عشان يوصل للمدرس صح.</div>
   <div class="row"><button class="btn" id="go">${dn?(dn>=N?'عرض النتيجة':'أكمل من حيث توقفت'):'ابدأ الحل'}</button>
   ${(dn>=N&&st.sent)?`<button class="btn alt" id="rs">${confirmReset?'تأكيد مسح الإجابات؟':'إعادة من الأول'}</button>`:''}</div></article>
   <article class="card wk lock"><div style="font-size:12px;color:var(--mute);font-weight:700">الأسبوع 2</div><h3>الدرسان الثالث والرابع</h3><p class="m">يُنشر قريبًا</p></article>
   <p class="note">تُحفظ إجاباتك وتقدمك على هذا الجهاز، وعند إنهاء كل الأسئلة تُرسل نتيجتك لمدرسك.</p>`;
-  const nm=$('#nm'),go0=$('#go');const chk=()=>{st.name=nm.value.trim();save();go0.disabled=st.name.length<3};nm.oninput=chk;chk();
+  const nm=$('#nm'),go0=$('#go');const chk=()=>{st.name=nm.value.trim();save();const okn=/^\S{2,}(\s+\S{2,})+$/.test(st.name);go0.disabled=!okn;$('#nh').style.display=(st.name&&!okn)?'':'none'};nm.oninput=chk;chk();
   $('#go').onclick=()=>{if(dn>=N)return result();let i=st.cur;if(st.ans[i]){i=0;while(st.ans[i]&&i<N-1)i++}show(i)};
   const rs=$('#rs');if(rs)rs.onclick=()=>{if(!confirmReset){confirmReset=true;home();return}st={cur:0,ans:{},ord:{},name:st.name};save();confirmReset=false;home()};
   window.scrollTo(0,0);
@@ -376,15 +377,49 @@ function result(){
   <div class="bd"><span>الدرس الأول</span><b>${bl[1].r} / ${bl[1].t}</b><span>الدرس الثاني</span><b>${bl[2].r} / ${bl[2].t}</b>
   <span>الأسئلة السهلة</span><b>${bd['سهل'].r} / ${bd['سهل'].t}</b><span>الأسئلة المتوسطة</span><b>${bd['متوسط'].r} / ${bd['متوسط'].t}</b><span>الأسئلة الصعبة</span><b>${bd['صعب'].r} / ${bd['صعب'].t}</b></div>
   ${skipped?'':`<div class="note" id="snd">${st.sent?'تم إرسال نتيجتك للمدرس ✅':''}</div><div class="row"><button class="btn alt" id="resend" style="${st.sent?'display:none':''}">إعادة الإرسال</button></div>`}
-  <div class="row"><button class="btn alt" id="hm">الرئيسية</button>${skipped?'<button class="btn" id="rest">حل المتبقي</button>':''}</div></div>
-  ${wrong.length?`<div class="card"><b>أسئلة تحتاج مراجعة (${wrong.length})</b><div class="flt"><button data-f="all" class="on">الكل</button>${Object.keys(LES).map(k=>`<button data-f="l${k}">${LES[k].split(':')[0]}</button>`).join('')}<button data-f="e">سهل</button><button data-f="m">متوسط</button><button data-f="h">صعب</button></div>${wrong.map(q=>`<div class="rev" data-l="${q.l}" data-d="${q.lv}"><div>سؤال ${q.i+1}: ${bi(q.q)}</div>${q.f?FIG[q.f]:''}<div style="margin-top:6px">${bi(q.e)}</div><button class="btn alt" style="margin-top:8px;padding:6px 14px;font-size:14px" data-j="${q.i}">افتح السؤال</button></div>`).join('')}</div>`:''}`;
+  <div class="row"><button class="btn alt" id="hm">الرئيسية</button>${skipped?'':'<button class="btn alt" id="pt">🖨️ طباعة / PDF</button>'}${skipped?'<button class="btn" id="rest">حل المتبقي</button>':''}</div></div>
+  ${wrong.length?`<div class="card"><b>أسئلة تحتاج مراجعة (${wrong.length})</b> <button class="btn" id="rt" style="margin:8px 0">🔁 حل الغلط تاني</button><div class="flt"><button data-f="all" class="on">الكل</button>${Object.keys(LES).map(k=>`<button data-f="l${k}">${LES[k].split(':')[0]}</button>`).join('')}<button data-f="e">سهل</button><button data-f="m">متوسط</button><button data-f="h">صعب</button></div>${wrong.map(q=>`<div class="rev" data-l="${q.l}" data-d="${q.lv}"><div>سؤال ${q.i+1}: ${bi(q.q)}</div>${q.f?FIG[q.f]:''}<div style="margin-top:6px">${bi(q.e)}</div><button class="btn alt" style="margin-top:8px;padding:6px 14px;font-size:14px" data-j="${q.i}">افتح السؤال</button></div>`).join('')}</div>`:''}`;
   $('#hm').onclick=home;
+  const pt=$('#pt');if(pt)pt.onclick=printAll;const rtb=$('#rt');if(rtb)rtb.onclick=()=>drill(wrong,'مراجعة الأسئلة الغلط',result);
   if(!skipped){const rb=$('#resend');if(rb)rb.onclick=send;if(!st.sent)send()}
   const r=$('#rest');if(r)r.onclick=()=>{let i=0;while(st.ans[i]&&i<N-1)i++;show(i)};
   app.querySelectorAll('button[data-j]').forEach(b=>b.onclick=()=>show(+b.dataset.j));
   app.querySelectorAll('.flt button').forEach(b=>b.onclick=()=>{app.querySelectorAll('.flt button').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;app.querySelectorAll('.rev').forEach(r=>{r.style.display=(f==='all'||(f[0]==='l'?r.dataset.l===f.slice(1):r.dataset.d===f))?'':'none'})});
   window.scrollTo(0,0);
 }
+
+function drill(list,label,back){
+ const n=list.length;let k=0,sc=0,wr=[];
+ const qL=q=>q._L||LES[q.l],qF=q=>q._F!==undefined?q._F:(q.f?FIG[q.f]:'');
+ function end(){const p=Math.round(sc/n*100);
+  app.innerHTML=`<div class="card score"><div>${label}</div><div class="big" dir="ltr">${sc} / ${n}</div><div>${p}%${wr.length?' – ركّز على الأسئلة الغلط':' – ممتاز 👏'}</div><div class="note">هذه المحاولة للتدريب فقط ولا تؤثر على درجتك المرسلة.</div><div class="row">${wr.length?'<button class="btn" id="dr">حل الغلط تاني ('+wr.length+')</button>':''}<button class="btn alt" id="db">رجوع</button></div></div>`;
+  const r=$('#dr');if(r)r.onclick=()=>drill(wr,'مراجعة الأسئلة الغلط',back);$('#db').onclick=back;window.scrollTo(0,0)}
+ function step(){
+  if(k>=n)return end();
+  const q=list[k],num=q.t==='num',ord=num?null:shuffle(q.o.map((_,i)=>i));let pk=null;
+  const draw=a=>{
+   const opts=num?`<div class="numrow"><input id="num" type="text" inputmode="decimal" dir="ltr" placeholder="اكتب الإجابة" ${a?'disabled value="'+a.val+'"':''}><span class="u" dir="ltr">${q.u}</span></div>`
+    :ord.map(j=>{let c='opt';if(a){if(j===q.a)c+=' ok';else if(j===a.pick)c+=' no'}return `<button class="${c}" data-k="${j}" ${a?'disabled':''}>${bi(q.o[j])}</button>`}).join('');
+   let fb='';if(a){const right=num?`<bdi dir="ltr">${q.ans} ${q.u}</bdi>`:bi(q.o[q.a]);
+    fb=`<div class="fb ${a.ok?'ok':'no'}"><b>${a.ok?'إجابة صحيحة 👏':'إجابة غير صحيحة'}</b>${a.ok?'':`<div>الإجابة الصحيحة: ${right}</div>`}<div class="ex">${q.e.split(/\.\s+/).map(x=>x.trim()).filter(Boolean).map(x=>`<p>${bx(x.replace(/\.$/,'')+'.')}</p>`).join('')}</div></div>`}
+   app.innerHTML=`<div class="card"><div class="qh"><span>${label} · سؤال ${k+1} من ${n}</span><span class="lv ${q.lv}">${q.d}</span></div><div class="bar"><i style="width:${(k+(a?1:0))/n*100}%"></i></div>
+   <div class="lesson">${qL(q)}</div><div class="q">${bi(q.q)}</div>${q.tbl||''}${qF(q)}<div id="inp">${opts}</div><div id="fb">${fb}</div>
+   <div class="row"><button class="btn" id="go" ${a?'':'disabled'}>${a?(k===n-1?'عرض النتيجة':'التالي'):'تحقق'}</button><button class="btn alt" id="ex">خروج</button></div></div>`;
+   const go=$('#go');
+   if(!num&&!a)app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{app.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pk=+b.dataset.k;go.disabled=false});
+   if(num&&!a){const inp=$('#num');inp.oninput=()=>{go.disabled=!inp.value.trim()||isNaN(parseNum(inp.value))};inp.onkeydown=e=>{if(e.key==='Enter'&&!go.disabled)go.click()}}
+   go.onclick=()=>{if(a){k++;step();return}
+    let ok,rec;if(num){const v=$('#num').value,x=parseNum(v);ok=Math.abs(x-q.ans)<=Math.abs(q.ans)*q.tol+1e-9;rec={val:v,ok}}else{ok=pk===q.a;rec={pick:pk,ok}}
+    if(ok)sc++;else wr.push(q);draw(rec)};
+   $('#ex').onclick=back;
+   if(a)$('#fb').scrollIntoView({block:'nearest'});else window.scrollTo(0,0)};
+  draw(null)}
+ inQ=false;step()}
+
+function printAll(){let d=document.getElementById('pr');if(!d){d=document.createElement('div');d.id='pr';document.body.appendChild(d)}
+ d.innerHTML=`<h2>PHYZIKA – مراجعة الأسبوع الأول ${st.name?'– '+st.name:''}</h2>`+QS.map(q=>{const num=q.t==='num';return `<div class="pq"><div><b>سؤال ${q.i+1}</b> (${q.d}) – ${LES[q.l].split(':')[0]}</div><div class="q">${bi(q.q)}</div>${q.tbl||''}${q.f?FIG[q.f]:''}${num?'':'<ol>'+q.o.map((o,k)=>`<li class="${k===q.a?'c':''}">${bi(o)}</li>`).join('')+'</ol>'}<div><b>الإجابة:</b> ${num?`<bdi dir="ltr">${q.ans} ${q.u}</bdi>`:bi(q.o[q.a])}</div><div class="ex">${q.e.split(/\.\s+/).map(x=>x.trim()).filter(Boolean).map(x=>`<p>${bx(x.replace(/\.$/,'')+'.')}</p>`).join('')}</div></div>`}).join('');
+ window.print()}
+
 home();
 </script>
 <style id="phz">
@@ -445,6 +480,11 @@ a.card:hover{border-color:rgba(0,240,255,.55);box-shadow:inset 0 1px 0 rgba(0,24
 .zb{width:100%;max-width:900px;background:#0a1124;border:1px solid var(--line);border-radius:16px;padding:10px}
 .zb svg{width:100%;height:auto;max-height:80vh}
 .zh{color:var(--mute);font-size:13px;margin-top:10px}
+
+.bdg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.bdg span,.bg{font-size:13px;border:1px solid rgba(255,46,147,.5);color:#ff7ab8;border-radius:20px;padding:1px 10px;display:inline-block}
+#pr{display:none}
+@media print{body>*:not(#pr){display:none!important}body{background:#fff!important}#pr{display:block!important;background:#fff;color:#000;font-size:12pt;line-height:1.7}#pr svg{filter:invert(1) hue-rotate(180deg);max-width:60%;height:auto}.pq{break-inside:avoid;border-bottom:1px solid #999;padding:8px 0}.pq li.c{font-weight:700;text-decoration:underline}.pq .ex p{margin:2px 0}}
 </style>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 </body>
 </html>
