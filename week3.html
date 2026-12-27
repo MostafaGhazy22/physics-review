@@ -327,11 +327,11 @@ function home(){
   <p class="m">${dn?`حللت ${dn} من ${N} · الصحيحة ${rt}`:'لم تبدأ بعد'}</p>
   <input class="nm" id="nm" placeholder="اكتب اسمك الثلاثي" maxlength="60" autocomplete="name" value="${(st.name||'').replace(/"/g,'&quot;')}"><div class="note" id="nh" style="display:none">اكتب اسمك من كلمتين على الأقل (يفضّل الاسم الثلاثي) عشان يوصل للمدرس صح.</div>
   <div class="row"><button class="btn" id="go">${dn?(dn>=N?'عرض النتيجة':'أكمل من حيث توقفت'):'ابدأ الحل'}</button>
-  ${(dn>=N&&st.sent)?`<button class="btn alt" id="rs">${confirmReset?'تأكيد مسح الإجابات؟':'إعادة من الأول'}</button>`:''}</div></article>
+  ${(dn>=N&&st.sent)?`<button class="btn alt" id="rs">${confirmReset?'تأكيد مسح الإجابات؟':'إعادة من الأول'}</button>`:''}</div><div class="row"><button class="btn alt" id="all">⬅ كل الأسابيع</button></div></article>
   <p class="note">تُحفظ إجاباتك وتقدمك على هذا الجهاز، وعند إنهاء كل الأسئلة تُرسل نتيجتك لمدرسك.</p>`;
   const nm=$('#nm'),go0=$('#go');const chk=()=>{st.name=nm.value.trim();save();const okn=/^\S{2,}(\s+\S{2,})+$/.test(st.name);go0.disabled=!okn;$('#nh').style.display=(st.name&&!okn)?'':'none'};nm.oninput=chk;chk();
   $('#go').onclick=()=>{if(dn>=N)return result();let i=st.cur;if(st.ans[i]){i=0;while(st.ans[i]&&i<N-1)i++}show(i)};
-  const rs=$('#rs');if(rs)rs.onclick=()=>{if(!confirmReset){confirmReset=true;home();return}st={cur:0,ans:{},ord:{},name:st.name};save();confirmReset=false;home()};
+  $('#all').onclick=()=>{location.href='index.html'};const rs=$('#rs');if(rs)rs.onclick=()=>{if(!confirmReset){confirmReset=true;home();return}st={cur:0,ans:{},ord:{},name:st.name};save();confirmReset=false;home()};
   window.scrollTo(0,0);
 }
 
@@ -352,7 +352,7 @@ function show(i){
   <div id="inp">${opts}</div><div id="fb">${fb}</div>
   <div class="row"><button class="btn alt" id="pv" ${i?'':'disabled'}>السابق</button>
   <button class="btn" id="go" ${a?'':'disabled'}>${a?(last?'عرض النتيجة':'التالي'):'تحقق'}</button></div>
-  <div class="row"><button class="btn alt" id="nv">${navOpen?'إخفاء قائمة الأسئلة':'قائمة الأسئلة'}</button><button class="btn alt" id="hm">الرئيسية</button></div>
+  <div class="row"><button class="btn alt" id="nv">${navOpen?'إخفاء قائمة الأسئلة':'قائمة الأسئلة'}</button><button class="btn alt" id="hm">بداية الأسبوع</button></div>
   ${navOpen?`<div class="grid">${QS.map(x=>`<button class="chip ${st.ans[x.i]?(st.ans[x.i].ok?'ok':'no'):''} ${x.i===i?'cur':''} ${st.flag&&st.flag[x.i]?'fl':''}" data-j="${x.i}">${x.i+1}</button>`).join('')}</div><div class="lg"><span><span class="d ok"></span> صح</span><span><span class="d no"></span> غلط</span><span><span class="d fl"></span> معلّم للمراجعة</span></div>`:''}</div>`;
   const go=$('#go');
   if(!num&&!a)app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{app.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pick=+b.dataset.k;go.disabled=false});
@@ -381,7 +381,7 @@ function result(){
   <div class="bd"><span>الدرس الأول</span><b>${bl[1].r} / ${bl[1].t}</b><span>الدرس الثاني</span><b>${bl[2].r} / ${bl[2].t}</b>
   <span>الأسئلة السهلة</span><b>${bd['سهل'].r} / ${bd['سهل'].t}</b><span>الأسئلة المتوسطة</span><b>${bd['متوسط'].r} / ${bd['متوسط'].t}</b><span>الأسئلة الصعبة</span><b>${bd['صعب'].r} / ${bd['صعب'].t}</b></div>
   ${skipped?'':`<div class="note" id="snd">${st.sent?'تم إرسال نتيجتك للمدرس ✅':''}</div><div class="row"><button class="btn alt" id="resend" style="${st.sent?'display:none':''}">إعادة الإرسال</button></div>`}
-  <div class="row"><button class="btn alt" id="hm">الرئيسية</button>${skipped?'':'<button class="btn alt" id="pt">🖨️ طباعة / PDF</button>'}${skipped?'<button class="btn" id="rest">حل المتبقي</button>':''}</div></div>
+  <div class="row"><button class="btn alt" id="hm">بداية الأسبوع</button>${skipped?'':'<button class="btn alt" id="pt">🖨️ طباعة / PDF</button>'}${skipped?'<button class="btn" id="rest">حل المتبقي</button>':''}</div></div>
   ${wrong.length?`<div class="card"><b>أسئلة تحتاج مراجعة (${wrong.length})</b> <button class="btn" id="rt" style="margin:8px 0">🔁 حل الغلط تاني</button><div class="flt"><button data-f="all" class="on">الكل</button>${Object.keys(LES).map(k=>`<button data-f="l${k}">${LES[k].split(':')[0]}</button>`).join('')}<button data-f="e">سهل</button><button data-f="m">متوسط</button><button data-f="h">صعب</button></div>${wrong.map(q=>`<div class="rev" data-l="${q.l}" data-d="${q.lv}"><div>سؤال ${q.i+1}: ${bi(q.q)}</div>${q.f?FIG[q.f]:''}<div style="margin-top:6px">${bi(q.e)}</div><button class="btn alt" style="margin-top:8px;padding:6px 14px;font-size:14px" data-j="${q.i}">افتح السؤال</button></div>`).join('')}</div>`:''}`;
   $('#hm').onclick=home;
   const pt=$('#pt');if(pt)pt.onclick=printAll;const rtb=$('#rt');if(rtb)rtb.onclick=()=>drill(wrong,'مراجعة الأسئلة الغلط',result);
