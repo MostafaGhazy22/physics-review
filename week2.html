@@ -496,10 +496,10 @@ function result(){
   <div class="bd"><span>الدرس الثالث</span><b>${bl[3].r} / ${bl[3].t}</b><span>الدرس الرابع</span><b>${bl[4].r} / ${bl[4].t}</b>
   <span>الأسئلة السهلة</span><b>${bd['سهل'].r} / ${bd['سهل'].t}</b><span>الأسئلة المتوسطة</span><b>${bd['متوسط'].r} / ${bd['متوسط'].t}</b><span>الأسئلة الصعبة</span><b>${bd['صعب'].r} / ${bd['صعب'].t}</b></div>
   ${skipped?'':`<div class="note" id="snd">${st.sent?'تم إرسال نتيجتك للمدرس ✅':''}</div><div class="row"><button class="btn alt" id="resend" style="${st.sent?'display:none':''}">إعادة الإرسال</button></div>`}
-  <div class="row"><button class="btn alt" id="hm">بداية الأسبوع</button>${skipped?'':'<button class="btn alt" id="pt">🖨️ طباعة / PDF</button>'}${skipped?'<button class="btn" id="rest">حل المتبقي</button>':''}</div></div>
+  <div class="row"><button class="btn alt" id="hm">بداية الأسبوع</button>${skipped?'':'<button class="btn alt" id="pt">🖨️ طباعة / PDF</button><button class="btn alt" id="sc">📸 بطاقة النتيجة</button>'}${skipped?'<button class="btn" id="rest">حل المتبقي</button>':''}</div></div>
   ${wrong.length?`<div class="card"><b>أسئلة تحتاج مراجعة (${wrong.length})</b> <button class="btn" id="rt" style="margin:8px 0">🔁 حل الغلط تاني</button><div class="flt"><button data-f="all" class="on">الكل</button>${Object.keys(LES).map(k=>`<button data-f="l${k}">${LES[k].split(':')[0]}</button>`).join('')}<button data-f="e">سهل</button><button data-f="m">متوسط</button><button data-f="h">صعب</button></div>${wrong.map(q=>`<div class="rev" data-l="${q.l}" data-d="${q.lv}"><div>سؤال ${q.i+1}: ${bi(q.q)}</div>${q.f?FIG[q.f]:''}<div style="margin-top:6px">${bi(q.e)}</div><button class="btn alt" style="margin-top:8px;padding:6px 14px;font-size:14px" data-j="${q.i}">افتح السؤال</button></div>`).join('')}</div>`:''}`;
   $('#hm').onclick=home;
-  const pt=$('#pt');if(pt)pt.onclick=printAll;const rtb=$('#rt');if(rtb)rtb.onclick=()=>drill(wrong,'مراجعة الأسئلة الغلط',result);
+  const pt=$('#pt');if(pt)pt.onclick=printAll;const scb=$('#sc');if(scb)scb.onclick=shareCard;const rtb=$('#rt');if(rtb)rtb.onclick=()=>drill(wrong,'مراجعة الأسئلة الغلط',result);
   if(!skipped){const rb=$('#resend');if(rb)rb.onclick=send;if(!st.sent)send()}
   const r=$('#rest');if(r)r.onclick=()=>{let i=0;while(st.ans[i]&&i<N-1)i++;show(i)};
   app.querySelectorAll('button[data-j]').forEach(b=>b.onclick=()=>show(+b.dataset.j));
@@ -539,7 +539,35 @@ function printAll(){let d=document.getElementById('pr');if(!d){d=document.create
  d.innerHTML=`<h2>PHYZIKA – مراجعة الأسبوع الثاني ${st.name?'– '+st.name:''}</h2>`+QS.map(q=>{const num=q.t==='num';return `<div class="pq"><div><b>سؤال ${q.i+1}</b> (${q.d}) – ${LES[q.l].split(':')[0]}</div><div class="q">${bi(q.q)}</div>${q.tbl||''}${q.f?FIG[q.f]:''}${num?'':'<ol>'+q.o.map((o,k)=>`<li class="${k===q.a?'c':''}">${bi(o)}</li>`).join('')+'</ol>'}<div><b>الإجابة:</b> ${num?`<bdi dir="ltr">${q.ans} ${q.u}</bdi>`:bi(q.o[q.a])}</div><div class="ex">${q.e.split(/\.\s+/).map(x=>x.trim()).filter(Boolean).map(x=>`<p>${bx(x.replace(/\.$/,'')+'.')}</p>`).join('')}</div></div>`}).join('');
  window.print()}
 
-home();
+
+const WKN=2;
+const wkState=w=>{const t=new Date(),o=w.open?new Date(w.open+'T00:00:00'):null,c=w.close?new Date(w.close+'T23:59:59'):null;return o&&t<o?'soon':(c&&t>c?'closed':'open')};
+const dfmt=s=>new Date(s+'T12:00:00').toLocaleDateString('ar-EG',{day:'numeric',month:'long'});
+function lock(s,w){inQ=false;app.innerHTML=`<div class="card"><h3>${s==='soon'?'🔒 الأسبوع ده لسه ما فتحش':'⏰ الأسبوع ده اتقفل'}</h3><p class="m">${s==='soon'?'يفتح يوم '+dfmt(w.open)+'.':'اتقفل يوم '+dfmt(w.close)+'. تقدر تتدرب على أسئلته من «التدريب الحر».'}</p><div class="row"><button class="btn" id="a1">كل الأسابيع</button><button class="btn alt" id="a2">التدريب الحر</button></div></div>`;$('#a1').onclick=()=>{location.href='index.html'};$('#a2').onclick=()=>{location.href='practice.html'}}
+async function gate(){
+ if(done()>=N)return home();
+ app.innerHTML='<div class="card"><p class="m">جارٍ التحميل…</p></div>';
+ try{const ix=await (await fetch('index.html')).text();const w=(new Function('return '+ix.match(/const WEEKS=(\[[\s\S]*?\n\]);/)[1]))().find(x=>x.n===WKN);const s=w&&wkState(w);if(s==='soon'||s==='closed')return lock(s,w)}catch(e){}
+ home()}
+async function shareCard(){
+ const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#081230');g.addColorStop(1,'#050811');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.strokeStyle='rgba(0,240,255,.06)';x.lineWidth=1;for(let i=0;i<W;i+=54){x.beginPath();x.moveTo(i,0);x.lineTo(i,H);x.stroke()}for(let j=0;j<H;j+=54){x.beginPath();x.moveTo(0,j);x.lineTo(W,j);x.stroke()}
+ x.strokeStyle='rgba(0,240,255,.5)';x.lineWidth=3;x.strokeRect(40,40,W-80,H-80);
+ const im=document.querySelector('img.logo');if(im){try{await im.decode()}catch(e){}const lw=620,lh=lw*250/930;x.drawImage(im,(W-lw)/2,120,lw,lh)}
+ const rt=right(),p=Math.round(rt/N*100);
+ x.textAlign='center';x.direction='rtl';
+ x.fillStyle='#e8f1ff';x.font='700 64px Cairo,Tahoma,sans-serif';x.fillText('مراجعة الفيزياء – الأسبوع '+WKN,W/2,500);
+ x.fillStyle='#8d9bb8';x.font='600 48px Cairo,Tahoma,sans-serif';x.fillText(st.name||'',W/2,590);
+ x.direction='ltr';x.fillStyle='#00f0ff';x.shadowColor='rgba(0,240,255,.6)';x.shadowBlur=40;x.font='700 250px Cairo,Tahoma,sans-serif';x.fillText(rt+' / '+N,W/2,880);x.shadowBlur=0;
+ x.fillStyle='#ff2e93';x.font='700 110px Cairo,Tahoma,sans-serif';x.fillText(p+'%',W/2,1030);
+ x.direction='rtl';x.fillStyle='#8d9bb8';x.font='600 44px Cairo,Tahoma,sans-serif';x.fillText('⏱ '+fmt(st.sec||0),W/2,1120);
+ x.direction='ltr';x.fillStyle='#e8f1ff';x.font='600 40px Cairo,Tahoma,sans-serif';x.fillText('Eng. Mostafa Ghazy',W/2,1230);
+ const b=await new Promise(r=>c.toBlob(r,'image/png')),f=new File([b],'phyzika-week'+WKN+'.png',{type:'image/png'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e&&e.name==='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;document.body.appendChild(a);a.click();a.remove();toast('تم حفظ البطاقة 📸')}
+
+gate();
 </script>
 <style id="phz">
 :root{--bg:#050811;--card:#0b1122;--ink:#e8f1ff;--mute:#8d9bb8;--line:#1b2845;--brand:#00f0ff;--brandink:#031018;--pink:#ff2e93;--ok:#34e0a1;--okbg:#062a21;--bad:#ff5c7a;--badbg:#2b0d19;--c1:#ffb454;--c2:#34e0a1;--c3:#00f0ff;--c4:#ff2e93}
