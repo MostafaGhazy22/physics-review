@@ -95,7 +95,7 @@ button{font-family:inherit}
 <script>
 
 const $=s=>document.querySelector(s),app=$('#app');
-const SHEET='https://script.google.com/macros/s/AKfycbyBQ14FgzLeAtdday3Bp1ezUkgTf0tER8yVH0WmqKvoYHVDwc7mx5n-4aEBU_Q4orD2lw/exec';
+const SHEET='https://script.google.com/macros/s/AKfycbzJyLujbYaLE3guBDNzX2oeXNRojq8u8voNe00pPFJwyRN6NLzp-RQSHYhWouQ3wYAFXA/exec';
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 let D=null,WK=null;
 function login(msg){app.innerHTML=`<div class="card"><h3>🔐 لوحة المدرس</h3><p class="m">اكتب الرقم السري (نفس TEACHER_KEY في Apps Script).</p><input class="nm" id="k" type="password" placeholder="الرقم السري" autocomplete="current-password"><div class="note" id="er">${msg||''}</div><div class="row"><button class="btn" id="ok">دخول</button></div></div>`;
