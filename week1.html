@@ -270,6 +270,11 @@ const QS=[
 {l:2,d:'صعب',f:'l2q46',t:'num',ans:18,tol:0.01,u:'Ω',q:'في الدائرة الموضحة، إذا تم توصيل الفولتميتر على التوازي مع المقاومة 63 Ω تصبح قراءة الفولتميتر 4.2 V. احسب مقاومة الفولتميتر (بالأوم).',e:'مع الفولتميتر: جهد المقاومة 12 Ω = 7.8 − 4.2 = 3.6 V ⟹ التيار الكلي I = 3.6/12 = 0.3 A. تيار المقاومة 63 Ω = 4.2/63 ≈ 0.0667 A. تيار الفولتميتر = 0.3 − 0.0667 = 0.2333 A. إذن R<sub>V</sub> = 4.2 / 0.2333 = 18 Ω.'}
 ];
 QS.forEach((q,i)=>{q.i=i;q.lv=q.d==='سهل'?'e':q.d==='متوسط'?'m':'h'});
+
+const RVF=[
+ sv(340,120,L(20,60,40,60)+C('res',40,60,130,60,'R₁')+C('res',130,60,220,60,'R₂')+L(220,60,300,60)+AR(240,60,300,60,'I',0,-10)+T(170,105,'توالي')),
+ sv(340,150,L(20,75,50,75)+L(50,35,50,115)+C('res',50,35,200,35,'R₁')+C('res',50,115,200,115,'R₂')+L(200,35,200,115)+L(200,75,300,75)+D(50,75)+D(200,75)+T(125,75,'توازي')+AR(215,75,300,75,'I',0,-10))
+];
 </script>
 
 <script>
@@ -322,12 +327,12 @@ function home(){
   <p class="m">${dn?`حللت ${dn} من ${N} · الصحيحة ${rt}`:'لم تبدأ بعد'}</p>
   <input class="nm" id="nm" placeholder="اكتب اسمك الثلاثي" maxlength="60" autocomplete="name" value="${(st.name||'').replace(/"/g,'&quot;')}"><div class="note" id="nh" style="display:none">اكتب اسمك من كلمتين على الأقل (يفضّل الاسم الثلاثي) عشان يوصل للمدرس صح.</div>
   <div class="row"><button class="btn" id="go">${dn?(dn>=N?'عرض النتيجة':'أكمل من حيث توقفت'):'ابدأ الحل'}</button>
-  ${(dn>=N&&st.sent)?`<button class="btn alt" id="rs">${confirmReset?'تأكيد مسح الإجابات؟':'إعادة من الأول'}</button>`:''}</div><div class="row"><button class="btn alt" id="all">⬅ كل الأسابيع</button></div></article>
+  ${(dn>=N&&st.sent)?`<button class="btn alt" id="rs">${confirmReset?'تأكيد مسح الإجابات؟':'إعادة من الأول'}</button>`:''}</div><div class="row"><button class="btn alt" id="rvw">📖 مراجعة سريعة</button><button class="btn alt" id="all">⬅ كل الأسابيع</button></div></article>
   <article class="card wk lock"><div style="font-size:12px;color:var(--mute);font-weight:700">الأسبوع 2</div><h3>الدرسان الثالث والرابع</h3><p class="m">يُنشر قريبًا</p></article>
   <p class="note">تُحفظ إجاباتك وتقدمك على هذا الجهاز، وعند إنهاء كل الأسئلة تُرسل نتيجتك لمدرسك.</p>`;
   const nm=$('#nm'),go0=$('#go');const chk=()=>{st.name=nm.value.trim();save();const okn=/^\S{2,}(\s+\S{2,})+$/.test(st.name);go0.disabled=!okn;$('#nh').style.display=(st.name&&!okn)?'':'none'};nm.oninput=chk;chk();
-  $('#go').onclick=()=>{if(dn>=N)return result();let i=st.cur;if(st.ans[i]){i=0;while(st.ans[i]&&i<N-1)i++}show(i)};
-  $('#all').onclick=()=>{location.href='index.html'};const rs=$('#rs');if(rs)rs.onclick=()=>{if(!confirmReset){confirmReset=true;home();return}st={cur:0,ans:{},ord:{},name:st.name};save();confirmReset=false;home()};
+  $('#go').onclick=()=>{if(dn>=N)return result();if(dn===0&&!st.rv)return review(()=>show(0),1);let i=st.cur;if(st.ans[i]){i=0;while(st.ans[i]&&i<N-1)i++}show(i)};
+  $('#rvw').onclick=()=>review(home);$('#all').onclick=()=>{location.href='index.html'};const rs=$('#rs');if(rs)rs.onclick=()=>{if(!confirmReset){confirmReset=true;home();return}st={cur:0,ans:{},ord:{},name:st.name};save();confirmReset=false;home()};
   window.scrollTo(0,0);
 }
 
@@ -348,6 +353,7 @@ function show(i){
   <div id="inp">${opts}</div><div id="fb">${fb}</div>
   <div class="row"><button class="btn alt" id="pv" ${i?'':'disabled'}>السابق</button>
   <button class="btn" id="go" ${a?'':'disabled'}>${a?(last?'عرض النتيجة':'التالي'):'تحقق'}</button></div>
+  <div class="row"><button class="btn alt" id="rv2">📖 مراجعة القوانين</button></div>
   <div class="row"><button class="btn alt" id="nv">${navOpen?'إخفاء قائمة الأسئلة':'قائمة الأسئلة'}</button><button class="btn alt" id="hm">بداية الأسبوع</button></div>
   ${navOpen?`<div class="grid">${QS.map(x=>`<button class="chip ${st.ans[x.i]?(st.ans[x.i].ok?'ok':'no'):''} ${x.i===i?'cur':''} ${st.flag&&st.flag[x.i]?'fl':''}" data-j="${x.i}">${x.i+1}</button>`).join('')}</div><div class="lg"><span><span class="d ok"></span> صح</span><span><span class="d no"></span> غلط</span><span><span class="d fl"></span> معلّم للمراجعة</span></div>`:''}</div>`;
   const go=$('#go');
@@ -362,6 +368,7 @@ function show(i){
   $('#fl').onclick=()=>{st.flag=st.flag||{};if(st.flag[i])delete st.flag[i];else st.flag[i]=1;save();show(i)};
   $('#hm').onclick=()=>{navOpen=false;if(done()<N)toast('إجاباتك محفوظة على هذا الجهاز ✅');home()};
   $('#nv').onclick=()=>{navOpen=!navOpen;show(i)};
+  $('#rv2').onclick=()=>review(()=>show(i));
   app.querySelectorAll('.chip').forEach(c=>c.onclick=()=>show(+c.dataset.j));
   if(a)$('#fb').scrollIntoView({block:'nearest'});
 }
@@ -420,6 +427,17 @@ function printAll(){let d=document.getElementById('pr');if(!d){d=document.create
  d.innerHTML=`<h2>PHYZIKA – مراجعة الأسبوع الأول ${st.name?'– '+st.name:''}</h2>`+QS.map(q=>{const num=q.t==='num';return `<div class="pq"><div><b>سؤال ${q.i+1}</b> (${q.d}) – ${LES[q.l].split(':')[0]}</div><div class="q">${bi(q.q)}</div>${q.tbl||''}${q.f?FIG[q.f]:''}${num?'':'<ol>'+q.o.map((o,k)=>`<li class="${k===q.a?'c':''}">${bi(o)}</li>`).join('')+'</ol>'}<div><b>الإجابة:</b> ${num?`<bdi dir="ltr">${q.ans} ${q.u}</bdi>`:bi(q.o[q.a])}</div><div class="ex">${q.e.split(/\.\s+/).map(x=>x.trim()).filter(Boolean).map(x=>`<p>${bx(x.replace(/\.$/,'')+'.')}</p>`).join('')}</div></div>`}).join('');
  window.print()}
 
+
+const REV={"t": "الأسبوع الأول", "laws": [["شدة التيار", "I = Q / t", "Q الشحنة بالكولوم وt الزمن بالثانية، والوحدة أمبير. المساحة تحت منحنى (I – t) = Q."], ["قانون أوم", "V = I R", "تثبت R بثبوت درجة الحرارة، والعلاقة بين V و I خط مستقيم ميله R."], ["مقاومة السلك", "R = ρL / A", "ρ المقاومة النوعية (Ω.m) تعتمد على المادة ودرجة الحرارة فقط. مساحة المقطع A = π r² بوحدة m²."], ["الموصلية", "σ = 1 / ρ", "الأعلى موصلية هو الأقل في المقاومة النوعية."], ["سحب السلك (الحجم ثابت)", "R₂ = n² R₁", "لو زاد الطول n مرة قلت المساحة n مرة، فتزيد المقاومة n² مرة."], ["التوصيل على التوالي", "R<sub>eq</sub> = R₁ + R₂ + R₃", "التيار واحد في كل المقاومات، وفرق الجهد الكلي يتجزأ بينها بنسبة مقاوماتها."], ["التوصيل على التوازي", "1 / R<sub>eq</sub> = 1 / R₁ + 1 / R₂", "فرق الجهد واحد، والتيار يتوزع عكسيًا مع المقاومة. ولمقاومتين: R<sub>eq</sub> = R₁R₂ / (R₁ + R₂)."]], "tips": ["سحب السلك يغيّر الطول والمساحة معًا، فالمقاومة تتضاعف بمربع معامل الطول وليس بالطول فقط.", "ρ خاصية للمادة ولا تتغير بتغيير أبعاد السلك، أما R فهي التي تتغير.", "حوّل الوحدات قبل التعويض: 1 cm² = 10⁻⁴ m² و 1 mm² = 10⁻⁶ m².", "المقاومة المكافئة للتوازي دائمًا أصغر من أصغر مقاومة في المجموعة.", "الأميتر يتوصل على التوالي، والفولتميتر على التوازي."]};
+function review(back,first){
+ inQ=false;
+ const eq=e=>e?`<div class="rq" dir="ltr">${frac('<bdi dir="ltr">'+e.replace(/<sub>(.*?)<\/sub>/g,'\u0001$1\u0002').replace(/\u0001/g,'<sub>').replace(/\u0002/g,'</sub>')+'</bdi>')}</div>`:'';
+ app.innerHTML=`<div class="card"><div class="qh"><span>📖 مراجعة سريعة</span><span>${REV.t}</span></div>
+ <div class="rvh">القوانين الأساسية</div>${REV.laws.map(l=>`<div class="rv"><b>${l[0]}</b>${eq(l[1])}<div class="m">${bx(l[2])}</div></div>`).join('')}
+ <div class="rvh">رسم توضيحي</div>${RVF.join('')}
+ <div class="rvh">أخطاء شائعة</div>${REV.tips.map(t=>`<div class="tip">${bx(t)}</div>`).join('')}
+ <div class="row">${first?'<button class="btn" id="rvok">فهمت، ابدأ الحل</button><button class="btn alt" id="rvsk">تخطي</button>':'<button class="btn" id="rvok">رجوع</button>'}</div></div>`;
+ const f=()=>{st.rv=1;save();back()};$('#rvok').onclick=f;const sk=$('#rvsk');if(sk)sk.onclick=f;window.scrollTo(0,0)}
 
 const WKN=1;
 const wkState=w=>{const t=new Date(),o=w.open?new Date(w.open+'T00:00:00'):null,c=w.close?new Date(w.close+'T23:59:59'):null;return o&&t<o?'soon':(c&&t>c?'closed':'open')};
@@ -512,6 +530,12 @@ a.card:hover{border-color:rgba(0,240,255,.55);box-shadow:inset 0 1px 0 rgba(0,24
 .bdg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.bdg span,.bg{font-size:13px;border:1px solid rgba(255,46,147,.5);color:#ff7ab8;border-radius:20px;padding:1px 10px;display:inline-block}
 #pr{display:none}
 @media print{body>*:not(#pr){display:none!important}body{background:#fff!important}#pr{display:block!important;background:#fff;color:#000;font-size:12pt;line-height:1.7}#pr svg{filter:invert(1) hue-rotate(180deg);max-width:60%;height:auto}.pq{break-inside:avoid;border-bottom:1px solid #999;padding:8px 0}.pq li.c{font-weight:700;text-decoration:underline}.pq .ex p{margin:2px 0}}
+
+.rv{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0;background:rgba(0,240,255,.03)}
+.rv>b{color:var(--ink)}.rv .rq{font-size:19px;color:var(--brand);text-align:center;margin:4px 0;direction:ltr}
+.rv .m{font-size:14px;color:var(--mute)}
+.tip{border-inline-start:3px solid var(--pink);padding:2px 10px;margin:8px 0;font-size:15px}
+.rvh{color:var(--brand);font-weight:700;margin-top:12px}
 </style>
 <script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 </body>
