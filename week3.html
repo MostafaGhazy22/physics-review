@@ -15,6 +15,7 @@ button{font-family:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJQSFlaSUtBIExvZ28iPgogIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMwNTA4MTEiLz4KICA8cGF0aCBkPSJNIDMuNSAxOS4yIEMgNi4yIDE5LjggOC4yIDUuNCAxMi4wIDUuMCBDIDE0LjAgNC44IDE1LjEgNy42IDE1LjggMTEuNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRjVGN0ZBIiBzdHJva2Utd2lkdGg9IjIuNzUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0gMTUuOCAxMS40IEMgMTYuNiAxNS4wIDE3LjYgMTguOCAyMC42IDE5LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGMkU5MyIgc3Ryb2tlLXdpZHRoPSIyLjc1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNIDUuNiAxNi4yIFEgMTIuMiAxMS42IDIwLjIgMTIuMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDBGMEZGIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo="><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#050811"><link rel="apple-touch-icon" href="icon-192.png">
+<script src="schedule.js"></script>
 </head>
 <body>
 <style>
@@ -144,7 +145,7 @@ FIG.l1q22=sv(340,160,
 FIG.l1q23=sv(320,150,
  WR(50,20,110,true,'I₂')+WR(140,20,110,true,'I₁')+PT(230,65,'P')+DM(50,140,92,'d')+DM(140,230,92,'d'));
 FIG.l1q24=sv(330,165,
- WR(50,20,120,true,'3I')+WR(140,20,120,true,'I')+WR(260,20,120,true,'4I')+PT(185,80,'P',6,-6)+
+ WR(50,20,120,true,'Z : 3I')+WR(140,20,120,true,'Y : I')+WR(260,20,120,true,'X : 4I')+PT(185,80,'P',6,-6)+
  DM(50,140,105,'d')+DM(140,260,105,'d')+DM(140,185,140,'0.5 d'));
 FIG.l1q26=sv(340,150,
  WR(50,20,110,true,'I')+WR(150,20,110,true,'I')+WR(250,20,110,true,'2I')+PT(100,65,'Y',8,-8)+PT(200,65,'X',8,-8)+
@@ -264,7 +265,7 @@ const QS=[
 {l:2,d:'صعب',f:'l2q17',q:'الشكل المقابل يوضح موصلين (x) و (y). إذا علمت أن الموصل (x) يمر به تيار شدته (I) بينما الموصل (y) يمر به تيار شدته 2 A، فإن شدة التيار الكهربي (I) التي تجعل محصلة كثافة الفيض عند النقطة M تساوي صفرًا هي ...........',
  o:['π/2 A','π/4 A','2π A','π A'],a:3,
  e:'النقطة M على بعد d من السلك المستقيم (x)، وهي مركز نصف الدائرة (y) الذي نصف قطره d. السلك المستقيم: B<sub>x</sub> = μI / 2πd. نصف الدائرة: B<sub>y</sub> = μ × 2 ÷ 4d. لانعدام المحصلة: B<sub>x</sub> = B<sub>y</sub>. μI / 2πd = μ × 2 ÷ 4d. I / 2π = 1/2. I = π A.'},
-{l:2,d:'صعب',q:'يوضح الشكل ملفين لولبيين معزولين حول قلب معدني من نفس النوع، لهما نفس عدد اللفات، ويتصل كل منهما بمصدر كهربي مهمل المقاومة الداخلية. الملف الأول طوله ℓ ومتصل بمقاومة 3R وبطارية قوتها الدافعة V<sub>B2</sub>. والملف الثاني طوله 2ℓ ومتصل بمقاومة R وبطارية قوتها الدافعة V<sub>B1</sub>. فإذا كانت كثافة الفيض عند منتصف محور كل منهما متساوية، مع العلم أن طول الملف كبير جدًا بالنسبة لقطره ومقاومة الملف مهملة، فإن النسبة V<sub>B1</sub> / V<sub>B2</sub> تساوي ...........',
+{l:2,d:'صعب',q:'ملفان لولبيان معزولان، كل منهما ملفوف حول قلب معدني من نفس النوع، لهما نفس عدد اللفات، ويتصل كل منهما بمصدر كهربي مهمل المقاومة الداخلية. الملف الأول طوله ℓ ومتصل بمقاومة 3R وبطارية قوتها الدافعة V<sub>B2</sub>. والملف الثاني طوله 2ℓ ومتصل بمقاومة R وبطارية قوتها الدافعة V<sub>B1</sub>. فإذا كانت كثافة الفيض عند منتصف محور كل منهما متساوية، مع العلم أن طول الملف كبير جدًا بالنسبة لقطره ومقاومة الملف مهملة، فإن النسبة V<sub>B1</sub> / V<sub>B2</sub> تساوي ...........',
  o:['2/3','1/12','1/4','1/2'],a:0,
  e:'نفس القلب المعدني فالنفاذية μ واحدة. مقاومة الملف مهملة، فالتيار I = V<sub>B</sub> / R. B = μ (N/L) I. B<sub>1</sub> = B<sub>2</sub>. (N / 2ℓ) × (V<sub>B1</sub> / R) = (N / ℓ) × (V<sub>B2</sub> / 3R). V<sub>B1</sub> / 2 = V<sub>B2</sub> / 3. V<sub>B1</sub> / V<sub>B2</sub> = 2/3.'},
 {l:2,d:'صعب',q:'ملف دائري عدد لفاته 50 لفة ويمر به تيار شدته 1.4 A، محوره منطبق على المجال المغناطيسي للأرض الذي كثافة فيضه 5 × 10⁻⁵ T. وُجد أنه عندما يُقلب الملف تصبح كثافة الفيض الكلي عند مركز الملف الدائري ضعف ما كانت عليه أولًا. فإن نصف قطر الملف الدائري يساوي ........... (علمًا بأن المجال الناشئ عن تيار الملف أكبر من المجال المغناطيسي للأرض، μ = 12.56 × 10⁻⁷ Wb / (A.m))',
@@ -288,6 +289,11 @@ const $=s=>document.querySelector(s),app=$('#app'),KEY='phys-w3-v1',N=QS.length;
 let st={cur:0,ans:{},ord:{}};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.ans)st=s}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+/* اسم الطالب محفوظ مرة واحدة على الجهاز لكل الأسابيع (phys-name) */
+const okName=s=>/^\S{2,}(\s+\S{2,})+$/.test(s||''),clName=s=>String(s||'').replace(/\u0640/g,'').replace(/\s+/g,' ').trim();
+const getName=()=>{try{const a=localStorage.getItem('phys-name');if(a)return a;for(let i=30;i>0;i--)for(const k of['phys-w'+i+'-v1','phys-b2-w'+i+'-v1']){const s=JSON.parse(localStorage.getItem(k)||'null');if(s&&okName(clName(s.name)))return clName(s.name)}}catch(e){}return ''};
+const setName=s=>{try{localStorage.setItem('phys-name',s)}catch(e){}};
+let editName=false;if(getName())st.name=getName();
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const AD='٠١٢٣٤٥٦٧٨٩';
 const parseNum=s=>Number(s.replace(/[٠-٩]/g,d=>AD.indexOf(d)).replace(/[٫,]/g,'.').replace(/\s/g,''));
@@ -324,18 +330,19 @@ function finish(){const un=QS.filter(q=>!st.ans[q.i]).map(q=>q.i+1),fl=Object.ke
 
 
 function home(){
-  inQ=false;const dn=done(),rt=right();
+  if(!pzOpen(3)&&!done()){app.innerHTML='<article class="card wk"><h3>🔒 لسه ما فتحش</h3><p class="m">يفتح '+pzFmt(pzDate(3))+'.</p><div class="row"><button class="btn" id="all">كل الأسابيع</button></div></article>';$('#all').onclick=()=>{location.href='index.html'};return}
+  inQ=false;const dn=done(),rt=right(),known=okName(st.name)&&!editName;
   app.innerHTML=`<article class="card wk"><div style="font-size:12px;color:var(--brand);font-weight:700">الأسبوع 3</div>
   <h3>الفصل الثاني – الدرسان الأول والثاني</h3>
   <p class="m">${N} سؤالًا (7 سهل · 18 متوسط · 10 صعب) · المجال المغناطيسي لسلك مستقيم، ولملف دائري وملف لولبي</p>
   <div class="pb"><i style="width:${dn/N*100}%"></i></div>
   <p class="m">${dn?`حللت ${dn} من ${N} · الصحيحة ${rt}`:'لم تبدأ بعد'}</p>
-  <input class="nm" id="nm" placeholder="اكتب اسمك الثلاثي" maxlength="60" autocomplete="name" value="${(st.name||'').replace(/"/g,'&quot;')}"><div class="note" id="nh" style="display:none">اكتب اسمك من كلمتين على الأقل (يفضّل الاسم الثلاثي) عشان يوصل للمدرس صح.</div>
+  <div class="nk" id="nk" style="display:${known?'flex':'none'}"><span>الاسم: <b></b></span><button class="flg" id="nc" style="margin:0">تغيير</button></div><input class="nm" id="nm" style="display:${known?'none':''}" placeholder="اكتب اسمك الثلاثي" maxlength="60" autocomplete="name" value="${(st.name||'').replace(/"/g,'&quot;')}"><div class="note" id="nh" style="display:none">اكتب اسمك من كلمتين على الأقل (يفضّل الاسم الثلاثي) عشان يوصل للمدرس صح.</div>
   <div class="row"><button class="btn" id="go">${dn?(dn>=N?'عرض النتيجة':'أكمل من حيث توقفت'):'ابدأ الحل'}</button>
   ${(dn>=N&&st.sent)?`<button class="btn alt" id="rs">${confirmReset?'تأكيد مسح الإجابات؟':'إعادة من الأول'}</button>`:''}</div><div class="row"><button class="btn alt" id="rvw">📖 مراجعة سريعة</button><button class="btn alt" id="all">⬅ كل الأسابيع</button></div></article>
   <p class="note">تُحفظ إجاباتك وتقدمك على هذا الجهاز، وعند إنهاء كل الأسئلة تُرسل نتيجتك لمدرسك.</p>`;
-  const nm=$('#nm'),go0=$('#go');const chk=()=>{st.name=nm.value.trim();save();const okn=/^\S{2,}(\s+\S{2,})+$/.test(st.name);go0.disabled=!okn;$('#nh').style.display=(st.name&&!okn)?'':'none'};nm.oninput=chk;chk();
-  $('#go').onclick=()=>{if(dn>=N)return result();if(dn===0&&!st.rv)return review(()=>show(0),1);let i=st.cur;if(st.ans[i]){i=0;while(st.ans[i]&&i<N-1)i++}show(i)};
+  const nm=$('#nm'),go0=$('#go');const chk=()=>{st.name=clName(nm.value);save();const okn=okName(st.name);if(okn)setName(st.name);go0.disabled=!okn;$('#nh').style.display=(st.name&&!okn)?'':'none'};nm.oninput=chk;chk();$('#nk b').textContent=st.name;$('#nc').onclick=()=>{editName=true;home();$('#nm').focus()};
+  $('#go').onclick=()=>{editName=false;if(dn>=N)return result();if(dn===0&&!st.rv)return review(()=>show(0),1);let i=st.cur;if(st.ans[i]){i=0;while(st.ans[i]&&i<N-1)i++}show(i)};
   $('#rvw').onclick=()=>review(home);$('#all').onclick=()=>{location.href='index.html'};const rs=$('#rs');if(rs)rs.onclick=()=>{if(!confirmReset){confirmReset=true;home();return}st={cur:0,ans:{},ord:{},name:st.name};save();confirmReset=false;home()};
   window.scrollTo(0,0);
 }
@@ -542,5 +549,6 @@ a.card:hover{border-color:rgba(0,240,255,.55);box-shadow:inset 0 1px 0 rgba(0,24
 .rvh{color:var(--brand);font-weight:700;margin-top:12px}
 </style>
 <script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+<style>.nk{align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:#0a1124}.nk b{color:var(--brand)}</style>
 </body>
 </html>

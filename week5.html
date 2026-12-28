@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مراجعة الفيزياء – الأسبوع الخامس (الفصل الثالث)</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1320;--card:#181d2e;--ink:#eef0f6;--mute:#9aa3b8;--line:#2a3148;--brand:#7a9bff;--brandink:#0f1320;--ok:#5fd3a6;--okbg:#12342a;--bad:#ff8a80;--badbg:#3b1b1b;--c1:#f0a24d;--c2:#5fd3a6;--c3:#7a9bff;--c4:#f07cd0}
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;line-height:1.75;font-size:16px}
+button{font-family:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJQSFlaSUtBIExvZ28iPgogIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMwNTA4MTEiLz4KICA8cGF0aCBkPSJNIDMuNSAxOS4yIEMgNi4yIDE5LjggOC4yIDUuNCAxMi4wIDUuMCBDIDE0LjAgNC44IDE1LjEgNy42IDE1LjggMTEuNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRjVGN0ZBIiBzdHJva2Utd2lkdGg9IjIuNzUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0gMTUuOCAxMS40IEMgMTYuNiAxNS4wIDE3LjYgMTguOCAyMC42IDE5LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGMkU5MyIgc3Ryb2tlLXdpZHRoPSIyLjc1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNIDUuNiAxNi4yIFEgMTIuMiAxMS42IDIwLjIgMTIuMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDBGMEZGIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo="><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#050811"><link rel="apple-touch-icon" href="icon-192.png">
+<script src="schedule.js"></script>
+</head>
+<body>
+<style>
+.top{background:var(--brand);color:var(--brandink);padding:20px 16px 26px}
+.top .in{max-width:720px;margin:auto}
+.brand{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:13px;opacity:.95}.brand b{font-size:20px;letter-spacing:.5px;font-weight:700}.top h1{margin:0;font-size:21px;font-weight:700}
+.top p{margin:2px 0 0;opacity:.9;font-size:14px}
+#app{max-width:720px;margin:-14px auto 0;padding:0 14px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.25;font-size:.95em}.fr>span{padding:0 4px}.fr>span:first-child{border-bottom:1.5px solid currentColor}.note{font-size:13px;color:var(--mute);margin-top:14px;text-align:center}
+.btn{border:0;border-radius:12px;padding:11px 18px;font-size:16px;font-weight:600;cursor:pointer;background:var(--brand);color:var(--brandink)}
+.btn:disabled{background:var(--line);color:var(--mute);cursor:not-allowed}
+.btn.alt{background:transparent;color:var(--brand);border:1px solid var(--brand)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.row .btn{flex:1;min-width:110px}
+</style>
+<header class="top"><div class="in"><div class="brand"><img class="logo" alt="PHYZIKA" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjQwIDMwIDkzMCAyNTAiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iUEhZWklLQSBMb2dvIj4KICA8cGF0aCBkPSJNIDgwIDE4NiBMIDgwIDgyIEwgMTM4IDgyIEMgMTYyIDgyIDE3NCA5NCAxNzQgMTExIEMgMTc0IDEyOCAxNjIgMTQwIDEzOCAxNDAgTCA4MCAxNDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwRjBGRiIgc3Ryb2tlLXdpZHRoPSIxNi4wIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0gMjA2IDc0IEwgMjA2IDE4NiBNIDMwMCA3NCBMIDMwMCAxODYgTSAyMDYgMTMxIEwgMzAwIDEzMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDBGMEZGIiBzdHJva2Utd2lkdGg9IjE2LjAiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+CiAgPHBhdGggZD0iTSAzMzIgNzYgTCAzODIgMTM1IEwgNDMyIDc2IE0gMzgyIDEzNSBMIDM4MiAxODYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwRjBGRiIgc3Ryb2tlLXdpZHRoPSIxNi4wIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0gNDYyIDc0IEwgNTYwIDc0IEwgNTYwIDg4IEwgNDg0IDE3MiBMIDU2MiAxNzIgTCA1NjIgMTg2IEwgNDYwIDE4NiBMIDQ2MCAxNzIgTCA1MzYgODggTCA0NjIgODggWiIgZmlsbD0iIzAwRjBGRiIvPgogIDxyZWN0IHg9IjU5NCIgeT0iNzQiIHdpZHRoPSIxNiIgaGVpZ2h0PSIxMTIiIHJ4PSIxIiBmaWxsPSIjMDBGMEZGIi8+CiAgPHJlY3QgeD0iNjQyIiB5PSI3NCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjExMiIgcng9IjEiIGZpbGw9IiMwMEYwRkYiLz48cG9seWdvbiBwb2ludHM9IjY1OCwxMjUgNzI0LDc0IDc0OCw3NCA2ODQsMTI1IiBmaWxsPSIjMDBGMEZGIi8+PHBvbHlnb24gcG9pbnRzPSI2NzMsMTIxIDY5NCwxMTYgNzQ0LDE3NCA3MjAsMTc0IiBmaWxsPSIjMDBGMEZGIi8+CiAgPHBhdGggZD0iTSA4NzAuODAgMTIyLjAxIEwgODcxLjU3IDEyMy41NiBMIDg3Mi4zMyAxMjUuMTMgTCA4NzMuMTAgMTI2LjcwIEwgODczLjg3IDEyOC4yOCBMIDg3NC42NSAxMjkuODYgTCA4NzUuNDIgMTMxLjQ2IEwgODc2LjE5IDEzMy4wNSBMIDg3Ni45NiAxMzQuNjUgTCA4NzcuNzQgMTM2LjI1IEwgODc4LjUyIDEzNy44NSBMIDg3OS4zMCAxMzkuNDQgTCA4ODAuMDggMTQxLjA0IEwgODgwLjg3IDE0Mi42MyBMIDg4MS42NiAxNDQuMjIgTCA4ODIuNDUgMTQ1LjgxIEwgODgzLjI1IDE0Ny4zOSBMIDg4NC4wNSAxNDguOTUgTCA4ODQuODYgMTUwLjUyIEwgODg1LjY3IDE1Mi4wNyBMIDg4Ni40OCAxNTMuNjEgTCA4ODcuMzEgMTU1LjEzIEwgODg4LjE0IDE1Ni42NSBMIDg4OC45NyAxNTguMTUgTCA4ODkuODEgMTU5LjYzIEwgODkwLjY2IDE2MS4xMCBMIDg5MS41MiAxNjIuNTUgTCA4OTIuMzkgMTYzLjk4IEwgODkzLjI2IDE2NS4zOSBMIDg5NC4xNCAxNjYuNzcgTCA4OTUuMDMgMTY4LjE0IEwgODk1Ljk0IDE2OS40OCBMIDg5Ni44NSAxNzAuODAgTCA4OTcuNzcgMTcyLjA5IEwgODk4LjcwIDE3My4zNSBMIDg5OS42NSAxNzQuNTkgTCA5MDAuNjAgMTc1LjgwIEwgOTAxLjU3IDE3Ni45NyBMIDkwMi41NSAxNzguMTEgTCA5MDMuNTUgMTc5LjIyIEwgOTA0LjU2IDE4MC4yOSBMIDkwNS41OCAxODEuMzMgTCA5MDYuNjEgMTgyLjMzIEwgOTA3LjY2IDE4My4yOSBMIDkwOC43MyAxODQuMjEgTCA5MDkuODEgMTg1LjA5IEwgOTEwLjkxIDE4NS45MiBMIDkxMi4wMiAxODYuNzEgTCA5MTMuMTUgMTg3LjQ1IEwgOTE0LjI5IDE4OC4xNSBMIDkxNS40NSAxODguNzkgTCA5MTYuNjMgMTg5LjM4IEwgOTE3LjgyIDE4OS45MiBMIDkxOS4wMiAxOTAuNDAgTCA5MjAuMjQgMTkwLjgyIEwgOTIxLjQ3IDE5MS4xOSBMIDkyMi43MiAxOTEuNDkgTCA5MjMuOTcgMTkxLjczIEwgOTI1LjI0IDE5MS45MiBMIDkyNi41MiAxOTIuMDQgTCA5MjcuODAgMTkyLjA5IEwgOTI4LjIwIDE4Ny45MSBMIDkyNy4xNSAxODcuNjggTCA5MjYuMTMgMTg3LjQxIEwgOTI1LjEzIDE4Ny4wOSBMIDkyNC4xNSAxODYuNzIgTCA5MjMuMjAgMTg2LjMwIEwgOTIyLjI2IDE4NS44NCBMIDkyMS4zNSAxODUuMzQgTCA5MjAuNDUgMTg0LjgwIEwgOTE5LjU2IDE4NC4yMSBMIDkxOC42OSAxODMuNTkgTCA5MTcuODMgMTgyLjkyIEwgOTE2Ljk5IDE4Mi4yMSBMIDkxNi4xNiAxODEuNDYgTCA5MTUuMzQgMTgwLjY3IEwgOTE0LjUyIDE3OS44NCBMIDkxMy43MiAxNzguOTggTCA5MTIuOTMgMTc4LjA3IEwgOTEyLjE0IDE3Ny4xMyBMIDkxMS4zNyAxNzYuMTYgTCA5MTAuNjAgMTc1LjE0IEwgOTA5Ljg0IDE3NC4wOSBMIDkwOS4wOSAxNzMuMDEgTCA5MDguMzUgMTcxLjkwIEwgOTA3LjYxIDE3MC43NSBMIDkwNi44OCAxNjkuNTcgTCA5MDYuMTYgMTY4LjM2IEwgOTA1LjQ0IDE2Ny4xMiBMIDkwNC43MyAxNjUuODUgTCA5MDQuMDMgMTY0LjU1IEwgOTAzLjMzIDE2My4yMyBMIDkwMi42MyAxNjEuODggTCA5MDEuOTQgMTYwLjUxIEwgOTAxLjI2IDE1OS4xMSBMIDkwMC41OCAxNTcuNjkgTCA4OTkuOTEgMTU2LjI1IEwgODk5LjIzIDE1NC43OSBMIDg5OC41NyAxNTMuMzEgTCA4OTcuOTAgMTUxLjgxIEwgODk3LjI0IDE1MC4yOSBMIDg5Ni41OCAxNDguNzYgTCA4OTUuOTMgMTQ3LjIxIEwgODk1LjI3IDE0NS42NCBMIDg5NC42MiAxNDQuMDcgTCA4OTMuOTcgMTQyLjQ4IEwgODkzLjMyIDE0MC44OCBMIDg5Mi42NyAxMzkuMjcgTCA4OTIuMDMgMTM3LjY1IEwgODkxLjM4IDEzNi4wMiBMIDg5MC43MyAxMzQuMzkgTCA4OTAuMDggMTMyLjc1IEwgODg5LjQzIDEzMS4xMSBMIDg4OC43OCAxMjkuNDYgTCA4ODguMTMgMTI3LjgxIEwgODg3LjQ3IDEyNi4xNSBMIDg4Ni44MSAxMjQuNTAgTCA4ODYuMTUgMTIyLjg0IEwgODg1LjQ5IDEyMS4xOSBMIDg4NC44MiAxMTkuNTQgTCA4ODQuMTUgMTE3Ljg5IEwgODgzLjQ3IDExNi4yNSBaIiBmaWxsPSIjRkYyRTkzIi8+CiAgPHBhdGggZD0iTSAxNjEuODEgMTk0LjU3IEwgMTY4LjMyIDE5Ni44NyBMIDE3NC44OSAxOTkuMDUgTCAxODEuNDkgMjAxLjE1IEwgMTg4LjE0IDIwMy4xNyBMIDE5NC44MiAyMDUuMTMgTCAyMDEuNTQgMjA3LjAxIEwgMjA4LjI4IDIwOC44MiBMIDIxNS4wNiAyMTAuNTcgTCAyMjEuODcgMjEyLjI1IEwgMjI4LjcwIDIxMy44NiBMIDIzNS41NiAyMTUuNDEgTCAyNDIuNDUgMjE2Ljg5IEwgMjQ5LjM2IDIxOC4zMiBMIDI1Ni4yOSAyMTkuNjcgTCAyNjMuMjQgMjIwLjk3IEwgMjcwLjIxIDIyMi4yMCBMIDI3Ny4yMCAyMjMuMzggTCAyODQuMjEgMjI0LjQ5IEwgMjkxLjIzIDIyNS41NCBMIDI5OC4yNyAyMjYuNTQgTCAzMDUuMzIgMjI3LjQ3IEwgMzEyLjM4IDIyOC4zNSBMIDMxOS40NSAyMjkuMTcgTCAzMjYuNTMgMjI5LjkzIEwgMzMzLjYyIDIzMC42NCBMIDM0MC43MSAyMzEuMjkgTCAzNDcuODEgMjMxLjg4IEwgMzU0LjkxIDIzMi40MiBMIDM2Mi4wMiAyMzIuOTEgTCAzNjkuMTMgMjMzLjM0IEwgMzc2LjIzIDIzMy43MiBMIDM4My4zNCAyMzQuMDUgTCAzOTAuNDQgMjM0LjMyIEwgMzk3LjU0IDIzNC41NSBMIDQwNC42NCAyMzQuNzIgTCA0MTEuNzMgMjM0Ljg0IEwgNDE4LjgxIDIzNC45MSBMIDQyNS44OCAyMzQuOTQgTCA0MzIuOTQgMjM0LjkxIEwgNDM5Ljk5IDIzNC44NCBMIDQ0Ny4wMyAyMzQuNzEgTCA0NTQuMDUgMjM0LjU0IEwgNDYxLjA2IDIzNC4zMyBMIDQ2OC4wNSAyMzQuMDcgTCA0NzUuMDIgMjMzLjc2IEwgNDgxLjk4IDIzMy40MSBMIDQ4OC45MSAyMzMuMDEgTCA0OTUuODIgMjMyLjU3IEwgNTAyLjcxIDIzMi4wOSBMIDUwOS41OCAyMzEuNTYgTCA1MTYuNDIgMjMwLjk5IEwgNTIzLjIzIDIzMC4zOCBMIDUzMC4wMSAyMjkuNzMgTCA1MzYuNzcgMjI5LjA0IEwgNTQzLjUwIDIyOC4zMSBMIDU1MC4xOSAyMjcuNTQgTCA1NTYuODUgMjI2LjczIEwgNTYzLjQ4IDIyNS44OCBMIDU3MC4wNyAyMjQuOTkgTCA1NzYuNjIgMjI0LjA2IEwgNTgzLjEzIDIyMy4xMCBMIDU4OS42MSAyMjIuMTAgTCA1OTYuMDUgMjIxLjA3IEwgNjAyLjQ0IDIyMC4wMCBMIDYwOC43OSAyMTguOTAgTCA2MTUuMTAgMjE3Ljc2IEwgNjIxLjM2IDIxNi41OSBMIDYyNy41NyAyMTUuMzggTCA2MzMuNzQgMjE0LjE1IEwgNjM5Ljg2IDIxMi44OCBMIDY0NS45MiAyMTEuNTggTCA2NTEuOTMgMjEwLjI0IEwgNjU3LjkwIDIwOC44OCBMIDY2My44MCAyMDcuNDkgTCA2NjkuNjUgMjA2LjA3IEwgNjc1LjQ1IDIwNC42MSBMIDY4MS4xOCAyMDMuMTQgTCA2ODYuODYgMjAxLjYzIEwgNjkyLjQ3IDIwMC4wOSBMIDY5OC4wMyAxOTguNTMgTCA3MDMuNTIgMTk2Ljk0IEwgNzA4Ljk1IDE5NS4zMyBMIDcxNC4zMSAxOTMuNjkgTCA3MTkuNjAgMTkyLjAzIEwgNzI0LjgzIDE5MC4zNCBMIDcyOS45OSAxODguNjMgTCA3MzUuMDcgMTg2Ljg5IEwgNzQwLjA5IDE4NS4xNCBMIDc0NS4wMyAxODMuMzYgTCA3NDkuOTAgMTgxLjU1IEwgNzU0LjY5IDE3OS43MyBMIDc1OS40MCAxNzcuODkgTCA3NjQuMDQgMTc2LjAyIEwgNzY4LjYwIDE3NC4xNCBMIDc3My4wOCAxNzIuMjQgTCA3NzcuNDggMTcwLjMyIEwgNzgxLjc5IDE2OC4zOCBMIDc4Ni4wMiAxNjYuNDIgTCA3OTAuMTcgMTY0LjQ0IEwgNzk0LjIyIDE2Mi40NSBMIDc5Ni43NiAxNjEuMTYgTCA3OTkuMjkgMTU5LjkwIEwgODAxLjgyIDE1OC42NyBMIDgwNC4zMyAxNTcuNDcgTCA4MDYuODQgMTU2LjMwIEwgODA5LjM0IDE1NS4xNiBMIDgxMS44MyAxNTQuMDUgTCA4MTQuMzIgMTUyLjk3IEwgODE2LjgwIDE1MS45MiBMIDgxOS4yNyAxNTAuOTAgTCA4MjEuNzQgMTQ5LjkxIEwgODI0LjIwIDE0OC45NSBMIDgyNi42NSAxNDguMDIgTCA4MjkuMTAgMTQ3LjExIEwgODMxLjU1IDE0Ni4yNCBMIDgzMy45OCAxNDUuMzkgTCA4MzYuNDEgMTQ0LjU3IEwgODM4Ljg0IDE0My43OCBMIDg0MS4yNiAxNDMuMDIgTCA4NDMuNjcgMTQyLjI4IEwgODQ2LjA4IDE0MS41NyBMIDg0OC40OCAxNDAuODkgTCA4NTAuODggMTQwLjIzIEwgODUzLjI3IDEzOS42MCBMIDg1NS42NiAxMzguOTkgTCA4NTguMDQgMTM4LjQxIEwgODYwLjQyIDEzNy44NiBMIDg2Mi43OSAxMzcuMzIgTCA4NjUuMTUgMTM2LjgyIEwgODY3LjUxIDEzNi4zNCBMIDg2OS44NyAxMzUuODggTCA4NzIuMjIgMTM1LjQ0IEwgODc0LjU2IDEzNS4wMyBMIDg3Ni45MCAxMzQuNjQgTCA4NzkuMjQgMTM0LjI3IEwgODgxLjU3IDEzMy45MyBMIDg4My44OSAxMzMuNjEgTCA4ODYuMjEgMTMzLjMxIEwgODg4LjUyIDEzMy4wMyBMIDg5MC44MyAxMzIuNzcgTCA4OTMuMTQgMTMyLjUzIEwgODk1LjQ0IDEzMi4zMiBMIDg5Ny43MyAxMzIuMTIgTCA5MDAuMDIgMTMxLjk1IEwgOTAyLjMwIDEzMS43OSBMIDkwNC41OCAxMzEuNjUgTCA5MDYuODUgMTMxLjUzIEwgOTA5LjEyIDEzMS40NCBMIDkxMS4zOSAxMzEuMzUgTCA5MTMuNjQgMTMxLjI5IEwgOTE1LjkwIDEzMS4yNSBMIDkxOC4xNSAxMzEuMjIgTCA5MjAuMzkgMTMxLjIxIEwgOTIyLjYzIDEzMS4yMiBMIDkyNC44NiAxMzEuMjQgTCA5MjcuMDkgMTMxLjI4IEwgOTI5LjMxIDEzMS4zMyBMIDkzMS41MyAxMzEuNDEgTCA5MzMuNzQgMTMxLjQ5IEwgOTM1Ljk1IDEzMS41OSBMIDkzNi4wNSAxMzAuNDEgTCA5MzMuODUgMTMwLjEyIEwgOTMxLjY1IDEyOS44NiBMIDkyOS40MyAxMjkuNjAgTCA5MjcuMjEgMTI5LjM3IEwgOTI0Ljk3IDEyOS4xNSBMIDkyMi43MyAxMjguOTUgTCA5MjAuNDggMTI4Ljc2IEwgOTE4LjIzIDEyOC42MCBMIDkxNS45NiAxMjguNDUgTCA5MTMuNjkgMTI4LjMyIEwgOTExLjQxIDEyOC4yMSBMIDkwOS4xMiAxMjguMTIgTCA5MDYuODIgMTI4LjA0IEwgOTA0LjUxIDEyNy45OSBMIDkwMi4yMCAxMjcuOTYgTCA4OTkuODggMTI3Ljk1IEwgODk3LjU0IDEyNy45NiBMIDg5NS4yMCAxMjcuOTkgTCA4OTIuODYgMTI4LjA0IEwgODkwLjUwIDEyOC4xMiBMIDg4OC4xNCAxMjguMjEgTCA4ODUuNzYgMTI4LjM0IEwgODgzLjM4IDEyOC40OCBMIDg4MC45OSAxMjguNjUgTCA4NzguNjAgMTI4Ljg0IEwgODc2LjE5IDEyOS4wNSBMIDg3My43OCAxMjkuMjkgTCA4NzEuMzUgMTI5LjU2IEwgODY4LjkyIDEyOS44NSBMIDg2Ni40OSAxMzAuMTYgTCA4NjQuMDQgMTMwLjUxIEwgODYxLjU4IDEzMC44OCBMIDg1OS4xMiAxMzEuMjcgTCA4NTYuNjUgMTMxLjcwIEwgODU0LjE3IDEzMi4xNSBMIDg1MS42OSAxMzIuNjMgTCA4NDkuMTkgMTMzLjEzIEwgODQ2LjY5IDEzMy42NyBMIDg0NC4xOCAxMzQuMjQgTCA4NDEuNjYgMTM0LjgzIEwgODM5LjEzIDEzNS40NiBMIDgzNi42MCAxMzYuMTEgTCA4MzQuMDYgMTM2LjgwIEwgODMxLjUxIDEzNy41MSBMIDgyOC45NSAxMzguMjYgTCA4MjYuMzkgMTM5LjA0IEwgODIzLjgyIDEzOS44NiBMIDgyMS4yNCAxNDAuNzAgTCA4MTguNjYgMTQxLjU4IEwgODE2LjA2IDE0Mi40OSBMIDgxMy40NiAxNDMuNDQgTCA4MTAuODYgMTQ0LjQyIEwgODA4LjI0IDE0NS40MyBMIDgwNS42MiAxNDYuNDggTCA4MDMuMDAgMTQ3LjU2IEwgODAwLjM2IDE0OC42OSBMIDc5Ny43MiAxNDkuODUgTCA3OTUuMDggMTUxLjA0IEwgNzkyLjQzIDE1Mi4yOCBMIDc4OS43OCAxNTMuNTUgTCA3ODUuODMgMTU1LjUwIEwgNzgxLjc5IDE1Ny40NCBMIDc3Ny42NiAxNTkuMzcgTCA3NzMuNDUgMTYxLjI4IEwgNzY5LjE1IDE2My4xOCBMIDc2NC43NyAxNjUuMDYgTCA3NjAuMzEgMTY2LjkzIEwgNzU1Ljc3IDE2OC43OCBMIDc1MS4xNSAxNzAuNjEgTCA3NDYuNDQgMTcyLjQzIEwgNzQxLjY3IDE3NC4yMiBMIDczNi44MSAxNzYuMDAgTCA3MzEuODggMTc3Ljc2IEwgNzI2Ljg4IDE3OS41MCBMIDcyMS44MSAxODEuMjEgTCA3MTYuNjcgMTgyLjkxIEwgNzExLjQ1IDE4NC41OCBMIDcwNi4xNyAxODYuMjMgTCA3MDAuODIgMTg3Ljg2IEwgNjk1LjQxIDE4OS40NyBMIDY4OS45MyAxOTEuMDUgTCA2ODQuMzkgMTkyLjYxIEwgNjc4Ljc5IDE5NC4xNCBMIDY3My4xMyAxOTUuNjQgTCA2NjcuNDEgMTk3LjEyIEwgNjYxLjYzIDE5OC41NyBMIDY1NS44MCAyMDAuMDAgTCA2NDkuOTEgMjAxLjQwIEwgNjQzLjk2IDIwMi43NiBMIDYzNy45NiAyMDQuMTAgTCA2MzEuOTIgMjA1LjQxIEwgNjI1LjgyIDIwNi42OSBMIDYxOS42NyAyMDcuOTQgTCA2MTMuNDggMjA5LjE2IEwgNjA3LjI0IDIxMC4zNCBMIDYwMC45NSAyMTEuNTAgTCA1OTQuNjIgMjEyLjYyIEwgNTg4LjI1IDIxMy43MCBMIDU4MS44MyAyMTQuNzYgTCA1NzUuMzggMjE1Ljc4IEwgNTY4Ljg5IDIxNi43NiBMIDU2Mi4zNiAyMTcuNzEgTCA1NTUuNzkgMjE4LjYyIEwgNTQ5LjE5IDIxOS40OSBMIDU0Mi41NiAyMjAuMzMgTCA1MzUuODkgMjIxLjEzIEwgNTI5LjE5IDIyMS44OSBMIDUyMi40NiAyMjIuNjEgTCA1MTUuNzEgMjIzLjI5IEwgNTA4LjkyIDIyMy45NCBMIDUwMi4xMSAyMjQuNTQgTCA0OTUuMjggMjI1LjEwIEwgNDg4LjQyIDIyNS42MiBMIDQ4MS41NCAyMjYuMTAgTCA0NzQuNjQgMjI2LjUzIEwgNDY3LjcxIDIyNi45MiBMIDQ2MC43NyAyMjcuMjcgTCA0NTMuODEgMjI3LjU3IEwgNDQ2Ljg0IDIyNy44MyBMIDQzOS44NSAyMjguMDQgTCA0MzIuODUgMjI4LjIxIEwgNDI1LjgzIDIyOC4zMyBMIDQxOC44MSAyMjguNDEgTCA0MTEuNzcgMjI4LjQzIEwgNDA0LjcyIDIyOC40MSBMIDM5Ny42NyAyMjguMzQgTCAzOTAuNjEgMjI4LjIyIEwgMzgzLjU1IDIyOC4wNSBMIDM3Ni40OCAyMjcuODMgTCAzNjkuNDEgMjI3LjU2IEwgMzYyLjM0IDIyNy4yNCBMIDM1NS4yNyAyMjYuODYgTCAzNDguMjAgMjI2LjQ0IEwgMzQxLjE0IDIyNS45NiBMIDMzNC4wNyAyMjUuNDIgTCAzMjcuMDEgMjI0Ljg0IEwgMzE5Ljk2IDIyNC4yMCBMIDMxMi45MiAyMjMuNTAgTCAzMDUuODggMjIyLjc1IEwgMjk4Ljg1IDIyMS45NCBMIDI5MS44NCAyMjEuMDggTCAyODQuODQgMjIwLjE2IEwgMjc3Ljg1IDIxOS4xOCBMIDI3MC44NyAyMTguMTQgTCAyNjMuOTEgMjE3LjA1IEwgMjU2Ljk3IDIxNS44OSBMIDI1MC4wNSAyMTQuNjggTCAyNDMuMTQgMjEzLjQxIEwgMjM2LjI2IDIxMi4wNyBMIDIyOS40MCAyMTAuNjggTCAyMjIuNTYgMjA5LjIyIEwgMjE1Ljc1IDIwNy43MSBMIDIwOC45NiAyMDYuMTMgTCAyMDIuMTkgMjA0LjQ5IEwgMTk1LjQ2IDIwMi43OSBMIDE4OC43NSAyMDEuMDIgTCAxODIuMDcgMTk5LjIwIEwgMTc1LjQyIDE5Ny4zMiBMIDE2OC44MCAxOTUuMzggTCAxNjIuMTkgMTkzLjQzIFoiIGZpbGw9IiMwMEYwRkYiLz4KICA8cGF0aCBkPSJNIDgzNC4wMCA4MC43NSBMIDgzNC43OCA4MC43NiBMIDgzNS41NCA4MC44MSBMIDgzNi4yOCA4MC44OSBMIDgzNy4wMSA4MS4wMCBMIDgzNy43NCA4MS4xNCBMIDgzOC40NiA4MS4zMiBMIDgzOS4xOCA4MS41MyBMIDgzOS44OSA4MS43NyBMIDg0MC42MiA4Mi4wNSBMIDg0MS4zNCA4Mi4zNyBMIDg0Mi4wNyA4Mi43MyBMIDg0Mi44MSA4My4xMiBMIDg0My41NSA4My41NiBMIDg0NC4zMCA4NC4wMyBMIDg0NS4wNiA4NC41NSBMIDg0NS44MiA4NS4xMSBMIDg0Ni41OSA4NS43MiBMIDg0Ny4zNiA4Ni4zNiBMIDg0OC4xMyA4Ny4wNSBMIDg0OC45MSA4Ny43OCBMIDg0OS43MCA4OC41NSBMIDg1MC40OCA4OS4zNyBMIDg1MS4yNyA5MC4yMiBMIDg1Mi4wNiA5MS4xMSBMIDg1Mi44NCA5Mi4wNCBMIDg1My42MyA5My4wMSBMIDg1NC40MiA5NC4wMiBMIDg1NS4yMCA5NS4wNiBMIDg1NS45OSA5Ni4xMyBMIDg1Ni43NyA5Ny4yNCBMIDg1Ny41NSA5OC4zOCBMIDg1OC4zMyA5OS41NSBMIDg1OS4xMSAxMDAuNzUgTCA4NTkuODggMTAxLjk4IEwgODYwLjY2IDEwMy4yMyBMIDg2MS40MyAxMDQuNTEgTCA4NjIuMjAgMTA1LjgyIEwgODYyLjk2IDEwNy4xNSBMIDg2My43MyAxMDguNTAgTCA4NjQuNDkgMTA5Ljg3IEwgODY1LjI1IDExMS4yNyBMIDg2Ni4wMSAxMTIuNjggTCA4NjYuNzcgMTE0LjExIEwgODY3LjUyIDExNS41NSBMIDg2OC4yNyAxMTcuMDEgTCA4NjkuMDMgMTE4LjQ5IEwgODY5Ljc4IDExOS45OCBMIDg3MC41MyAxMjEuNDggTCA4NzEuMjggMTIyLjk5IEwgODcyLjAzIDEyNC41MSBMIDg4NC41NiAxMTguODkgTCA4ODMuOTAgMTE3LjI5IEwgODgzLjI0IDExNS42OSBMIDg4Mi41NyAxMTQuMDkgTCA4ODEuOTAgMTEyLjUwIEwgODgxLjIzIDExMC45MiBMIDg4MC41NCAxMDkuMzUgTCA4NzkuODUgMTA3Ljc4IEwgODc5LjE2IDEwNi4yMyBMIDg3OC40NSAxMDQuNjggTCA4NzcuNzQgMTAzLjE1IEwgODc3LjAyIDEwMS42MyBMIDg3Ni4yOSAxMDAuMTIgTCA4NzUuNTUgOTguNjIgTCA4NzQuODAgOTcuMTQgTCA4NzQuMDQgOTUuNjggTCA4NzMuMjcgOTQuMjMgTCA4NzIuNDggOTIuODAgTCA4NzEuNjkgOTEuMzkgTCA4NzAuODggODkuOTkgTCA4NzAuMDUgODguNjIgTCA4NjkuMjEgODcuMjcgTCA4NjguMzYgODUuOTQgTCA4NjcuNDkgODQuNjMgTCA4NjYuNjAgODMuMzQgTCA4NjUuNjkgODIuMDggTCA4NjQuNzYgODAuODUgTCA4NjMuODEgNzkuNjQgTCA4NjIuODQgNzguNDUgTCA4NjEuODQgNzcuMzAgTCA4NjAuODIgNzYuMTcgTCA4NTkuNzggNzUuMDggTCA4NTguNzAgNzQuMDIgTCA4NTcuNjAgNzIuOTkgTCA4NTYuNDcgNzIuMDEgTCA4NTUuMzEgNzEuMDUgTCA4NTQuMTIgNzAuMTQgTCA4NTIuODkgNjkuMjcgTCA4NTEuNjMgNjguNDUgTCA4NTAuMzMgNjcuNjggTCA4NDkuMDAgNjYuOTYgTCA4NDcuNjMgNjYuMjkgTCA4NDYuMjMgNjUuNjggTCA4NDQuODAgNjUuMTMgTCA4NDMuMzQgNjQuNjUgTCA4NDEuODQgNjQuMjMgTCA4NDAuMzIgNjMuODggTCA4MzguNzcgNjMuNjEgTCA4MzcuMjAgNjMuNDEgTCA4MzUuNjEgNjMuMjkgTCA4MzQuMDAgNjMuMjUgWiIgZmlsbD0iIzAwRjBGRiIvPgogIDxwYXRoIGQ9Ik0gNzMzLjQ4IDE5OS40MSBMIDczNC43MSAyMDAuMzEgTCA3MzYuMDQgMjAwLjkzIEwgNzM3LjQyIDIwMS40MSBMIDczOC44MiAyMDEuNzUgTCA3NDAuMjUgMjAxLjk2IEwgNzQxLjcwIDIwMi4wMyBMIDc0My4xNSAyMDEuOTcgTCA3NDQuNjAgMjAxLjc4IEwgNzQ2LjA1IDIwMS40OCBMIDc0Ny40OCAyMDEuMDUgTCA3NDguODkgMjAwLjUyIEwgNzUwLjI4IDE5OS44OCBMIDc1MS42NCAxOTkuMTUgTCA3NTIuOTggMTk4LjMyIEwgNzU0LjMwIDE5Ny40MSBMIDc1NS41OSAxOTYuNDEgTCA3NTYuODcgMTk1LjM0IEwgNzU4LjExIDE5NC4yMCBMIDc1OS4zNCAxOTIuOTggTCA3NjAuNTUgMTkxLjcwIEwgNzYxLjc0IDE5MC4zNiBMIDc2Mi45MiAxODguOTYgTCA3NjQuMDggMTg3LjUwIEwgNzY1LjIyIDE4NS45OSBMIDc2Ni4zNSAxODQuNDIgTCA3NjcuNDcgMTgyLjgwIEwgNzY4LjU4IDE4MS4xMyBMIDc2OS42OCAxNzkuNDIgTCA3NzAuNzcgMTc3LjY3IEwgNzcxLjg1IDE3NS44OCBMIDc3Mi45MiAxNzQuMDQgTCA3NzMuOTkgMTcyLjE3IEwgNzc1LjA0IDE3MC4yNyBMIDc3Ni4xMCAxNjguMzMgTCA3NzcuMTQgMTY2LjM3IEwgNzc4LjE5IDE2NC4zOCBMIDc3OS4yMyAxNjIuMzYgTCA3ODAuMjYgMTYwLjMyIEwgNzgxLjI5IDE1OC4yNiBMIDc4Mi4zMiAxNTYuMTggTCA3ODMuMzUgMTU0LjA5IEwgNzg0LjM4IDE1MS45OCBMIDc4NS40MSAxNDkuODcgTCA3ODYuNDMgMTQ3Ljc0IEwgNzg3LjQ2IDE0NS42MSBMIDc4OC40OSAxNDMuNDcgTCA3ODkuNTIgMTQxLjMzIEwgNzkwLjU1IDEzOS4xOSBMIDc5MS41OCAxMzcuMDUgTCA3OTIuNjIgMTM0LjkyIEwgNzkzLjY1IDEzMi44MCBMIDc5NC42OSAxMzAuNjkgTCA3OTUuNzQgMTI4LjU5IEwgNzk2Ljc5IDEyNi41MCBMIDc5Ny44NCAxMjQuNDMgTCA3OTguOTAgMTIyLjM4IEwgNzk5Ljk2IDEyMC4zNSBMIDgwMS4wMyAxMTguMzUgTCA4MDIuMTAgMTE2LjM4IEwgODAzLjE4IDExNC40MyBMIDgwNC4yNyAxMTIuNTIgTCA4MDUuMzYgMTEwLjY0IEwgODA2LjQ1IDEwOC44MCBMIDgwNy41NiAxMDYuOTkgTCA4MDguNjYgMTA1LjIzIEwgODA5Ljc4IDEwMy41MiBMIDgxMC45MCAxMDEuODUgTCA4MTIuMDIgMTAwLjIzIEwgODEzLjE1IDk4LjY2IEwgODE0LjI4IDk3LjE0IEwgODE1LjQyIDk1LjY5IEwgODE2LjU2IDk0LjI5IEwgODE3LjcxIDkyLjk1IEwgODE4Ljg2IDkxLjY4IEwgODIwLjAwIDkwLjQ3IEwgODIxLjE1IDg5LjMyIEwgODIyLjMwIDg4LjI1IEwgODIzLjQ0IDg3LjI0IEwgODI0LjU5IDg2LjMxIEwgODI1LjczIDg1LjQ0IEwgODI2Ljg2IDg0LjY1IEwgODI4LjAwIDgzLjkzIEwgODI5LjEzIDgzLjI5IEwgODMwLjI1IDgyLjcxIEwgODMxLjM3IDgyLjIxIEwgODMyLjUwIDgxLjc3IEwgODMzLjYyIDgxLjQwIEwgODM0Ljc1IDgxLjEwIEwgODM1Ljg5IDgwLjg2IEwgODM3LjA0IDgwLjY5IEwgODM0Ljk2IDYzLjMxIEwgODMyLjgwIDYzLjYzIEwgODMwLjY5IDY0LjA4IEwgODI4LjYyIDY0LjYzIEwgODI2LjU5IDY1LjMwIEwgODI0LjYxIDY2LjA3IEwgODIyLjY3IDY2Ljk0IEwgODIwLjc5IDY3LjkwIEwgODE4Ljk2IDY4Ljk1IEwgODE3LjE4IDcwLjA4IEwgODE1LjQ0IDcxLjI4IEwgODEzLjc2IDcyLjU2IEwgODEyLjExIDczLjkwIEwgODEwLjUxIDc1LjMxIEwgODA4Ljk2IDc2Ljc4IEwgODA3LjQ0IDc4LjMxIEwgODA1Ljk2IDc5LjkwIEwgODA0LjUyIDgxLjUzIEwgODAzLjEyIDgzLjIyIEwgODAxLjc0IDg0Ljk1IEwgODAwLjQwIDg2LjcyIEwgNzk5LjA5IDg4LjU0IEwgNzk3LjgwIDkwLjQwIEwgNzk2LjU0IDkyLjMwIEwgNzk1LjMxIDk0LjIzIEwgNzk0LjEwIDk2LjIwIEwgNzkyLjkxIDk4LjE5IEwgNzkxLjc1IDEwMC4yMiBMIDc5MC42MCAxMDIuMjcgTCA3ODkuNDggMTA0LjM1IEwgNzg4LjM3IDEwNi40NiBMIDc4Ny4yOSAxMDguNTggTCA3ODYuMjIgMTEwLjczIEwgNzg1LjE2IDExMi44OSBMIDc4NC4xMiAxMTUuMDYgTCA3ODMuMTAgMTE3LjI1IEwgNzgyLjA5IDExOS40NSBMIDc4MS4xMCAxMjEuNjYgTCA3ODAuMTEgMTIzLjg4IEwgNzc5LjE0IDEyNi4xMCBMIDc3OC4xOCAxMjguMzIgTCA3NzcuMjMgMTMwLjU0IEwgNzc2LjMwIDEzMi43NiBMIDc3NS4zNyAxMzQuOTggTCA3NzQuNDUgMTM3LjE5IEwgNzczLjU0IDEzOS4zOSBMIDc3Mi42NCAxNDEuNTkgTCA3NzEuNzQgMTQzLjc3IEwgNzcwLjg2IDE0NS45MyBMIDc2OS45NyAxNDguMDggTCA3NjkuMTAgMTUwLjIwIEwgNzY4LjIzIDE1Mi4zMSBMIDc2Ny4zNyAxNTQuMzkgTCA3NjYuNTEgMTU2LjQ0IEwgNzY1LjY1IDE1OC40NyBMIDc2NC44MCAxNjAuNDcgTCA3NjMuOTYgMTYyLjQzIEwgNzYzLjExIDE2NC4zNiBMIDc2Mi4yNyAxNjYuMjQgTCA3NjEuNDMgMTY4LjA5IEwgNzYwLjYwIDE2OS45MCBMIDc1OS43NiAxNzEuNjcgTCA3NTguOTMgMTczLjM4IEwgNzU4LjEwIDE3NS4wNSBMIDc1Ny4yNyAxNzYuNjcgTCA3NTYuNDQgMTc4LjIzIEwgNzU1LjYxIDE3OS43NCBMIDc1NC43OSAxODEuMTkgTCA3NTMuOTYgMTgyLjU4IEwgNzUzLjE0IDE4My45MCBMIDc1Mi4zMiAxODUuMTcgTCA3NTEuNTAgMTg2LjM3IEwgNzUwLjY5IDE4Ny41MCBMIDc0OS44NyAxODguNTYgTCA3NDkuMDYgMTg5LjU2IEwgNzQ4LjI1IDE5MC40OCBMIDc0Ny40NSAxOTEuMzQgTCA3NDYuNjUgMTkyLjEyIEwgNzQ1Ljg1IDE5Mi44NCBMIDc0NS4wNSAxOTMuNDkgTCA3NDQuMjQgMTk0LjA4IEwgNzQzLjQzIDE5NC42MCBMIDc0Mi42MSAxOTUuMDUgTCA3NDEuNzcgMTk1LjQ1IEwgNzQwLjkwIDE5NS43OSBMIDczOS45OSAxOTYuMDYgTCA3MzkuMDQgMTk2LjI4IEwgNzM4LjAzIDE5Ni40MiBMIDczNi45NSAxOTYuNTAgTCA3MzUuODAgMTk2LjUyIEwgNzM0LjUyIDE5Ni41OSBaIiBmaWxsPSIjMDBGMEZGIi8+Cjwvc3ZnPgo="><span dir="ltr">Eng. Mostafa Ghazy</span></div><h1>مراجعة الفيزياء – الأسبوع الخامس</h1><p>الصف الثالث الثانوي · الفصل الثالث: الحث الكهرومغناطيسي</p></div></header>
+<main id="app"></main>
+
+<style>
+.wk h3{margin:0 0 4px;font-size:18px}
+.wk .m{margin:0;font-size:14px;color:var(--mute)}
+.wk .pb{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:10px 0 4px}
+.wk .pb i{display:block;height:100%;background:var(--ok)}
+.wk.lock{opacity:.7}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--brand);transition:width .25s}
+.qh{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute);gap:8px}
+.lv{border-radius:20px;padding:1px 10px;border:1px solid var(--line);white-space:nowrap}
+.lv.e{color:var(--ok);border-color:var(--ok)}.lv.m{color:var(--brand);border-color:var(--brand)}.lv.h{color:var(--bad);border-color:var(--bad)}
+.lesson{font-size:13px;font-weight:700;color:var(--brand);margin-top:10px}
+.q{font-size:18px;font-weight:600;margin:6px 0 4px}
+.opt{display:block;width:100%;text-align:right;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;margin-top:8px;font-size:16px;cursor:pointer}
+.opt.sel{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 12%,var(--card))}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.no{border-color:var(--bad);background:var(--badbg)}
+.nm{width:100%;font:inherit;font-size:17px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);margin-top:10px}
+.nm:focus{outline:2px solid var(--brand);border-color:var(--brand)}
+.numrow{display:flex;gap:10px;align-items:center;margin-top:10px}
+.numrow input{flex:1;min-width:0;font:inherit;font-size:20px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);text-align:center}
+.numrow input:focus{outline:2px solid var(--brand);border-color:var(--brand)}
+.numrow .u{font-weight:700;color:var(--mute);min-width:40px}
+.fb{border-radius:12px;padding:12px 14px;margin-top:12px;font-size:15px}
+.fb.ok{background:var(--okbg);color:var(--ok)}
+.fb.no{background:var(--badbg);color:var(--bad)}
+.fb .ex{color:var(--ink);margin-top:4px}
+.fb .ex p{margin:0 0 8px}
+.tb{border-collapse:collapse;margin:10px auto;font-size:15px;direction:rtl}
+.tb td,.tb th{border:1px solid var(--line);padding:4px 16px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 0;font-size:14px;cursor:pointer}
+.chip.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.chip.no{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.chip.cur{outline:2px solid var(--brand)}
+.score{text-align:center}
+.score .big{font-size:48px;font-weight:700;color:var(--brand);line-height:1.2}
+.bd{display:grid;grid-template-columns:1fr auto;gap:2px 12px;text-align:right;margin-top:10px;font-size:15px}
+.bd b{direction:ltr}
+.rev{border-top:1px solid var(--line);padding:10px 0;font-size:15px}
+.rev b{color:var(--bad)}
+.fig{display:block;width:100%;max-width:380px;height:auto;margin:10px auto;direction:ltr;color:var(--ink)}
+.fig .w{stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fig .thin{stroke-width:1.3}.fig .dash{stroke-dasharray:4 3}
+.fig .d{fill:currentColor}
+.fig .t{fill:currentColor;font:600 12px Cairo,system-ui,sans-serif}
+.fig .tm{fill:currentColor;font:700 11px Cairo,system-ui,sans-serif}
+.fig .s{font-size:8px;baseline-shift:sub}
+.fig .c1{stroke:var(--c1)}.fig .c2{stroke:var(--c2)}.fig .c3{stroke:var(--c3)}.fig .c4{stroke:var(--c4)}
+.fig .wire2{stroke:var(--c3);stroke-width:4}
+.fig .cyl{fill:color-mix(in srgb,var(--c1) 35%,var(--card));stroke:currentColor;stroke-width:1.6}
+.fig .cylb{fill:color-mix(in srgb,var(--c3) 35%,var(--card));stroke:currentColor;stroke-width:1.6}
+</style>
+
+<script>
+/* ============ مكتبة الرسم ============ */
+const sv=(w,h,b)=>`<svg class="fig" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="رسم توضيحي للسؤال">${b}</svg>`;
+const W=(...p)=>`<polyline class="w" points="${p.join(' ')}"/>`;
+const D=(x,y)=>`<circle class="d" cx="${x}" cy="${y}" r="3"/>`;
+const T=(x,y,s,a='middle',c='t')=>`<text class="${c}" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`;
+const L=(x1,y1,x2,y2,c='w')=>`<line class="${c}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+const AR=(x1,y1,x2,y2,lab,lx=0,ly=-8)=>{const a=Math.atan2(y2-y1,x2-x1),f=(k)=>[(x2-8*Math.cos(a+k)).toFixed(1),(y2-8*Math.sin(a+k)).toFixed(1)];const p=f(.45),q=f(-.45);
+ return L(x1,y1,x2,y2,'w thin')+`<polygon class="d" points="${x2},${y2} ${p[0]},${p[1]} ${q[0]},${q[1]}"/>`+(lab?T((x1+x2)/2+lx,(y1+y2)/2+ly,lab):'')};
+const arc=(cx,cy,r,a1,a2)=>{const p=a=>[cx+r*Math.cos(a*Math.PI/180),cy-r*Math.sin(a*Math.PI/180)];const [x1,y1]=p(a1),[x2,y2]=p(a2);return `<path class="w thin" d="M${x1.toFixed(1)} ${y1.toFixed(1)} A${r} ${r} 0 0 0 ${x2.toFixed(1)} ${y2.toFixed(1)}"/>`};
+const SYM={
+ res:'<polyline class="w" points="-20,0 -15,0 -12,-6 -6,6 0,-6 6,6 12,-6 15,0 20,0"/>',
+ vres:'<polyline class="w" points="-20,0 -15,0 -12,-6 -6,6 0,-6 6,6 12,-6 15,0 20,0"/><line class="w thin" x1="-16" y1="12" x2="14" y2="-12"/><polygon class="d" points="15,-13 8,-11 13,-6"/>',
+ bat:'<line class="w" x1="-3.5" y1="-11" x2="-3.5" y2="11"/><line class="w" style="stroke-width:3.5" x1="3.5" y1="-6" x2="3.5" y2="6"/>',
+ met:'<circle class="w" r="11" style="fill:var(--card)"/>',
+ lamp:'<circle class="w" r="11" style="fill:var(--card)"/><path class="w thin" d="M-7.8 -7.8L7.8 7.8M-7.8 7.8L7.8 -7.8"/>',
+ sw:'<circle class="d" cx="-10" cy="0" r="2"/><circle class="d" cx="10" cy="0" r="2"/><line class="w" x1="-10" y1="0" x2="9" y2="-11"/>'
+};
+const HALF={res:20,vres:20,bat:4,met:11,lamp:11,sw:10};
+function C(kind,x1,y1,x2,y2,lab='',o={}){
+ const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len,mx=(x1+x2)/2,my=(y1+y2)/2,h=HALF[kind],ang=Math.atan2(dy,dx)*180/Math.PI;
+ let g=L(x1,y1,mx-ux*h,my-uy*h)+L(mx+ux*h,my+uy*h,x2,y2)+`<g transform="translate(${mx} ${my}) rotate(${ang.toFixed(2)})">${SYM[kind]}</g>`;
+ if(kind==='met')g+=T(mx,my+4,lab,'middle','tm');
+ else if(lab)g+=T(mx+(o.lx||0),my+(o.ly===undefined?-14:o.ly),lab,o.a||'middle');
+ return g;
+}
+const sub=(a,b)=>`${a}<tspan class="s">${b}</tspan>`;
+const VB=sub('V','B');
+/* ============ أدوات رسم إضافية ============ */
+const VC=(x1,y1,x2,y2,c,lab,lx=0,ly=0,a='middle')=>{const t=Math.atan2(y2-y1,x2-x1),f=k=>(x2-10*Math.cos(t+k)).toFixed(1)+','+(y2-10*Math.sin(t+k)).toFixed(1);
+ return `<line x1="${x1}" y1="${y1}" x2="${(x2-6*Math.cos(t)).toFixed(1)}" y2="${(y2-6*Math.sin(t)).toFixed(1)}" style="stroke:var(--${c});stroke-width:2.6"/><polygon points="${x2},${y2} ${f(.42)} ${f(-.42)}" style="fill:var(--${c})"/>`+(lab?`<text class="t" x="${(x1+x2)/2+lx}" y="${(y1+y2)/2+ly}" text-anchor="${a}" style="fill:var(--${c})">${lab}</text>`:'')};
+const RECT=(x,y,w,h,s)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" style="${s}"/>`;
+const FLD=(xs,ys,ch)=>ys.map(y=>xs.map(x=>`<text class="tm" x="${x}" y="${y+4}" text-anchor="middle" style="opacity:.55">${ch}</text>`).join('')).join('');
+const rng=(a,b,s)=>{const r=[];for(let x=a;x<=b;x+=s)r.push(x);return r};
+const WR=(x,yt,yb,up,lab)=>L(x,yt,x,yb,'w wire2')+(up?AR(x,yb-28,x,yt+10):AR(x,yt+28,x,yb-10))+(lab?T(x,yt-6,lab):'');
+const PT=(x,y,n,dx=9,dy=4)=>D(x,y)+T(x+dx,y+dy,n,'start');
+const DM=(x1,x2,y,lab)=>L(x1,y,x2,y,'w thin')+L(x1,y-4,x1,y+4,'w thin')+L(x2,y-4,x2,y+4,'w thin')+T((x1+x2)/2,y-6,lab);
+const DV=(x,y1,y2,lab,a='start')=>L(x,y1,x,y2,'w thin')+L(x-4,y1,x+4,y1,'w thin')+L(x-4,y2,x+4,y2,'w thin')+T(x+(a==='end'?-7:7),(y1+y2)/2+4,lab,a);
+const AXS=(x0,y0,x1,y1,xl,yl)=>L(x0,y0,x1,y0)+L(x0,y0,x0,y1)+T(x1+4,y0+4,xl,'start')+T(x0,y1-7,yl);
+const COIL=(x1,x2,y,n,h=28)=>rng(0,n-1,1).map(i=>`<ellipse class="w" cx="${(x1+(x2-x1)*(i+.5)/n).toFixed(1)}" cy="${y}" rx="6" ry="${h}"/>`).join('');
+const MAG=(x,y,w,h,l,r)=>RECT(x,y,w/2,h,'fill:color-mix(in srgb,var(--c4) 45%,var(--card));stroke:currentColor;stroke-width:1.4')+RECT(x+w/2,y,w/2,h,'fill:color-mix(in srgb,var(--c3) 35%,var(--card));stroke:currentColor;stroke-width:1.4')+T(x+w/4,y+h/2+4,l)+T(x+3*w/4,y+h/2+4,r);
+/* ============ الأشكال ============ */
+const FIG={};
+const RAIL=(lab)=>FLD(rng(75,285,42),rng(50,140,30),'×')+L(50,34,300,34)+L(50,156,300,156)+C('res',50,156,50,34,'R',{lx:-16,ly:4})+L(200,34,200,156,'w wire2')+VC(204,95,262,95,'c1','v',0,-9)+T(200,26,'a')+T(200,174,'b')+T(312,54,'B','end')+(lab||'');
+FIG.a3=sv(330,150,MAG(24,56,86,30,'S','N')+VC(116,71,162,71,'c1','v',0,-10)+`<ellipse class="w c3" cx="230" cy="71" rx="16" ry="46" style="stroke-width:3.5"/>`+T(230,140,'حلقة معدنية'));
+FIG.a4=sv(280,180,FLD(rng(30,250,44),rng(25,155,26),'×')+`<circle class="w c3" cx="140" cy="90" r="50" style="stroke-width:3.5"/>`+T(268,16,'B','end'));
+FIG.a8=sv(330,184,RAIL());
+FIG.a9=FIG.a8;
+FIG.a11=sv(330,185,AXS(50,150,290,24,'t (s)','φ (mWb)')+W('50,150','130,50','210,50','250,150').replace('class="w"','class="w c3"')+L(50,50,130,50,'w thin dash')+L(130,50,130,150,'w thin dash')+L(210,50,210,150,'w thin dash')+T(42,54,'6','end')+T(130,168,'2')+T(210,168,'4')+T(250,168,'5'));
+FIG.a14=sv(280,190,MAG(0,0,0,0,'','')+RECT(128,14,24,28,'fill:color-mix(in srgb,var(--c4) 45%,var(--card));stroke:currentColor;stroke-width:1.4')+RECT(128,42,24,28,'fill:color-mix(in srgb,var(--c3) 35%,var(--card));stroke:currentColor;stroke-width:1.4')+T(140,33,'S')+T(140,61,'N')+VC(140,74,140,102,'c1','')+`<ellipse class="w c1" cx="140" cy="128" rx="62" ry="15" style="stroke-width:4"/>`+T(210,132,'حلقة نحاس','start'));
+FIG.a14=FIG.a14.replace(MAG(0,0,0,0,'',''),'');
+FIG.a18=sv(330,170,FLD(rng(160,310,30),rng(30,140,27),'×')+RECT(145,16,175,136,'fill:none;stroke:currentColor;stroke-width:1.2;stroke-dasharray:5 4')+RECT(40,54,60,60,'fill:none;stroke:var(--c3);stroke-width:3.5')+VC(100,84,138,84,'c1','v',0,-9)+DM(40,100,136,'10 cm'));
+FIG.b27=sv(330,190,COIL(60,140,52,6)+COIL(200,280,52,6)+L(40,52,300,52,'w thin dash')+T(100,14,'الابتدائي')+T(240,14,'الثانوي')+
+ L(66,80,66,150)+C('bat',66,150,104,150)+C('sw',104,150,134,150,'K',{ly:22})+L(134,80,134,150)+L(206,80,206,150)+C('met',206,150,274,150,'G')+L(274,80,274,150));
+FIG.b28=sv(330,185,AXS(50,150,290,24,'t (s)',sub('I','1')+' (A)')+W('50,150','105,50','215,50','270,150').replace('class="w"','class="w c1"')+L(50,50,105,50,'w thin dash')+L(105,50,105,150,'w thin dash')+L(215,50,215,150,'w thin dash')+T(42,54,'4','end')+T(105,168,'0.1')+T(215,168,'0.3')+T(270,168,'0.4'));
+FIG.b29=sv(320,180,L(40,40,40,140)+C('bat',40,40,160,40,'12 V , r = 0')+C('sw',160,40,280,40,'K')+L(280,40,280,140)+C('res',160,140,280,140,'4 Ω',{ly:22})+L(40,140,70,140)+rng(0,4,1).map(i=>`<path class="w" d="M${70+i*18} 140 a9 11 0 0 1 18 0"/>`).join('')+T(115,164,'L = 0.5 H'));
+FIG.b33=sv(330,200,L(40,30,40,170)+C('lamp',40,30,150,30,'')+T(95,12,'x')+rng(0,4,1).map(i=>`<path class="w" d="M${150+i*18} 30 a9 11 0 0 1 18 0"/>`).join('')+L(152,14,238,14,'w thin')+L(152,10,238,10,'w thin')+L(240,30,290,30)+C('lamp',40,100,150,100,'')+T(95,82,'y')+C('res',150,100,290,100,'R')+L(290,30,290,170)+D(40,100)+D(290,100)+C('bat',40,170,165,170,sub('V','B'))+C('sw',165,170,290,170,'K'));
+
+const LES={1:'الدرس الأول: قانون فاراداي وقاعدة لنز',2:'الدرس الثاني: الحث المتبادل والحث الذاتي'};
+const QS=[
+{"l":1,"d":"سهل","q":"ملف عدد لفاته 200 لفة تغير الفيض المغناطيسي المار خلاله من 3 × 10⁻³ Wb إلى 1 × 10⁻³ Wb خلال 0.1 s. متوسط القوة الدافعة الكهربية المستحثة في الملف يساوي ...........","o":["6 V","0.02 V","0.4 V","4 V"],"a":3,"e":"emf = −N Δφ<sub>m</sub> / Δt. Δφ<sub>m</sub> = 1 × 10⁻³ − 3 × 10⁻³ = −2 × 10⁻³ Wb. emf = 200 × 2 × 10⁻³ ÷ 0.1 = 4 V."},
+{"l":1,"d":"سهل","q":"طبقًا لقاعدة لنز يكون اتجاه التيار الكهربي المستحث بحيث ...........","o":["يعاكس الفيض المغناطيسي المسبب له دائمًا","يزيد من التغير في الفيض المغناطيسي المسبب له","يعاكس التغير في الفيض المغناطيسي المسبب له","يكون في نفس اتجاه حركة المغناطيس"],"a":2,"e":"التيار المستحث يولد مجالًا يعاكس التغير في الفيض وليس الفيض نفسه. عند زيادة الفيض يكون المجال المستحث عكس المجال الأصلي. وعند نقص الفيض يكون في نفس اتجاه المجال الأصلي."},
+{"l":1,"d":"سهل","f":"a3","q":"يقترب القطب الشمالي لمغناطيس من حلقة معدنية مغلقة ساكنة كما بالشكل. فإن وجه الحلقة المواجه للمغناطيس يصبح ...........","o":["قطبًا جنوبيًا وتتجاذب الحلقة مع المغناطيس","قطبًا شماليًا وتتنافر الحلقة مع المغناطيس","قطبًا شماليًا وتتجاذب الحلقة مع المغناطيس","بدون قطبية لأن الحلقة ساكنة"],"a":1,"e":"اقتراب القطب الشمالي يزيد الفيض خلال الحلقة. التيار المستحث يقاوم هذه الزيادة، فيتكون على الوجه القريب قطب مشابه (شمالي). فتتنافر الحلقة مع المغناطيس."},
+{"l":1,"d":"متوسط","f":"a4","q":"حلقة معدنية في مستوى الصفحة موضوعة في مجال مغناطيسي عمودي على الصفحة وإلى داخلها كما بالشكل. إذا زادت كثافة الفيض بمعدل منتظم، فإن التيار المستحث في الحلقة يكون ...........","o":["ثابت الشدة وعكس اتجاه عقارب الساعة","ثابت الشدة ومع اتجاه عقارب الساعة","متزايد الشدة وعكس اتجاه عقارب الساعة","منعدمًا لأن الحلقة ساكنة"],"a":0,"e":"معدل تغير الفيض منتظم، فتكون emf ثابتة ويكون التيار ثابت الشدة. الفيض إلى الداخل يزداد، فيكون المجال المستحث داخل الحلقة إلى خارج الصفحة. بقاعدة اليد اليمنى يكون التيار عكس اتجاه عقارب الساعة."},
+{"l":1,"d":"متوسط","q":"ملف عدد لفاته 50 لفة ومساحة وجهه 0.04 m² وُضع مستواه عموديًا على مجال مغناطيسي منتظم كثافة فيضه 0.5 T. إذا أدير الملف ربع دورة خلال 0.2 s، فإن متوسط emf المستحثة فيه يساوي ...........","o":["10 V","2.5 V","صفر","5 V"],"a":3,"e":"في الوضع الأول الفيض φ<sub>m</sub> = B A = 0.5 × 0.04 = 0.02 Wb. بعد ربع دورة يصبح الملف موازيًا للخطوط والفيض صفرًا. emf = 50 × 0.02 ÷ 0.2 = 5 V."},
+{"l":1,"d":"متوسط","q":"ملف عدد لفاته 100 لفة ومساحة وجهه 0.01 m² مستواه عمودي على مجال مغناطيسي منتظم كثافة فيضه 0.3 T. إذا قُلب الملف (دار نصف دورة) خلال 0.05 s، فإن متوسط emf المستحثة فيه يساوي ...........","o":["6 V","صفر","12 V","3 V"],"a":2,"e":"عند قلب الملف ينعكس اتجاه الفيض خلاله من (+B A) إلى (−B A). Δφ<sub>m</sub> = 2 B A = 2 × 0.3 × 0.01 = 6 × 10⁻³ Wb. emf = 100 × 6 × 10⁻³ ÷ 0.05 = 12 V."},
+{"l":1,"d":"سهل","q":"سلك مستقيم طوله 0.5 m يتحرك بسرعة 6 m/s عموديًا على مجال مغناطيسي منتظم كثافة فيضه 0.4 T، والسلك عمودي على كل من المجال واتجاه الحركة. emf المستحثة بين طرفيه تساوي ...........","o":["12 V","1.2 V","0.12 V","4.8 V"],"a":1,"e":"emf = B L v sin θ والزاوية بين اتجاه الحركة والمجال 90°. emf = 0.4 × 0.5 × 6 = 1.2 V."},
+{"l":1,"d":"متوسط","f":"a8","q":"في الشكل سلك ab طوله 0.4 m ينزلق جهة اليمين بسرعة 5 m/s على قضيبين مهملي المقاومة في مجال كثافة فيضه 0.5 T. إذا كانت R = 2 Ω ومقاومة السلك مهملة، فإن شدة التيار المستحث في السلك واتجاهه ...........","o":["0.5 A من b إلى a","0.5 A من a إلى b","2 A من b إلى a","2 A من a إلى b"],"a":0,"e":"emf = B L v = 0.5 × 0.4 × 5 = 1 V. I = emf ÷ R = 1 ÷ 2 = 0.5 A. نطبق قاعدة فلمنج لليد اليمنى: المجال إلى داخل الصفحة والحركة جهة اليمين، فيكون التيار في السلك لأعلى، أي من b إلى a."},
+{"l":1,"d":"صعب","t":"num","f":"a9","q":"في الشكل سلك ab طوله 0.5 m ومقاومته مهملة يتحرك جهة اليمين بسرعة ثابتة 2 m/s على قضيبين أملسين في مجال كثافة فيضه 0.8 T، والمقاومة R = 0.4 Ω. احسب القوة الخارجية اللازمة لاستمرار حركة السلك بهذه السرعة (بالنيوتن).","ans":0.8,"tol":0.01,"u":"N","e":"emf = B L v = 0.8 × 0.5 × 2 = 0.8 V. I = 0.8 ÷ 0.4 = 2 A. التيار المستحث يجعل السلك يتأثر بقوة مغناطيسية تعاكس حركته: F = B I L = 0.8 × 2 × 0.5 = 0.8 N. السرعة ثابتة فتكون القوة الخارجية مساوية لها وفي عكس اتجاهها، أي 0.8 N."},
+{"l":1,"d":"صعب","q":"سُحب ملف متصل بجلفانومتر من مجال مغناطيسي خلال زمن t فمرت بالدائرة شحنة Q. إذا سُحب الملف نفسه من نفس الموضع خلال زمن 2t، فإن متوسط شدة التيار المستحث وكمية الشحنة يصبحان على الترتيب ...........","o":["نصف ما كان ، Q/2","نفس ما كان ، 2Q","نصف ما كان ، Q","ضعف ما كان ، Q"],"a":2,"e":"I = emf / R = (N Δφ<sub>m</sub>) / (R Δt). مضاعفة الزمن تجعل متوسط التيار نصف ما كان. الشحنة = I × Δt = (N Δφ<sub>m</sub>) / R ولا تتوقف على الزمن. فتظل Q كما هي."},
+{"l":1,"d":"متوسط","f":"a11","q":"الشكل البياني يمثل تغير الفيض المغناطيسي خلال ملف مع الزمن. النسبة بين مقدار emf المستحثة في الفترة من 0 إلى 2 s ومقدارها في الفترة من 4 s إلى 5 s تساوي ...........","o":["2/1","1/2","1/1","2/5"],"a":1,"e":"مقدار emf يتناسب مع ميل الخط Δφ<sub>m</sub>/Δt. في الفترة الأولى الميل = 6 ÷ 2 = 3. في الفترة الأخيرة مقدار الميل = 6 ÷ 1 = 6. النسبة = 3 ÷ 6 = 1/2. من 2 s إلى 4 s الفيض ثابت فتكون emf صفرًا."},
+{"l":1,"d":"متوسط","q":"سلك طوله 20 cm يتحرك بسرعة 10 m/s في مجال مغناطيسي منتظم كثافة فيضه 0.5 T، بحيث كان اتجاه الحركة عموديًا على السلك ويصنع زاوية 30° مع خطوط الفيض، والسلك عمودي على المجال. emf المستحثة تساوي ...........","o":["0.5 V","1 V","0.87 V","50 V"],"a":0,"e":"emf = B L v sin θ حيث θ الزاوية بين اتجاه الحركة وخطوط الفيض. emf = 0.5 × 0.2 × 10 × sin 30°. emf = 1 × 0.5 = 0.5 V."},
+{"l":1,"d":"متوسط","f":"a14","q":"سقط مغناطيس رأسيًا خلال حلقة نحاسية مغلقة أفقية ثابتة كما بالشكل. بإهمال مقاومة الهواء، تكون عجلة سقوط المغناطيس ...........","o":["أقل من g أثناء اقترابه وأكبر من g أثناء ابتعاده","أكبر من g أثناء اقترابه وأقل من g أثناء ابتعاده","مساوية g دائمًا لأن النحاس مادة غير مغناطيسية","أقل من g أثناء اقترابه من الحلقة وأثناء ابتعاده عنها"],"a":3,"e":"أثناء الاقتراب يزداد الفيض، فتقاوم الحلقة الاقتراب بقوة تنافر لأعلى. أثناء الابتعاد يقل الفيض، فتقاوم الحلقة الابتعاد بقوة تجاذب لأعلى. القوة لأعلى في الحالتين فتكون العجلة أقل من g."},
+{"l":1,"d":"سهل","q":"يُصنع القلب الحديدي في بعض الأجهزة الكهربية على هيئة شرائح رقيقة معزولة عن بعضها، وذلك من أجل ...........","o":["زيادة التيارات الدوامية","زيادة كتلة القلب الحديدي","الحد من التيارات الدوامية وتقليل الفقد في الطاقة","منع مرور خطوط الفيض خلال القلب"],"a":2,"e":"تغير الفيض خلال القلب المعدني يولد تيارات دوامية ترفع درجة حرارته. العزل بين الشرائح يزيد المقاومة في مسار هذه التيارات. فتقل شدتها ويقل الفقد في الطاقة على هيئة حرارة."},
+{"l":1,"d":"متوسط","q":"في أي الحالات الآتية لا تتولد تيارات دوامية في قطعة من النحاس؟","o":["وضعها ساكنة داخل ملف لولبي يمر به تيار متردد","وضعها ساكنة داخل ملف لولبي يمر به تيار مستمر ثابت الشدة","سحبها بسرعة من بين قطبي مغناطيس قوي","وضعها ساكنة داخل ملف لولبي لحظة فتح دائرته"],"a":1,"e":"تتولد التيارات الدوامية عندما يتغير الفيض المغناطيسي الذي يقطع القطعة المعدنية. التيار المستمر الثابت يعطي فيضًا ثابتًا، والقطعة ساكنة، فلا يتغير الفيض. في باقي الحالات يتغير الفيض مع الزمن."},
+{"l":1,"d":"متوسط","q":"تطير طائرة المسافة بين طرفي جناحيها 40 m أفقيًا بسرعة 900 km/h في منطقة المركبة الرأسية لكثافة فيض المجال المغناطيسي الأرضي فيها 4 × 10⁻⁵ T. فرق الجهد المستحث بين طرفي الجناحين يساوي ...........","o":["0.4 V","1.44 V","0.04 V","4 V"],"a":0,"e":"نحول السرعة: 900 × 1000 ÷ 3600 = 250 m/s. المركبة الرأسية هي العمودية على الجناحين واتجاه الحركة. emf = B L v = 4 × 10⁻⁵ × 40 × 250 = 0.4 V."},
+{"l":1,"d":"متوسط","f":"a18","q":"إطار معدني مربع طول ضلعه 10 cm ومقاومته 0.2 Ω يدخل بسرعة ثابتة 2 m/s منطقة مجال مغناطيسي منتظم كثافة فيضه 0.5 T كما بالشكل. شدة التيار المستحث أثناء دخول الإطار، ثم بعد أن يصبح كله داخل المجال، على الترتيب ...........","o":["0.5 A ، 0.5 A","صفر ، 0.5 A","0.5 A ، 1 A","0.5 A ، صفر"],"a":3,"e":"أثناء الدخول يقطع ضلع واحد خطوط الفيض: emf = 0.5 × 0.1 × 2 = 0.1 V. I = 0.1 ÷ 0.2 = 0.5 A. بعد دخول الإطار كله يصبح الفيض خلاله ثابتًا. فتنعدم emf وينعدم التيار رغم استمرار الحركة."},
+{"l":1,"d":"صعب","q":"سلك طوله 0.8 m على هيئة حلقة دائرية مستواها عمودي على مجال مغناطيسي منتظم كثافة فيضه 0.5 T. إذا تغير شكل الحلقة إلى مربع خلال 0.1 s وظل مستواها عموديًا على المجال، فإن متوسط emf المستحثة يساوي تقريبًا ...........","o":["0.2 V","0.255 V","0.055 V","صفر"],"a":2,"e":"نصف قطر الحلقة r = 0.8 ÷ 2π = 0.127 m. مساحة الدائرة = π r² = 0.0509 m². ضلع المربع = 0.2 m ومساحته = 0.04 m². التغير في المساحة = 0.0109 m². emf = B ΔA ÷ Δt = 0.5 × 0.0109 ÷ 0.1 = 0.055 V."},
+{"l":1,"d":"متوسط","q":"ملف عدد لفاته 200 لفة ومساحة وجهه 0.02 m² ومقاومته 5 Ω، مستواه عمودي على مجال مغناطيسي تتزايد كثافة فيضه بمعدل 0.25 T/s، وطرفا الملف متصلان معًا. شدة التيار المستحث في الملف تساوي ...........","o":["1 A","0.2 A","5 A","0.001 A"],"a":1,"e":"emf = N A × ΔB/Δt = 200 × 0.02 × 0.25 = 1 V. I = emf ÷ R = 1 ÷ 5 = 0.2 A."},
+{"l":2,"d":"سهل","q":"ملفان متجاوران معامل الحث المتبادل بينهما 0.2 H. إذا تغيرت شدة التيار في الملف الابتدائي من 6 A إلى 1 A خلال 0.05 s، فإن متوسط emf المستحثة في الملف الثانوي يساوي ...........","o":["20 V","24 V","4 V","0.05 V"],"a":0,"e":"emf<sub>2</sub> = −M ΔI<sub>1</sub> / Δt. ΔI<sub>1</sub> = 1 − 6 = −5 A. emf<sub>2</sub> = 0.2 × 5 ÷ 0.05 = 20 V."},
+{"l":2,"d":"سهل","q":"وحدة الهنري تكافئ ...........","o":["V.A.s","V.s","Wb.A","Ω.s"],"a":3,"e":"من العلاقة L = emf × Δt / ΔI تكون وحدة الهنري (V.s) / A. وبما أن V/A = Ω فإن الهنري يكافئ Ω.s."},
+{"l":2,"d":"سهل","q":"عند فتح دائرة تحتوي على بطارية وملف حث، تكون emf المستحثة بالحث الذاتي في الملف ...........","o":["في عكس اتجاه التيار الأصلي (عكسية)","منعدمة","في نفس اتجاه التيار الأصلي (طردية)","ثابتة وتساوي القوة الدافعة للبطارية دائمًا"],"a":2,"e":"عند فتح الدائرة تتناقص شدة التيار والفيض خلال الملف. emf المستحثة تقاوم هذا النقص. فتكون في نفس اتجاه التيار الأصلي، أي طردية."},
+{"l":2,"d":"متوسط","q":"تتولد في ملف قوة دافعة مستحثة ذاتية مقدارها 12 V عندما تتناقص شدة التيار المار فيه من 4 A إلى صفر خلال 0.02 s. معامل الحث الذاتي للملف يساوي ...........","o":["0.96 H","0.06 H","0.6 H","2400 H"],"a":1,"e":"emf = L ΔI / Δt بالمقدار. 12 = L × 4 ÷ 0.02. 12 = 200 L. L = 0.06 H."},
+{"l":2,"d":"متوسط","q":"ملف لولبي طويل هوائي القلب معامل حثه الذاتي L. إذا قُطع الملف من منتصفه واستُخدم أحد النصفين فقط، فإن معامل الحث الذاتي للنصف يساوي ...........","o":["L/2","L/4","L","2L"],"a":0,"e":"L = (μ N² A) / ℓ. عند أخذ نصف الملف يصبح عدد اللفات N/2 والطول ℓ/2. N² تصبح الربع، والقسمة على نصف الطول تضاعف الناتج. L<sub>2</sub> = L × (1/4) ÷ (1/2) = L/2."},
+{"l":2,"d":"متوسط","q":"ملف عدد لفاته 500 لفة عندما يمر به تيار شدته 2 A ينتج فيضًا مغناطيسيًا 4 × 10⁻³ Wb يمر خلال كل لفة من لفاته. معامل الحث الذاتي للملف يساوي ...........","o":["2 × 10⁻³ H","4 H","0.25 H","1 H"],"a":3,"e":"من تساوي N Δφ<sub>m</sub> / Δt و L ΔI / Δt نحصل على L = (N φ<sub>m</sub>) / I. L = 500 × 4 × 10⁻³ ÷ 2 = 1 H."},
+{"l":2,"d":"متوسط","q":"ملف لولبي هوائي القلب عدد لفاته 1000 لفة وطوله 40 cm ومساحة مقطعه 2 × 10⁻³ m². معامل حثه الذاتي يساوي تقريبًا ........... (μ = 4π × 10⁻⁷ Wb/A.m)","o":["6.28 × 10⁻⁶ H","2.5 × 10⁻³ H","6.28 × 10⁻³ H","6.28 × 10⁻⁵ H"],"a":2,"e":"L = (μ N² A) / ℓ. L = 4π × 10⁻⁷ × (1000)² × 2 × 10⁻³ ÷ 0.4. L = 6.28 × 10⁻³ H."},
+{"l":2,"d":"متوسط","f":"b27","q":"في الشكل ملفان متجاوران لهما نفس المحور. عند غلق المفتاح K وبقائه مغلقًا، فإن مؤشر الجلفانومتر G المتصل بالملف الثانوي ...........","o":["ينحرف ويستقر عند قراءة ثابتة","ينحرف لحظيًا ثم يعود إلى الصفر","لا ينحرف لأن الملفين غير متصلين","يتذبذب حول الصفر باستمرار"],"a":1,"e":"لحظة الغلق ينمو التيار في الابتدائي فيتغير الفيض خلال الثانوي. فتتولد emf مستحثة وينحرف المؤشر. عندما يثبت تيار الابتدائي يثبت الفيض. فتنعدم emf ويعود المؤشر إلى الصفر."},
+{"l":2,"d":"صعب","f":"b28","q":"الشكل البياني يمثل تغير شدة التيار (I<sub>1</sub>) في ملف ابتدائي مع الزمن. إذا كان معامل الحث المتبادل بينه وبين ملف ثانوي 0.5 H، فإن emf المستحثة في الثانوي عند اللحظات 0.05 s و 0.2 s و 0.35 s على الترتيب ...........","o":["(−20 V) ، صفر ، (+20 V)","(+20 V) ، صفر ، (−20 V)","(−20 V) ، (+20 V) ، (+20 V)","(−2 V) ، صفر ، (+2 V)"],"a":0,"e":"emf<sub>2</sub> = −M ΔI<sub>1</sub> / Δt. من 0 إلى 0.1 s: −0.5 × 4 ÷ 0.1 = −20 V. من 0.1 s إلى 0.3 s التيار ثابت فتكون emf صفرًا. من 0.3 s إلى 0.4 s: −0.5 × (−4) ÷ 0.1 = +20 V."},
+{"l":2,"d":"صعب","f":"b29","q":"في الدائرة الموضحة ملف حث مهمل المقاومة الأومية. بعد غلق المفتاح K، يكون معدل نمو التيار في اللحظة التي تصل فيها شدة التيار إلى 1 A مساويًا ...........","o":["24 A/s","8 A/s","32 A/s","16 A/s"],"a":3,"e":"أثناء النمو: V<sub>B</sub> = I R + L ΔI/Δt. 12 = 1 × 4 + 0.5 × ΔI/Δt. ΔI/Δt = 8 ÷ 0.5 = 16 A/s."},
+{"l":2,"d":"صعب","q":"بطارية قوتها الدافعة 24 V ومقاومتها الداخلية مهملة وُصلت بملف حث على التوالي مع مقاومة. عندما تصل شدة التيار إلى 75% من قيمتها العظمى، يكون مقدار emf المستحثة بين طرفي الملف (بإهمال مقاومته الأومية) ...........","o":["18 V","24 V","6 V","صفر"],"a":2,"e":"القيمة العظمى للتيار I<sub>max</sub> = V<sub>B</sub> / R. عند 75% منها يكون فرق الجهد على المقاومة I R = 0.75 × 24 = 18 V. emf المستحثة = V<sub>B</sub> − I R = 24 − 18 = 6 V."},
+{"l":2,"d":"متوسط","q":"تُلف أسلاك المقاومات القياسية لفًا مزدوجًا من أجل ...........","o":["زيادة الحث الذاتي للسلك","تلاشي الحث الذاتي للسلك","تقليل المقاومة الأومية للسلك","زيادة شدة التيار المار في السلك"],"a":1,"e":"في اللف المزدوج يمر التيار في كل فرعين متجاورين في اتجاهين متضادين. فيلغي مجال أحدهما مجال الآخر. فلا ينشأ فيض خلال اللفات ويتلاشى الحث الذاتي."},
+{"l":2,"d":"متوسط","q":"عند فتح دائرة بها مغناطيس كهربي قوي تظهر شرارة بين طرفي المفتاح، وسبب ذلك أن ...........","o":["التيار ينهار في زمن قصير جدًا فتتولد emf مستحثة كبيرة","مقاومة الملف تنعدم لحظة الفتح","القوة الدافعة للبطارية تزداد لحظة الفتح","التيار يستغرق زمنًا طويلًا حتى ينعدم"],"a":0,"e":"emf = L ΔI / Δt بالمقدار. ملف المغناطيس الكهربي معامل حثه الذاتي كبير، وزمن انهيار التيار عند الفتح قصير جدًا. فتتولد emf مستحثة كبيرة تكفي لمرور شرارة في الهواء بين طرفي المفتاح."},
+{"l":2,"d":"متوسط","f":"b33","q":"في الدائرة الموضحة مصباحان متماثلان x و y، والمقاومة R تساوي المقاومة الأومية للملف. لحظة غلق المفتاح K ...........","o":["يضيء x فورًا ويتأخر y ثم تتساوى إضاءتهما","يضيء المصباحان معًا في نفس اللحظة","يضيء y فورًا ولا يضيء x أبدًا","يضيء y فورًا ويتأخر x ثم تتساوى إضاءتهما"],"a":3,"e":"عند الغلق تتولد في الملف emf عكسية تقاوم نمو التيار، فيتأخر المصباح x. المقاومة R ليس لها حث ذاتي فيضيء y فورًا. بعد ثبات التيار تنعدم emf المستحثة. ومقاومتا الفرعين متساويتان فتتساوى إضاءة المصباحين."},
+{"l":2,"d":"صعب","t":"num","q":"عند مرور تيار شدته 3 A في ملف ابتدائي ينشأ فيض مغناطيسي 6 × 10⁻⁴ Wb يمر خلال كل لفة من ملف ثانوي عدد لفاته 400 لفة. احسب متوسط emf المستحثة في الملف الثانوي (بالفولت) إذا انعدم تيار الابتدائي خلال 0.01 s.","ans":24,"tol":0.01,"u":"V","e":"emf<sub>2</sub> = N<sub>2</sub> Δφ<sub>m</sub> / Δt بالمقدار. emf<sub>2</sub> = 400 × 6 × 10⁻⁴ ÷ 0.01 = 24 V. وللتحقق: M = (N<sub>2</sub> φ<sub>m</sub>) / I<sub>1</sub> = 0.24 ÷ 3 = 0.08 H. emf<sub>2</sub> = 0.08 × 3 ÷ 0.01 = 24 V."},
+{"l":2,"d":"متوسط","q":"ملف حث هوائي القلب متصل ببطارية. إذا أعيدت التجربة بعد وضع قلب من الحديد المطاوع داخل الملف، فإن القيمة العظمى لشدة التيار والزمن اللازم للوصول إليها ...........","o":["تقل ، يزداد","لا تتغير ، يزداد","تزداد ، يقل","لا تتغير ، لا يتغير"],"a":1,"e":"القيمة العظمى للتيار = V<sub>B</sub> ÷ المقاومة الكلية، ولا تتوقف على معامل الحث الذاتي. الحديد المطاوع يزيد النفاذية μ فيزيد معامل الحث الذاتي L. فتزداد مقاومة الملف لنمو التيار ويطول الزمن."}
+];
+QS.forEach((q,i)=>{q.i=i;q.lv=q.d==="سهل"?"e":q.d==="متوسط"?"m":"h"});
+const RVF=[
+ sv(330,150,MAG(24,56,86,30,'S','N')+VC(116,71,160,71,'c1','اقتراب',0,-10)+COIL(200,290,71,5,34)+L(185,71,305,71,'w thin dash')+T(188,22,'N')+T(302,22,'S')+T(170,138,'الوجه القريب قطب مشابه فيتنافر')),
+ sv(330,180,AXS(50,145,290,24,'t','I')+`<path class="w c3" d="M50 145 C80 60 130 48 280 46"/>`+L(50,44,280,44,'w thin dash')+T(42,48,sub('I','max'),'end')+T(170,170,'نمو التيار في ملف حث'))
+];
+
+</script>
+
+<script>
+/* ============ المحرك ============ */
+const $=s=>document.querySelector(s),app=$('#app'),KEY='phys-w5-v1',N=QS.length;
+let st={cur:0,ans:{},ord:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.ans)st=s}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+/* اسم الطالب محفوظ مرة واحدة على الجهاز لكل الأسابيع (phys-name) */
+const okName=s=>/^\S{2,}(\s+\S{2,})+$/.test(s||''),clName=s=>String(s||'').replace(/\u0640/g,'').replace(/\s+/g,' ').trim();
+const getName=()=>{try{const a=localStorage.getItem('phys-name');if(a)return a;for(let i=30;i>0;i--)for(const k of['phys-w'+i+'-v1','phys-b2-w'+i+'-v1']){const s=JSON.parse(localStorage.getItem(k)||'null');if(s&&okName(clName(s.name)))return clName(s.name)}}catch(e){}return ''};
+const setName=s=>{try{localStorage.setItem('phys-name',s)}catch(e){}};
+let editName=false;if(getName())st.name=getName();
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const AD='٠١٢٣٤٥٦٧٨٩';
+const parseNum=s=>Number(s.replace(/[٠-٩]/g,d=>AD.indexOf(d)).replace(/[٫,]/g,'.').replace(/\s/g,''));
+const done=()=>Object.keys(st.ans).length, right=()=>Object.values(st.ans).filter(a=>a.ok).length;
+const RUN=/[(A-Za-z0-9ΩσρπμℓΔηΣτ°√φθλεωαβγ][A-Za-z0-9ΩσρπμℓΔηΣτ°√φθλεωαβγ²³⁻⁰¹⁴⁵⁶⁷⁸⁹×÷=+−\-\/().,:₀-₉·%>≈∝|½⟹⟵\u0001\u0002 ]*[A-Za-z0-9ΩσρπμℓΔηΣτ°√φθλεωαβγ)²³⁻⁰¹⁴⁵⁶⁷⁸⁹%\u0002]|[A-Za-z0-9ΩσρπμℓΔηΣτ°√φθλεωαβγ]/g;
+const bx0=s=>s.replace(/<sub>(.*?)<\/sub>/g,'\u0001$1\u0002').replace(/[^\u0600-\u06FF]+/g,m=>{let a=m.match(/^[\s:،.؟=⟹⟵]*/)[0];let z=m.slice(a.length).match(/[\s:،.؟=⟹⟵]*$/)[0];{const c0=m.slice(a.length,m.length-z.length);const o=(c0.match(/\(/g)||[]).length,k=(c0.match(/\)/g)||[]).length;if(o>k&&c0.endsWith('('))z='('+z;if(k>o&&c0.startsWith(')'))a=a+')'}const c=m.slice(a.length,m.length-z.length);return /[A-Za-z0-9\u0001]/.test(c)?a+'<bdi dir="ltr">'+c+'</bdi>'+z:m}).replace(/\u0001/g,'<sub>').replace(/\u0002/g,'</sub>');
+const bi0=s=>s.replace(/<sub>(.*?)<\/sub>/g,'\u0001$1\u0002').replace(RUN,m=>'<bdi dir="ltr">'+m+'</bdi>').replace(/\u0001/g,'<sub>').replace(/\u0002/g,'</sub>');
+
+const FRA="(?:\\([^()]*(?:\\([^()]*\\)[^()]*)*\\)|[A-Za-z0-9ΩσρπμℓΔηΣτ°√φθλεωαβγ²³⁻⁰¹⁴⁵⁶⁷⁸⁹·₀-₉]|\\.(?=\\d)|\\u0001[^\\u0002]*\\u0002)+";
+const FRR=new RegExp("("+FRA+")\\s*\\/\\s*("+FRA+")","g");
+const frac0=h=>h.replace(/<bdi dir="ltr">([\s\S]*?)<\/bdi>/g,(m,c)=>'<bdi dir="ltr">'+c.replace(/<sub>(.*?)<\/sub>/g,'\u0001$1\u0002').replace(FRR,(x,n,d)=>{const t=s=>s.replace(/^\((.*)\)$/,(a,b)=>/^[^()]*(\([^()]*\)[^()]*)*$/.test(b)?b:a);return '<span class="fr"><span>'+t(n)+'</span><span>'+t(d)+'</span></span>'}).replace(/\u0001/g,'<sub>').replace(/\u0002/g,'</sub>')+'</bdi>');
+const RTS='<svg viewBox="0 0 10 20" preserveAspectRatio="none"><path d="M0.5 12 L3 10.5 L6 19 L9.5 0.8" fill="none" stroke="currentColor" stroke-width="1.3" vector-effect="non-scaling-stroke"/></svg>';
+const root=s=>{let i;while((i=s.indexOf('√('))>=0){let d=0,j=i+1;for(;j<s.length;j++){if(s[j]==='(')d++;else if(s[j]===')'&&--d===0)break}s=s.slice(0,i)+'<span class="rt">'+RTS+'<span>'+s.slice(i+2,j)+'</span></span>'+s.slice(j+1)}return s};
+const frac=h=>{h=h.replace(/Wb\/(A\.m)/g,'Wb\u0003$1').replace(/\b(A|T)\/s(?![A-Za-z])/g,'$1\u0003s').replace(/(k?m|cm|N|J|W|rad|kg)\/(s|h|m|kg|cm)(?![A-Za-z])/g,'$1\u0003$2');
+ h=h.replace(/√\((?:[^()<]|<sub>.*?<\/sub>)*\)/g,m=>{const k=[...m.slice(2,-1).matchAll(/ \/ /g)];return k.length?'√('+'\u0004'+m.slice(2,-1).replace(' / ','\u0005')+'\u0006)':m});
+ h=frac0(h);h=h.replace(/\u0004([^\u0005]*)\u0005([^\u0006]*)\u0006/g,'<span class="fr"><span>$1</span><span>$2</span></span>');
+ return root(h).replace(/\u0003/g,'/')};
+const bx=s=>frac(bx0(s)),bi=s=>frac(bi0(s));
+const SHEET='https://script.google.com/macros/s/AKfycbyBQ14FgzLeAtdday3Bp1ezUkgTf0tER8yVH0WmqKvoYHVDwc7mx5n-4aEBU_Q4orD2lw/exec';
+let sendMsg='';
+function send(){
+  const by=f=>{const m={};QS.forEach(q=>{const k=f(q);m[k]=m[k]||{t:0,r:0};m[k].t++;if(st.ans[q.i]&&st.ans[q.i].ok)m[k].r++});return m};
+  const bl=by(q=>q.l),bd=by(q=>q.d);
+  const detail=QS.map(q=>{const a=st.ans[q.i];if(!a)return (q.i+1)+': لم يُحل';const t=q.t==='num'?a.val:String(q.o[a.pick]).replace(/<[^>]+>/g,'').slice(0,40);return (q.i+1)+': '+(a.ok?'صح':'غلط')+' ('+t+')'}).join(' | ')+' | الوقت: '+fmt(st.sec||0);
+  const d={week:5,name:st.name||'',score:right(),total:N,easy:bd['سهل'].r+'/'+bd['سهل'].t,med:bd['متوسط'].r+'/'+bd['متوسط'].t,hard:bd['صعب'].r+'/'+bd['صعب'].t,l1:bl[1].r+'/'+bl[1].t,l2:bl[2].r+'/'+bl[2].t,detail,time:fmt(st.sec||0)};
+  sendMsg='جارٍ إرسال نتيجتك للمدرس...';const el=$('#snd');if(el)el.textContent=sendMsg;
+  return fetch(SHEET,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(()=>{st.sent=1;save();sendMsg='تم إرسال نتيجتك للمدرس ✅'}).catch(()=>{sendMsg='تعذر الإرسال. تأكد من الإنترنت ثم اضغط إعادة الإرسال.'}).then(()=>{const e=$('#snd');if(e)e.textContent=sendMsg;const b=$('#resend');if(b)b.style.display=st.sent?'none':''});
+}
+let pick=null,navOpen=false,confirmReset=false;
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+let inQ=false;
+setInterval(()=>{if(inQ&&!document.hidden){st.sec=(st.sec||0)+1;const e=$('#tm');if(e)e.textContent='⏱ '+fmt(st.sec);if(st.sec%5===0)save()}},1000);
+const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)};
+const ask=(msg,b1,f1,b2,f2)=>{const o=document.createElement('div');o.className='md';o.innerHTML='<div class="mb" role="dialog" aria-modal="true"><p>'+msg+'</p><div class="row"><button class="btn" id="m1">'+b1+'</button><button class="btn alt" id="m2">'+b2+'</button></div></div>';document.body.appendChild(o);o.querySelector('#m1').onclick=()=>{o.remove();f1()};o.querySelector('#m2').onclick=()=>{o.remove();f2()};o.querySelector('#m1').focus()};
+app.addEventListener('click',e=>{const s=e.target.closest('svg.fig');if(!s||!s.closest('.card'))return;const o=document.createElement('div');o.className='zm';o.innerHTML='<div class="zb"></div><div class="zh">اضغط في أي مكان للإغلاق</div>';o.querySelector('.zb').appendChild(s.cloneNode(true));o.onclick=()=>o.remove();document.body.appendChild(o)});
+function finish(){const un=QS.filter(q=>!st.ans[q.i]).map(q=>q.i+1),fl=Object.keys(st.flag||{}).map(k=>+k+1);
+ if(un.length)return ask('لسه فيه '+un.length+' سؤال من غير إجابة (رقم '+un.join('، ')+'). نتيجتك مش هتتبعت للمدرس إلا بعد حل كل الأسئلة.','حل المتبقي',()=>show(un[0]-1),'اعرض النتيجة',result);
+ if(fl.length&&!st.sent)return ask('عندك '+fl.length+' سؤال معلّم للمراجعة (رقم '+fl.join('، ')+'). بعد الإرسال مش هتقدر تغيّر إجاباتك.','راجع المعلّم',()=>show(fl[0]-1),'أرسل النتيجة',result);
+ result()}
+
+
+function home(){
+  if(!pzOpen(5)&&!done()){app.innerHTML='<article class="card wk"><h3>🔒 لسه ما فتحش</h3><p class="m">يفتح '+pzFmt(pzDate(5))+'.</p><div class="row"><button class="btn" id="all">كل الأسابيع</button></div></article>';$('#all').onclick=()=>{location.href='index.html'};return}
+  inQ=false;const dn=done(),rt=right(),known=okName(st.name)&&!editName;
+  app.innerHTML=`<article class="card wk"><div style="font-size:12px;color:var(--brand);font-weight:700">الأسبوع 5</div>
+  <h3>الفصل الثالث – الدرسان الأول والثاني</h3>
+  <p class="m">${N} سؤالًا (${['سهل','متوسط','صعب'].map(k=>QS.filter(q=>q.d===k).length+' '+k).join(' · ')}) · قانون فاراداي وقاعدة لنز، والحث المتبادل والحث الذاتي</p>
+  <div class="pb"><i style="width:${dn/N*100}%"></i></div>
+  <p class="m">${dn?`حللت ${dn} من ${N} · الصحيحة ${rt}`:'لم تبدأ بعد'}</p>
+  <div class="nk" id="nk" style="display:${known?'flex':'none'}"><span>الاسم: <b></b></span><button class="flg" id="nc" style="margin:0">تغيير</button></div><input class="nm" id="nm" style="display:${known?'none':''}" placeholder="اكتب اسمك الثلاثي" maxlength="60" autocomplete="name" value="${(st.name||'').replace(/"/g,'&quot;')}"><div class="note" id="nh" style="display:none">اكتب اسمك من كلمتين على الأقل (يفضّل الاسم الثلاثي) عشان يوصل للمدرس صح.</div>
+  <div class="row"><button class="btn" id="go">${dn?(dn>=N?'عرض النتيجة':'أكمل من حيث توقفت'):'ابدأ الحل'}</button>
+  ${(dn>=N&&st.sent)?`<button class="btn alt" id="rs">${confirmReset?'تأكيد مسح الإجابات؟':'إعادة من الأول'}</button>`:''}</div><div class="row"><button class="btn alt" id="rvw">📖 مراجعة سريعة</button><button class="btn alt" id="all">⬅ كل الأسابيع</button></div></article>
+  <p class="note">تُحفظ إجاباتك وتقدمك على هذا الجهاز، وعند إنهاء كل الأسئلة تُرسل نتيجتك لمدرسك.</p>`;
+  const nm=$('#nm'),go0=$('#go');const chk=()=>{st.name=clName(nm.value);save();const okn=okName(st.name);if(okn)setName(st.name);go0.disabled=!okn;$('#nh').style.display=(st.name&&!okn)?'':'none'};nm.oninput=chk;chk();$('#nk b').textContent=st.name;$('#nc').onclick=()=>{editName=true;home();$('#nm').focus()};
+  $('#go').onclick=()=>{editName=false;if(dn>=N)return result();if(dn===0&&!st.rv)return review(()=>show(0),1);let i=st.cur;if(st.ans[i]){i=0;while(st.ans[i]&&i<N-1)i++}show(i)};
+  $('#rvw').onclick=()=>review(home);$('#all').onclick=()=>{location.href='index.html'};const rs=$('#rs');if(rs)rs.onclick=()=>{if(!confirmReset){confirmReset=true;home();return}st={cur:0,ans:{},ord:{},name:st.name};save();confirmReset=false;home()};
+  window.scrollTo(0,0);
+}
+
+function show(i){
+  st.cur=i;save();pick=null;inQ=true;
+  const q=QS[i],a=st.ans[i],num=q.t==='num',fl=!!(st.flag&&st.flag[i]);
+  if(!num&&!st.ord[i]){st.ord[i]=shuffle(q.o.map((_,k)=>k));save()}
+  const opts=num?`<div class="numrow"><input id="num" type="text" inputmode="decimal" dir="ltr" placeholder="اكتب الإجابة" ${a?'disabled value="'+a.val+'"':''}><span class="u" dir="ltr">${q.u}</span></div>`
+   :st.ord[i].map(k=>{let c='opt';if(a){if(k===q.a)c+=' ok';else if(k===a.pick)c+=' no'}return `<button class="${c}" data-k="${k}" ${a?'disabled':''}>${bi(q.o[k])}</button>`}).join('');
+  let fb='';
+  if(a){const right=num?`<bdi dir="ltr">${q.ans} ${q.u}</bdi>`:bi(q.o[q.a]);
+    fb=`<div class="fb ${a.ok?'ok':'no'}"><b>${a.ok?'إجابة صحيحة 👏':'إجابة غير صحيحة'}</b>${a.ok?'':`<div>الإجابة الصحيحة: ${right}</div>`}<div class="ex">${q.e.split(/\.\s+/).map(x=>x.trim()).filter(Boolean).map(x=>`<p>${bx(x.replace(/\.$/,'')+'.')}</p>`).join('')}</div></div>`}
+  const last=i===N-1;
+  app.innerHTML=`<div class="card"><div class="qh"><span>سؤال ${i+1} من ${N}</span><span id="tm" class="tm">⏱ ${fmt(st.sec||0)}</span><span class="lv ${q.lv}">${q.d}</span></div>
+  <div class="bar"><i style="width:${(i+(a?1:0))/N*100}%"></i></div>
+  <div class="lrow"><div class="lesson">${LES[q.l]}</div><button class="flg ${fl?'on':''}" id="fl">${fl?'🚩 معلّم':'🏳️ راجع بعدين'}</button></div>
+  <div class="q">${bi(q.q)}</div>${q.tbl||''}${q.f?FIG[q.f]:''}
+  <div id="inp">${opts}</div><div id="fb">${fb}</div>
+  <div class="row"><button class="btn alt" id="pv" ${i?'':'disabled'}>السابق</button>
+  <button class="btn" id="go" ${a?'':'disabled'}>${a?(last?'عرض النتيجة':'التالي'):'تحقق'}</button></div>
+  <div class="row"><button class="btn alt" id="rv2">📖 مراجعة القوانين</button></div>
+  <div class="row"><button class="btn alt" id="nv">${navOpen?'إخفاء قائمة الأسئلة':'قائمة الأسئلة'}</button><button class="btn alt" id="hm">بداية الأسبوع</button></div>
+  ${navOpen?`<div class="grid">${QS.map(x=>`<button class="chip ${st.ans[x.i]?(st.ans[x.i].ok?'ok':'no'):''} ${x.i===i?'cur':''} ${st.flag&&st.flag[x.i]?'fl':''}" data-j="${x.i}">${x.i+1}</button>`).join('')}</div><div class="lg"><span><span class="d ok"></span> صح</span><span><span class="d no"></span> غلط</span><span><span class="d fl"></span> معلّم للمراجعة</span></div>`:''}</div>`;
+  const go=$('#go');
+  if(!num&&!a)app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{app.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pick=+b.dataset.k;go.disabled=false});
+  if(num&&!a){const inp=$('#num');inp.oninput=()=>{go.disabled=!inp.value.trim()||isNaN(parseNum(inp.value))};inp.onkeydown=e=>{if(e.key==='Enter'&&!go.disabled)go.click()}}
+  go.onclick=()=>{if(a){last?finish():show(i+1);return}
+    let ok,rec;
+    if(num){const v=$('#num').value,x=parseNum(v);ok=Math.abs(x-q.ans)<=Math.abs(q.ans)*q.tol+1e-9;rec={val:v,ok}}
+    else{ok=pick===q.a;rec={pick,ok}}
+    st.ans[i]=rec;save();show(i)};
+  $('#pv').onclick=()=>show(i-1);
+  $('#fl').onclick=()=>{st.flag=st.flag||{};if(st.flag[i])delete st.flag[i];else st.flag[i]=1;save();show(i)};
+  $('#hm').onclick=()=>{navOpen=false;if(done()<N)toast('إجاباتك محفوظة على هذا الجهاز ✅');home()};
+  $('#nv').onclick=()=>{navOpen=!navOpen;show(i)};
+  $('#rv2').onclick=()=>review(()=>show(i));
+  app.querySelectorAll('.chip').forEach(c=>c.onclick=()=>show(+c.dataset.j));
+  if(a)$('#fb').scrollIntoView({block:'nearest'});
+}
+
+function result(){
+  inQ=false;const dn=done(),rt=right(),p=Math.round(rt/N*100);
+  const by=(f)=>{const m={};QS.forEach(q=>{const k=f(q);m[k]=m[k]||{t:0,r:0};m[k].t++;if(st.ans[q.i]&&st.ans[q.i].ok)m[k].r++});return m};
+  const bl=by(q=>q.l),bd=by(q=>q.d);
+  const msg=p>=90?'ممتاز! مستواك رائع':p>=70?'جيد جدا، راجع الأخطاء وستصل للمستوى الأعلى':p>=50?'مقبول، راجع الشرح جيدا وأعد المحاولة':'تحتاج مراجعة الدرسين ثم حاول مرة أخرى';
+  const wrong=QS.filter(q=>st.ans[q.i]&&!st.ans[q.i].ok),skipped=N-dn;
+  app.innerHTML=`<div class="card score"><div>نتيجتك في الأسبوع الخامس</div><div class="big" dir="ltr">${rt} / ${N}</div><div>${p}% – ${msg}</div><div class="note">⏱ الوقت المستغرق: ${fmt(st.sec||0)}</div>
+  ${skipped?`<div class="note">لم تحل ${skipped} سؤالًا بعد.</div>`:''}
+  <div class="bd">${Object.keys(LES).map(k=>`<span>${LES[k].split(':')[0]}</span><b>${bl[k].r} / ${bl[k].t}</b>`).join('')}
+  <span>الأسئلة السهلة</span><b>${bd['سهل'].r} / ${bd['سهل'].t}</b><span>الأسئلة المتوسطة</span><b>${bd['متوسط'].r} / ${bd['متوسط'].t}</b><span>الأسئلة الصعبة</span><b>${bd['صعب'].r} / ${bd['صعب'].t}</b></div>
+  ${skipped?'':`<div class="note" id="snd">${st.sent?'تم إرسال نتيجتك للمدرس ✅':''}</div><div class="row"><button class="btn alt" id="resend" style="${st.sent?'display:none':''}">إعادة الإرسال</button></div>`}
+  <div class="row"><button class="btn alt" id="hm">بداية الأسبوع</button>${skipped?'':'<button class="btn alt" id="pt">🖨️ طباعة / PDF</button><button class="btn alt" id="sc">📸 بطاقة النتيجة</button>'}${skipped?'<button class="btn" id="rest">حل المتبقي</button>':''}</div></div>
+  ${wrong.length?`<div class="card"><b>أسئلة تحتاج مراجعة (${wrong.length})</b> <button class="btn" id="rt" style="margin:8px 0">🔁 حل الغلط تاني</button><div class="flt"><button data-f="all" class="on">الكل</button>${Object.keys(LES).map(k=>`<button data-f="l${k}">${LES[k].split(':')[0]}</button>`).join('')}<button data-f="e">سهل</button><button data-f="m">متوسط</button><button data-f="h">صعب</button></div>${wrong.map(q=>`<div class="rev" data-l="${q.l}" data-d="${q.lv}"><div>سؤال ${q.i+1}: ${bi(q.q)}</div>${q.f?FIG[q.f]:''}<div style="margin-top:6px">${bi(q.e)}</div><button class="btn alt" style="margin-top:8px;padding:6px 14px;font-size:14px" data-j="${q.i}">افتح السؤال</button></div>`).join('')}</div>`:''}`;
+  $('#hm').onclick=home;
+  const pt=$('#pt');if(pt)pt.onclick=printAll;const scb=$('#sc');if(scb)scb.onclick=shareCard;const rtb=$('#rt');if(rtb)rtb.onclick=()=>drill(wrong,'مراجعة الأسئلة الغلط',result);
+  if(!skipped){const rb=$('#resend');if(rb)rb.onclick=send;if(!st.sent)send()}
+  const r=$('#rest');if(r)r.onclick=()=>{let i=0;while(st.ans[i]&&i<N-1)i++;show(i)};
+  app.querySelectorAll('button[data-j]').forEach(b=>b.onclick=()=>show(+b.dataset.j));
+  app.querySelectorAll('.flt button').forEach(b=>b.onclick=()=>{app.querySelectorAll('.flt button').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;app.querySelectorAll('.rev').forEach(r=>{r.style.display=(f==='all'||(f[0]==='l'?r.dataset.l===f.slice(1):r.dataset.d===f))?'':'none'})});
+  window.scrollTo(0,0);
+}
+
+function drill(list,label,back){
+ const n=list.length;let k=0,sc=0,wr=[];
+ const qL=q=>q._L||LES[q.l],qF=q=>q._F!==undefined?q._F:(q.f?FIG[q.f]:'');
+ function end(){const p=Math.round(sc/n*100);
+  app.innerHTML=`<div class="card score"><div>${label}</div><div class="big" dir="ltr">${sc} / ${n}</div><div>${p}%${wr.length?' – ركّز على الأسئلة الغلط':' – ممتاز 👏'}</div><div class="note">هذه المحاولة للتدريب فقط ولا تؤثر على درجتك المرسلة.</div><div class="row">${wr.length?'<button class="btn" id="dr">حل الغلط تاني ('+wr.length+')</button>':''}<button class="btn alt" id="db">رجوع</button></div></div>`;
+  const r=$('#dr');if(r)r.onclick=()=>drill(wr,'مراجعة الأسئلة الغلط',back);$('#db').onclick=back;window.scrollTo(0,0)}
+ function step(){
+  if(k>=n)return end();
+  const q=list[k],num=q.t==='num',ord=num?null:shuffle(q.o.map((_,i)=>i));let pk=null;
+  const draw=a=>{
+   const opts=num?`<div class="numrow"><input id="num" type="text" inputmode="decimal" dir="ltr" placeholder="اكتب الإجابة" ${a?'disabled value="'+a.val+'"':''}><span class="u" dir="ltr">${q.u}</span></div>`
+    :ord.map(j=>{let c='opt';if(a){if(j===q.a)c+=' ok';else if(j===a.pick)c+=' no'}return `<button class="${c}" data-k="${j}" ${a?'disabled':''}>${bi(q.o[j])}</button>`}).join('');
+   let fb='';if(a){const right=num?`<bdi dir="ltr">${q.ans} ${q.u}</bdi>`:bi(q.o[q.a]);
+    fb=`<div class="fb ${a.ok?'ok':'no'}"><b>${a.ok?'إجابة صحيحة 👏':'إجابة غير صحيحة'}</b>${a.ok?'':`<div>الإجابة الصحيحة: ${right}</div>`}<div class="ex">${q.e.split(/\.\s+/).map(x=>x.trim()).filter(Boolean).map(x=>`<p>${bx(x.replace(/\.$/,'')+'.')}</p>`).join('')}</div></div>`}
+   app.innerHTML=`<div class="card"><div class="qh"><span>${label} · سؤال ${k+1} من ${n}</span><span class="lv ${q.lv}">${q.d}</span></div><div class="bar"><i style="width:${(k+(a?1:0))/n*100}%"></i></div>
+   <div class="lesson">${qL(q)}</div><div class="q">${bi(q.q)}</div>${q.tbl||''}${qF(q)}<div id="inp">${opts}</div><div id="fb">${fb}</div>
+   <div class="row"><button class="btn" id="go" ${a?'':'disabled'}>${a?(k===n-1?'عرض النتيجة':'التالي'):'تحقق'}</button><button class="btn alt" id="ex">خروج</button></div></div>`;
+   const go=$('#go');
+   if(!num&&!a)app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{app.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pk=+b.dataset.k;go.disabled=false});
+   if(num&&!a){const inp=$('#num');inp.oninput=()=>{go.disabled=!inp.value.trim()||isNaN(parseNum(inp.value))};inp.onkeydown=e=>{if(e.key==='Enter'&&!go.disabled)go.click()}}
+   go.onclick=()=>{if(a){k++;step();return}
+    let ok,rec;if(num){const v=$('#num').value,x=parseNum(v);ok=Math.abs(x-q.ans)<=Math.abs(q.ans)*q.tol+1e-9;rec={val:v,ok}}else{ok=pk===q.a;rec={pick:pk,ok}}
+    if(ok)sc++;else wr.push(q);draw(rec)};
+   $('#ex').onclick=back;
+   if(a)$('#fb').scrollIntoView({block:'nearest'});else window.scrollTo(0,0)};
+  draw(null)}
+ inQ=false;step()}
+
+function printAll(){let d=document.getElementById('pr');if(!d){d=document.createElement('div');d.id='pr';document.body.appendChild(d)}
+ d.innerHTML=`<h2>PHYZIKA – مراجعة الأسبوع الخامس ${st.name?'– '+st.name:''}</h2>`+QS.map(q=>{const num=q.t==='num';return `<div class="pq"><div><b>سؤال ${q.i+1}</b> (${q.d}) – ${LES[q.l].split(':')[0]}</div><div class="q">${bi(q.q)}</div>${q.tbl||''}${q.f?FIG[q.f]:''}${num?'':'<ol>'+q.o.map((o,k)=>`<li class="${k===q.a?'c':''}">${bi(o)}</li>`).join('')+'</ol>'}<div><b>الإجابة:</b> ${num?`<bdi dir="ltr">${q.ans} ${q.u}</bdi>`:bi(q.o[q.a])}</div><div class="ex">${q.e.split(/\.\s+/).map(x=>x.trim()).filter(Boolean).map(x=>`<p>${bx(x.replace(/\.$/,'')+'.')}</p>`).join('')}</div></div>`}).join('');
+ window.print()}
+
+
+const REV={"t": "الأسبوع الخامس", "laws": [["قانون فاراداي", "emf = −N Δφ<sub>m</sub> / Δt", "الإشارة السالبة تعبر عن قاعدة لنز."], ["قاعدة لنز", "", "التيار المستحث يعاكس التغير في الفيض: الفيض يزيد فالمجال المستحث عكسه، والفيض يقل فالمجال المستحث في اتجاهه."], ["سلك يتحرك في مجال", "emf = B L v sin θ", "θ الزاوية بين اتجاه الحركة وخطوط الفيض. اتجاه التيار بقاعدة فلمنج لليد اليمنى."], ["الحث المتبادل", "emf<sub>2</sub> = −M ΔI<sub>1</sub> / Δt", "M معامل الحث المتبادل بالهنري."], ["الحث الذاتي", "emf = −L ΔI / Δt", "عند الغلق emf عكسية، وعند الفتح emf طردية."], ["معامل الحث الذاتي لملف لولبي", "L = (μ N² A) / ℓ", "يتوقف على النفاذية وعدد اللفات والمساحة والطول، ولا يتوقف على التيار."]], "tips": ["ثبات الفيض يعني emf = صفر، حتى لو كان الفيض كبيرًا أو كان الإطار يتحرك.", "ربع دورة: التغير في الفيض B A. نصف دورة: التغير 2 B A.", "اليد اليسرى للقوة على سلك به تيار، واليد اليمنى لاتجاه التيار المستحث.", "عند تقسيم ملف لولبي يتغير N وℓ معًا.", "القيمة العظمى للتيار في دائرة الملف تتحدد بالمقاومة، أما الحث الذاتي فيحدد زمن الوصول إليها."]};
+function review(back,first){
+ inQ=false;
+ const eq=e=>e?`<div class="rq" dir="ltr">${frac('<bdi dir="ltr">'+e.replace(/<sub>(.*?)<\/sub>/g,'\u0001$1\u0002').replace(/\u0001/g,'<sub>').replace(/\u0002/g,'</sub>')+'</bdi>')}</div>`:'';
+ app.innerHTML=`<div class="card"><div class="qh"><span>📖 مراجعة سريعة</span><span>${REV.t}</span></div>
+ <div class="rvh">القوانين الأساسية</div>${REV.laws.map(l=>`<div class="rv"><b>${l[0]}</b>${eq(l[1])}<div class="m">${bx(l[2])}</div></div>`).join('')}
+ <div class="rvh">رسم توضيحي</div>${RVF.join('')}
+ <div class="rvh">أخطاء شائعة</div>${REV.tips.map(t=>`<div class="tip">${bx(t)}</div>`).join('')}
+ <div class="row">${first?'<button class="btn" id="rvok">فهمت، ابدأ الحل</button><button class="btn alt" id="rvsk">تخطي</button>':'<button class="btn" id="rvok">رجوع</button>'}</div></div>`;
+ const f=()=>{st.rv=1;save();back()};$('#rvok').onclick=f;const sk=$('#rvsk');if(sk)sk.onclick=f;window.scrollTo(0,0)}
+
+const WKN=5;
+const wkState=w=>{const t=new Date(),o=w.open?new Date(w.open+'T00:00:00'):null,c=w.close?new Date(w.close+'T23:59:59'):null;return o&&t<o?'soon':(c&&t>c?'closed':'open')};
+const dfmt=s=>new Date(s+'T12:00:00').toLocaleDateString('ar-EG',{day:'numeric',month:'long'});
+function lock(s,w){inQ=false;app.innerHTML=`<div class="card"><h3>${s==='soon'?'🔒 الأسبوع ده لسه ما فتحش':'⏰ الأسبوع ده اتقفل'}</h3><p class="m">${s==='soon'?'يفتح يوم '+dfmt(w.open)+'.':'اتقفل يوم '+dfmt(w.close)+'. تقدر تتدرب على أسئلته من «التدريب الحر».'}</p><div class="row"><button class="btn" id="a1">كل الأسابيع</button><button class="btn alt" id="a2">التدريب الحر</button></div></div>`;$('#a1').onclick=()=>{location.href='index.html'};$('#a2').onclick=()=>{location.href='practice.html'}}
+async function gate(){
+ if(done()>=N)return home();
+ app.innerHTML='<div class="card"><p class="m">جارٍ التحميل…</p></div>';
+ try{const ix=await (await fetch('index.html')).text();const w=(new Function('return '+ix.match(/const WEEKS=(\[[\s\S]*?\n\]);/)[1]))().find(x=>x.n===WKN);const s=w&&wkState(w);if(s==='soon'||s==='closed')return lock(s,w)}catch(e){}
+ home()}
+async function shareCard(){
+ const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#081230');g.addColorStop(1,'#050811');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.strokeStyle='rgba(0,240,255,.06)';x.lineWidth=1;for(let i=0;i<W;i+=54){x.beginPath();x.moveTo(i,0);x.lineTo(i,H);x.stroke()}for(let j=0;j<H;j+=54){x.beginPath();x.moveTo(0,j);x.lineTo(W,j);x.stroke()}
+ x.strokeStyle='rgba(0,240,255,.5)';x.lineWidth=3;x.strokeRect(40,40,W-80,H-80);
+ const im=document.querySelector('img.logo');if(im){try{await im.decode()}catch(e){}const lw=620,lh=lw*250/930;x.drawImage(im,(W-lw)/2,120,lw,lh)}
+ const rt=right(),p=Math.round(rt/N*100);
+ x.textAlign='center';x.direction='rtl';
+ x.fillStyle='#e8f1ff';x.font='700 64px Cairo,Tahoma,sans-serif';x.fillText('مراجعة الفيزياء – الأسبوع '+WKN,W/2,500);
+ x.fillStyle='#8d9bb8';x.font='600 48px Cairo,Tahoma,sans-serif';x.fillText(st.name||'',W/2,590);
+ x.direction='ltr';x.fillStyle='#00f0ff';x.shadowColor='rgba(0,240,255,.6)';x.shadowBlur=40;x.font='700 250px Cairo,Tahoma,sans-serif';x.fillText(rt+' / '+N,W/2,880);x.shadowBlur=0;
+ x.fillStyle='#ff2e93';x.font='700 110px Cairo,Tahoma,sans-serif';x.fillText(p+'%',W/2,1030);
+ x.direction='rtl';x.fillStyle='#8d9bb8';x.font='600 44px Cairo,Tahoma,sans-serif';x.fillText('⏱ '+fmt(st.sec||0),W/2,1120);
+ x.direction='ltr';x.fillStyle='#e8f1ff';x.font='600 40px Cairo,Tahoma,sans-serif';x.fillText('Eng. Mostafa Ghazy',W/2,1230);
+ const b=await new Promise(r=>c.toBlob(r,'image/png')),f=new File([b],'phyzika-week'+WKN+'.png',{type:'image/png'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e&&e.name==='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;document.body.appendChild(a);a.click();a.remove();toast('تم حفظ البطاقة 📸')}
+
+gate();
+</script>
+<style id="phz">
+:root{--bg:#050811;--card:#0b1122;--ink:#e8f1ff;--mute:#8d9bb8;--line:#1b2845;--brand:#00f0ff;--brandink:#031018;--pink:#ff2e93;--ok:#34e0a1;--okbg:#062a21;--bad:#ff5c7a;--badbg:#2b0d19;--c1:#ffb454;--c2:#34e0a1;--c3:#00f0ff;--c4:#ff2e93}
+body{background:radial-gradient(900px 420px at 85% -80px,rgba(0,240,255,.14),transparent 70%),radial-gradient(700px 380px at 5% 110%,rgba(255,46,147,.10),transparent 70%),linear-gradient(rgba(0,240,255,.045) 1px,transparent 1px) 0 0/34px 34px,linear-gradient(90deg,rgba(0,240,255,.045) 1px,transparent 1px) 0 0/34px 34px,var(--bg);background-attachment:fixed}
+.top{background:linear-gradient(180deg,#081230,#050811);color:var(--ink);border-bottom:1px solid rgba(0,240,255,.3);box-shadow:0 10px 30px rgba(0,240,255,.07);position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.2;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='140' viewBox='0 0 420 140'%3E%3Cpath d='M0 90 Q35 30 70 90 T140 90 T210 90 T280 90 T350 90 T420 90' fill='none' stroke='%2300f0ff' stroke-width='1.2'/%3E%3Cpath d='M0 105 Q35 55 70 105 T140 105 T210 105 T280 105 T350 105 T420 105' fill='none' stroke='%23ff2e93' stroke-width='1' opacity='.7'/%3E%3C/svg%3E") left bottom/420px 140px repeat-x}
+.top .in{position:relative;z-index:1}
+.top h1{color:var(--ink)}
+.top p{color:var(--mute);opacity:1}
+.brand{opacity:1}
+.brand b{color:var(--brand);text-shadow:0 0 14px rgba(0,240,255,.45)}
+.brand span{color:var(--mute)}
+.card,a.card{background:linear-gradient(160deg,#0e1630,#080d1d);border:1px solid var(--line);border-radius:18px;box-shadow:inset 0 1px 0 rgba(0,240,255,.10),0 10px 26px rgba(0,0,0,.4)}
+a.card{transition:border-color .2s,box-shadow .2s,transform .2s}
+a.card:hover{border-color:rgba(0,240,255,.55);box-shadow:inset 0 1px 0 rgba(0,240,255,.2),0 0 22px rgba(0,240,255,.12),0 10px 26px rgba(0,0,0,.4)}
+.btn,.go{background:linear-gradient(135deg,#00f0ff,#00bcd9);color:#031018;box-shadow:0 0 18px rgba(0,240,255,.22);transition:box-shadow .2s,transform .1s}
+.btn:hover:not(:disabled),.go:hover{box-shadow:0 0 26px rgba(0,240,255,.4)}
+.btn:active:not(:disabled){transform:scale(.98)}
+.btn:disabled{background:#121a30;color:var(--mute);box-shadow:none}
+.btn.alt{background:transparent;color:var(--brand);border:1px solid rgba(0,240,255,.6);box-shadow:none}
+.bar,.wk .pb{background:#101a33}
+.bar i{background:linear-gradient(90deg,#00f0ff,#7a5cff 60%,#ff2e93);box-shadow:0 0 10px rgba(0,240,255,.5)}
+.wk .pb i{background:linear-gradient(90deg,#00f0ff,#34e0a1)}
+.lv.h{color:var(--pink);border-color:var(--pink)}
+.lesson,.w{color:var(--brand)}
+.opt{background:#0a1124;transition:border-color .15s,background .15s,box-shadow .15s}
+.opt:hover:not(.ok):not(.no){border-color:rgba(0,240,255,.5)}
+.opt.sel{border-color:var(--brand);background:rgba(0,240,255,.09);box-shadow:0 0 0 1px rgba(0,240,255,.4),0 0 16px rgba(0,240,255,.15)}
+.opt.ok{box-shadow:0 0 14px rgba(52,224,161,.2)}
+.opt.no{box-shadow:0 0 14px rgba(255,92,122,.18)}
+.opt:focus-visible,.btn:focus-visible,.chip:focus-visible,a.card:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.nm,.numrow input{background:#0a1124}
+.nm:focus,.numrow input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(0,240,255,.2)}
+.chip{background:#0a1124}
+.score .big{color:var(--brand);text-shadow:0 0 24px rgba(0,240,255,.45)}
+.fig .cyl{fill:rgba(0,240,255,.12)}
+
+.brand .logo{height:34px;width:auto;display:block}.brand b{display:none}
+
+.tm{font-variant-numeric:tabular-nums;color:var(--mute)}
+.lrow{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.flg{flex:none;margin-top:8px;font:inherit;font-size:12px;border:1px solid var(--line);background:#0a1124;color:var(--mute);border-radius:20px;padding:2px 10px;cursor:pointer;white-space:nowrap}
+.flg.on{color:var(--pink);border-color:var(--pink);box-shadow:0 0 10px rgba(255,46,147,.25)}
+.chip.fl{box-shadow:inset 0 0 0 2px var(--pink)}
+.lg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:10px;align-items:center}
+.lg .d{display:inline-block;width:12px;height:12px;border-radius:4px;border:1.5px solid var(--line);margin-inline-start:2px}
+.lg .d.ok{background:var(--okbg);border-color:var(--ok)}.lg .d.no{background:var(--badbg);border-color:var(--bad)}.lg .d.fl{border-color:var(--pink);box-shadow:inset 0 0 0 1px var(--pink)}
+.flt{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.flt button{font:inherit;font-size:13px;border:1px solid var(--line);background:#0a1124;color:var(--mute);border-radius:20px;padding:2px 12px;cursor:pointer}
+.flt button.on{color:var(--brand);border-color:var(--brand);box-shadow:0 0 10px rgba(0,240,255,.2)}
+.md{position:fixed;inset:0;background:rgba(2,4,10,.75);display:flex;align-items:center;justify-content:center;padding:18px;z-index:50}
+.mb{background:linear-gradient(160deg,#0e1630,#080d1d);border:1px solid rgba(0,240,255,.35);border-radius:18px;padding:18px;max-width:420px;width:100%;box-shadow:0 0 30px rgba(0,240,255,.15)}
+.mb p{margin:0 0 6px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#0e1630;border:1px solid rgba(0,240,255,.4);color:var(--ink);padding:8px 16px;border-radius:20px;font-size:14px;z-index:60;box-shadow:0 0 18px rgba(0,240,255,.2)}
+.card svg.fig{cursor:zoom-in}
+.zm{position:fixed;inset:0;background:rgba(2,4,10,.92);z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;cursor:zoom-out}
+.zb{width:100%;max-width:900px;background:#0a1124;border:1px solid var(--line);border-radius:16px;padding:10px}
+.zb svg{width:100%;height:auto;max-height:80vh}
+.zh{color:var(--mute);font-size:13px;margin-top:10px}
+
+.bdg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.bdg span,.bg{font-size:13px;border:1px solid rgba(255,46,147,.5);color:#ff7ab8;border-radius:20px;padding:1px 10px;display:inline-block}
+#pr{display:none}
+@media print{body>*:not(#pr){display:none!important}body{background:#fff!important}#pr{display:block!important;background:#fff;color:#000;font-size:12pt;line-height:1.7}#pr svg{filter:invert(1) hue-rotate(180deg);max-width:60%;height:auto}.pq{break-inside:avoid;border-bottom:1px solid #999;padding:8px 0}.pq li.c{font-weight:700;text-decoration:underline}.pq .ex p{margin:2px 0}}
+
+.rv{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0;background:rgba(0,240,255,.03)}
+.rv>b{color:var(--ink)}.rv .rq{font-size:19px;color:var(--brand);text-align:center;margin:4px 0;direction:ltr}
+.rv .m{font-size:14px;color:var(--mute)}
+.tip{border-inline-start:3px solid var(--pink);padding:2px 10px;margin:8px 0;font-size:15px}
+.rvh{color:var(--brand);font-weight:700;margin-top:12px}
+</style>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+<style>.nk{align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:#0a1124}.nk b{color:var(--brand)}</style>
+<style>.rt{display:inline-flex;align-items:stretch;vertical-align:middle;margin:0 2px}.rt>svg{width:9px;height:auto;flex:none}.rt>span{border-top:1.5px solid currentColor;padding:1px 3px 0 2px}bdi{display:inline-block;max-width:100%}</style>
+</body>
+</html>

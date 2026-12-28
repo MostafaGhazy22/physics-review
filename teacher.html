@@ -105,17 +105,89 @@ async function load(k){
  try{const r=await fetch(SHEET+'?key='+encodeURIComponent(k));D=await r.json();if(D.error){login(D.error==='bad key'?'الرقم السري غير صحيح':'خطأ: '+D.error);return}
   try{sessionStorage.setItem('tk',k)}catch(e){}
   WK=D.weeks[0]||null;show()}catch(e){login('تعذر الاتصال. تأكد إنك عملت Deploy لنسخة جديدة من Apps Script.')}}
-function show(){
- const A=D.attempts.filter(a=>a.week===WK),secs=t=>{const m=String(t).match(/(\d+):(\d+)/);return m?+m[1]*60+ +m[2]:null};
- const avg=A.length?(A.reduce((s,a)=>s+a.score,0)/A.length):0,ts=A.map(a=>secs(a.time)).filter(x=>x!==null),avt=ts.length?Math.round(ts.reduce((a,b)=>a+b,0)/ts.length/60):0;
- const an=D.analysis.filter(r=>r[0]===WK);
- app.innerHTML=`<div class="card"><h3>👨‍🏫 لوحة المدرس</h3><div class="flt">${D.weeks.map(w=>`<button data-w="${w}" class="${w===WK?'on':''}">الأسبوع ${w}</button>`).join('')}</div>
- <div class="bd"><span>عدد الطلاب</span><b>${A.length}</b><span>متوسط الدرجة</span><b>${avg.toFixed(1)} / ${A.length?A[0].total:35}</b><span>متوسط الوقت</span><b>${avt?avt+' د':'—'}</b></div>
- <div class="row"><button class="btn alt" id="rf">تحديث</button></div></div>
- <div class="card"><b>🏆 لوحة الشرف</b><table class="tb"><tr><th>#</th><th>الاسم</th><th>الدرجة</th><th>الوقت</th></tr>${A.map((a,i)=>`<tr><td>${i+1}</td><td>${esc(a.name)}</td><td dir="ltr">${a.score}/${a.total}</td><td dir="ltr">${a.time||'-'}</td></tr>`).join('')||'<tr><td colspan="4">لا توجد نتائج</td></tr>'}</table></div>
- <div class="card"><b>⚠️ أصعب الأسئلة (نسبة الغلط)</b>${an.slice(0,15).map(r=>`<div class="pr"><div class="m" style="display:flex;justify-content:space-between"><span>سؤال ${r[1]}</span><span dir="ltr">${r[3]} / ${r[2]} · ${r[4]}%</span></div><div class="pbar"><i style="width:${r[4]}%;background:linear-gradient(90deg,#ff2e93,#ff8a80)"></i></div>${r[5]?`<div class="m" style="font-size:12px">أكتر إجابة غلط: ${esc(r[5])}</div>`:''}</div>`).join('')||'<p class="m">لا توجد بيانات</p>'}</div>`;
+const RUN=/[(A-Za-z0-9ΩσρπμℓΔηΣτ°√φθλεωαβγ][A-Za-z0-9ΩσρπμℓΔηΣτ°√φθλεωαβγ²³⁻⁰¹⁴⁵⁶⁷⁸⁹×÷=+−\-\/().,:₀-₉·%>≈∝|½⟹⟵\u0001\u0002 ]*[A-Za-z0-9ΩσρπμℓΔηΣτ°√φθλεωαβγ)²³⁻⁰¹⁴⁵⁶⁷⁸⁹%\u0002]|[A-Za-z0-9ΩσρπμℓΔηΣτ°√φθλεωαβγ]/g;
+const bx0=s=>s.replace(/<sub>(.*?)<\/sub>/g,'\u0001$1\u0002').replace(/[^\u0600-\u06FF]+/g,m=>{let a=m.match(/^[\s:،.؟=⟹⟵]*/)[0];let z=m.slice(a.length).match(/[\s:،.؟=⟹⟵]*$/)[0];{const c0=m.slice(a.length,m.length-z.length);const o=(c0.match(/\(/g)||[]).length,k=(c0.match(/\)/g)||[]).length;if(o>k&&c0.endsWith('('))z='('+z;if(k>o&&c0.startsWith(')'))a=a+')'}const c=m.slice(a.length,m.length-z.length);return /[A-Za-z0-9\u0001]/.test(c)?a+'<bdi dir="ltr">'+c+'</bdi>'+z:m}).replace(/\u0001/g,'<sub>').replace(/\u0002/g,'</sub>');
+const bi0=s=>s.replace(/<sub>(.*?)<\/sub>/g,'\u0001$1\u0002').replace(RUN,m=>'<bdi dir="ltr">'+m+'</bdi>').replace(/\u0001/g,'<sub>').replace(/\u0002/g,'</sub>');
+
+const FRA="(?:\\([^()]*(?:\\([^()]*\\)[^()]*)*\\)|[A-Za-z0-9ΩσρπμℓΔηΣτ°√φθλεωαβγ²³⁻⁰¹⁴⁵⁶⁷⁸⁹·₀-₉]|\\.(?=\\d)|\\u0001[^\\u0002]*\\u0002)+";
+const FRR=new RegExp("("+FRA+")\\s*\\/\\s*("+FRA+")","g");
+const frac0=h=>h.replace(/<bdi dir="ltr">([\s\S]*?)<\/bdi>/g,(m,c)=>'<bdi dir="ltr">'+c.replace(/<sub>(.*?)<\/sub>/g,'\u0001$1\u0002').replace(FRR,(x,n,d)=>{const t=s=>s.replace(/^\((.*)\)$/,(a,b)=>/^[^()]*(\([^()]*\)[^()]*)*$/.test(b)?b:a);return '<span class="fr"><span>'+t(n)+'</span><span>'+t(d)+'</span></span>'}).replace(/\u0001/g,'<sub>').replace(/\u0002/g,'</sub>')+'</bdi>');
+const RTS='<svg viewBox="0 0 10 20" preserveAspectRatio="none"><path d="M0.5 12 L3 10.5 L6 19 L9.5 0.8" fill="none" stroke="currentColor" stroke-width="1.3" vector-effect="non-scaling-stroke"/></svg>';
+const root=s=>{let i;while((i=s.indexOf('√('))>=0){let d=0,j=i+1;for(;j<s.length;j++){if(s[j]==='(')d++;else if(s[j]===')'&&--d===0)break}s=s.slice(0,i)+'<span class="rt">'+RTS+'<span>'+s.slice(i+2,j)+'</span></span>'+s.slice(j+1)}return s};
+const frac=h=>{h=h.replace(/(k?m|cm|N|J|W|rad|kg)\/(s|h|m|kg|cm)(?![A-Za-z])/g,'$1\u0003$2');
+ h=h.replace(/√\((?:[^()<]|<sub>.*?<\/sub>)*\)/g,m=>{const k=[...m.slice(2,-1).matchAll(/ \/ /g)];return k.length?'√('+'\u0004'+m.slice(2,-1).replace(' / ','\u0005')+'\u0006)':m});
+ h=frac0(h);h=h.replace(/\u0004([^\u0005]*)\u0005([^\u0006]*)\u0006/g,'<span class="fr"><span>$1</span><span>$2</span></span>');
+ return root(h).replace(/\u0003/g,'/')};
+const bx=s=>frac(bx0(s)),bi=s=>frac(bi0(s));
+/* ===== بيانات الأسئلة: نص كل سؤال ودرسه بييجوا من صفحات الأسابيع نفسها ===== */
+const isB=w=>+w>200,BANK={};
+const nkey=n=>String(n||'').replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/\s+/g,' ').trim().replace(/(^| )عبد ال/g,'$1عبدال').toLowerCase();
+async function bank(b){
+ const p=b?'bac.html':'index.html';if(BANK[p])return;
+ const h=await (await fetch(p)).text(),W=(new Function('return '+h.match(/const WEEKS=(\[[\s\S]*?\n\]);/)[1]))(),o={};
+ await Promise.all(W.map(async w=>{try{const x=await (await fetch(w.file)).text();o[(b?200:0)+w.n]=Object.assign((new Function(x.match(/<script>([\s\S]*?)<\/script>/)[1]+';return {FIG,LES,QS}'))(),{n:w.n,t:w.t})}catch(e){}}));
+ BANK[p]=o}
+const wd=w=>(BANK[isB(w)?'bac.html':'index.html']||{})[w];
+let VIEW='week',STU='';
+/* 201 وما بعده = أسابيع البكالوريا، 101 و102 = امتحانات فصول تالتة ثانوي */
+const CHN=['','الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن'];
+const wkName=w=>{w=+w;return w>200?'الأسبوع '+(w-200):w>100?'امتحان الفصل '+(CHN[w-100]||w-100):'الأسبوع '+w};
+const all=()=>D.attempts.map(a=>({...a,k:nkey(a.name)}));
+/* لو الكود القديم لسه شغال، نفس الطالب بإملاء مختلف بييجي مرتين: ناخد الأعلى */
+const uniq=A=>{const m={};A.forEach(a=>{const o=m[a.k];if(!o||a.score>o.score)m[a.k]=a});return A.filter(a=>m[a.k]===a)};
+const secs=t=>{const m=String(t).match(/(\d+):(\d+)/);return m?+m[1]*60+ +m[2]:null};
+const wkBtns=()=>[[false,'تالتة ثانوي'],[true,'تانية بكالوريا']].map(([b,l])=>{const W=D.weeks.filter(w=>isB(w)===b).sort((x,y)=>x-y);return W.length?`<div class="gl">${l}</div><div class="flt">${W.map(w=>`<button data-w="${w}" class="${w===WK?'on':''}">${wkName(w)}</button>`).join('')}</div>`:''}).join('');
+const pbar=(p,c,r)=>`<div class="pr"><div class="m" style="display:flex;justify-content:space-between;gap:10px"><span>${c}</span><span dir="ltr" style="white-space:nowrap">${r}</span></div><div class="pbar"><i style="width:${p}%;${p<50?'background:linear-gradient(90deg,#ff2e93,#ff8a80)':''}"></i></div></div>`;
+const head=()=>`<div class="card"><h3>👨‍🏫 لوحة المدرس</h3><div class="flt"><button data-v="week" class="${VIEW==='week'?'on':''}">نتائج الأسبوع</button><button data-v="stu" class="${VIEW==='stu'?'on':''}">كشف الطلاب</button></div>`;
+function wire(){
  app.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{WK=+b.dataset.w;show()});
- $('#rf').onclick=()=>load(sessionStorage.getItem('tk')||'')}
+ app.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{VIEW=b.dataset.v;show()});
+ app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{STU=b.dataset.s;VIEW='stu';show();window.scrollTo(0,0)});
+ const rf=$('#rf');if(rf)rf.onclick=()=>{const k=sessionStorage.getItem('tk')||'';if(k)load(k);else login()}}
+function show(){
+ try{localStorage.setItem('phys-teacher','1')}catch(e){} /* على جهاز المدرس كل الأسابيع مفتوحة للمعاينة */
+ const b=isB(WK),p=b?'bac.html':'index.html';
+ VIEW==='stu'?showStu():showWeek();wire();
+ if(WK&&!BANK[p])bank(b).then(()=>{if(isB(WK)===b)show()}).catch(()=>{})}
+const stBtn=a=>`<button class="lk" data-s="${esc(a.k).replace(/"/g,'&quot;')}">${esc(a.name)}</button>`;
+function showWeek(){
+ const E=all(),A=uniq(E.filter(a=>a.week===WK)),B=wd(WK);
+ const avg=A.length?(A.reduce((s,a)=>s+a.score,0)/A.length):0,ts=A.map(a=>secs(a.time)).filter(x=>x!==null),avt=ts.length?Math.round(ts.reduce((a,b)=>a+b,0)/ts.length/60):0;
+ const did=new Set(A.map(a=>a.k)),miss=uniq(E.filter(a=>isB(a.week)===isB(WK)&&!did.has(a.k))).sort((a,b)=>a.name.localeCompare(b.name,'ar'));
+ const an=D.analysis.filter(r=>r[0]===WK);
+ app.innerHTML=head()+wkBtns()+`<div class="bd"><span>عدد الطلاب</span><b>${A.length}</b><span>متوسط الدرجة</span><b>${avg.toFixed(1)} / ${A.length?A[0].total:35}</b><span>متوسط الوقت</span><b>${avt?avt+' د':'—'}</b></div>
+ <div class="row"><button class="btn alt" id="rf">تحديث</button></div></div>
+ <div class="card"><b>📭 لسه ما حلّوش الأسبوع ده (${miss.length})</b>${miss.length?`<div class="nl">${miss.map(a=>`<button data-s="${esc(a.k).replace(/"/g,'&quot;')}">${esc(a.name)}</button>`).join('')}</div>`:'<p class="m">كل الطلاب المعروفين حلّوا.</p>'}<p class="m" style="font-size:12px;margin:8px 0 0">القائمة من أسماء الطلاب اللي بعتوا نتيجة في أي أسبوع تاني من نفس الصف. طالب ما بعتش أي نتيجة خالص مش هيظهر هنا.</p></div>
+ <div class="card"><b>🏆 لوحة الشرف</b><table class="tb"><tr><th>#</th><th>الاسم</th><th>أحسن درجة</th><th>أول مرة</th><th>الوقت</th></tr>${A.map((a,i)=>`<tr><td>${i+1}</td><td>${stBtn(a)}</td><td dir="ltr">${a.score}/${a.total}</td><td><bdi dir="ltr">${a.first===undefined?'—':a.first+'/'+a.total}</bdi>${a.n>1?` <small style="color:var(--pink)">(${a.n===2?'مرتين':a.n+(a.n<11?' مرات':' مرة')})</small>`:''}</td><td dir="ltr">${a.time||'-'}</td></tr>`).join('')||'<tr><td colspan="5">لا توجد نتائج</td></tr>'}</table><p class="m" style="font-size:12px">«أول مرة» هي الدرجة قبل ما الطالب يشوف الإجابات ويعيد. اضغط على الاسم تشوف كشفه.</p></div>
+ <div class="card"><b>⚠️ أصعب الأسئلة (نسبة الغلط)</b>${an.filter(r=>r[3]>0).slice(0,15).map(r=>{const q=B&&B.QS[r[1]-1];return `<div class="hq">${pbar(100-r[4],`سؤال ${r[1]}${q?' · '+q.d:''}`,`${r[3]} / ${r[2]} · ${r[4]}%`).replace(/width:\d+%;[^"]*/,`width:${r[4]}%;background:linear-gradient(90deg,#ff2e93,#ff8a80)`)}${q?`<div class="q">${bi(q.q)}</div>${q.tbl||''}`:''}${r[5]?`<div class="m">أكتر إجابة غلط: ${bi(esc(r[5]))}</div>`:''}${q?`<details><summary>${q.f?'الرسم والاختيارات والإجابة':'الاختيارات والإجابة'}</summary>${q.f?B.FIG[q.f]:''}${q.t==='num'?`<p>الإجابة: <bdi dir="ltr">${q.ans} ${q.u}</bdi></p>`:`<ol>${q.o.map((o,i)=>`<li class="${i===q.a?'c':''}">${bi(o)}${i===q.a?' ✓':''}</li>`).join('')}</ol>`}</details>`:''}</div>`}).join('')||'<p class="m">لا توجد بيانات</p>'}</div>`}
+/* كشف الطالب: الدرس الضعيف محسوب من أول محاولة في كل أسبوع، لأن الإعادة بتيجي بعد ما الطالب شاف الإجابات */
+function showStu(){
+ const b=isB(WK),E=all().filter(a=>isB(a.week)===b),names={};E.forEach(a=>{names[a.k]=a.name});
+ const ks=Object.keys(names).sort((x,y)=>names[x].localeCompare(names[y],'ar'));if(!names[STU])STU=ks[0]||'';
+ const gr=[[false,'تالتة ثانوي'],[true,'تانية بكالوريا']].filter(([g])=>D.weeks.some(w=>isB(w)===g));
+ let out=head()+(gr.length>1?`<div class="flt">${gr.map(([g,l])=>`<button data-w="${Math.max(...D.weeks.filter(w=>isB(w)===g))}" class="${g===b?'on':''}">${l}</button>`).join('')}</div>`:'')+`<label class="m" for="ss">اختار الطالب</label><select class="sel" id="ss">${ks.map((k,i)=>`<option value="${i}"${k===STU?' selected':''}>${esc(names[k])}</option>`).join('')}</select><div class="row"><button class="btn alt" id="rf">تحديث</button></div></div>`;
+ if(STU){
+  const W=D.weeks.filter(w=>isB(w)===b).sort((x,y)=>x-y),mine={};uniqBy(E.filter(a=>a.k===STU)).forEach(a=>mine[a.week]=a);
+  const L=[],has=Object.values(mine).some(a=>a.fq);
+  W.forEach(w=>{const a=mine[w],B=wd(w);if(!a||!a.fq||!B)return;const m={};B.QS.forEach((q,i)=>{const c=a.fq[i];if(c!=='1'&&c!=='0')return;const x=m[q.l]=m[q.l]||{r:0,t:0,bad:[]};x.t++;c==='1'?x.r++:x.bad.push(i+1)});Object.keys(m).forEach(l=>L.push({w,name:B.LES[l],...m[l]}))});
+  L.sort((x,y)=>x.r/x.t-y.r/y.t);const weak=L.filter(x=>x.r/x.t<.6),miss=W.filter(w=>!mine[w]);
+  const A=Object.values(mine),pct=A.length?Math.round(A.reduce((s,a)=>s+(a.first!==undefined?a.first:a.score)/a.total,0)/A.length*100):0;
+  out+=`<div class="card"><h3>${esc(names[STU])}</h3><p class="m">حل ${A.length} من ${W.length} أسابيع · ${has?'متوسط أول محاولة':'متوسطه'} ${pct}%</p>
+  ${has&&L.length?`<div class="fb ${weak.length?'no':'ok'}"><b>${weak.length?'محتاج يراجع:':'مفيش درس أقل من 60%'}</b>${weak.length?weak.slice(0,3).map(x=>`<div>${esc(x.name)} (${Math.round(x.r/x.t*100)}%)</div>`).join(''):''}</div>`:''}
+  ${miss.length?`<p class="m">لسه ما حلّش: ${miss.map(wkName).join('، ')}</p>`:''}
+  <div class="tw"><table class="tb"><tr><th>الأسبوع</th><th>أعلى درجة</th><th>أول محاولة</th><th>المحاولات</th><th>الوقت</th></tr>${W.map(w=>{const a=mine[w];return a?`<tr><td>${wkName(w).replace('الأسبوع ','')}</td><td dir="ltr">${a.score}/${a.total}</td><td dir="ltr">${a.first!==undefined?a.first+'/'+a.total:'—'}</td><td>${a.n||'—'}</td><td dir="ltr">${a.time||'-'}</td></tr>`:`<tr><td>${wkName(w).replace('الأسبوع ','')}</td><td colspan="4" style="color:var(--mute)">لم يحل</td></tr>`}).join('')}</table></div></div>`;
+  out+=`<div class="card"><b>📚 مستواه في كل درس (من الأضعف للأقوى)</b>${L.length?L.map(x=>pbar(Math.round(x.r/x.t*100),`${wkName(x.w)} · ${esc(x.name)}`,`${x.r} / ${x.t} · ${Math.round(x.r/x.t*100)}%`)+(x.bad.length?`<div class="m" style="font-size:12px">غلط في أسئلة: ${x.bad.join('، ')}</div>`:'')).join('')+'<p class="m" style="font-size:12px;margin-top:10px">محسوب من أول محاولة للطالب في كل أسبوع.</p>':`<p class="m">${has?'جارٍ تحميل الدروس…':'التفاصيل دي بتظهر بعد ما تلصق كود Apps Script الجديد وتعمل له New version.'}</p>`}</div>`;
+  /* رسالة ولي الأمر: بدرجة أول محاولة لو متاحة */
+  const fs=a=>a.first!==undefined?a.first:a.score;
+  const msg=['السلام عليكم ورحمة الله،','تقرير الفيزياء: '+names[STU],'',...W.filter(w=>mine[w]).map(w=>`${wkName(w)}: ${fs(mine[w])} من ${mine[w].total}`+(mine[w].score>fs(mine[w])?` (وبعد الإعادة ${mine[w].score})`:'')),
+   ...(miss.length?['','لسه من غير حل: '+miss.map(wkName).join('، ')]:[]),
+   ...(weak.length?['','محتاجين نركز على:',...weak.slice(0,3).map(x=>'- '+x.name.replace(/<[^>]+>/g,''))]:[]),
+   '','م. مصطفى غازي – PHYZIKA'].join('\n');
+  out+=`<div class="card"><b>✉️ رسالة لولي الأمر</b><textarea class="sel" id="pm" rows="${Math.min(16,msg.split('\n').length+2)}" aria-label="رسالة لولي الأمر">${esc(msg)}</textarea><div class="row"><button class="btn" id="cp">انسخ الرسالة</button></div><p class="m" style="font-size:12px;margin:8px 0 0">تقدر تعدّل الكلام قبل ما تنسخه.</p></div>`}
+ else out+='<div class="card"><p class="m">لا توجد نتائج لسه.</p></div>';
+ app.innerHTML=out;const ss=$('#ss');if(ss)ss.onchange=()=>{STU=ks[+ss.value];show()};
+ const cp=$('#cp');if(cp)cp.onclick=async()=>{const x=$('#pm');try{await navigator.clipboard.writeText(x.value)}catch(e){x.select();document.execCommand('copy')}cp.textContent='اتنسخت ✅';setTimeout(()=>{cp.textContent='انسخ الرسالة'},2000)}}
+const uniqBy=A=>{const m={};A.forEach(a=>{const o=m[a.week];if(!o||a.score>o.score)m[a.week]=a});return Object.values(m)};
 login();
 
 </script>
@@ -183,5 +255,7 @@ a.card:hover{border-color:rgba(0,240,255,.55);box-shadow:inset 0 1px 0 rgba(0,24
 @media print{body>*:not(#pr){display:none!important}body{background:#fff!important}#pr{display:block!important;background:#fff;color:#000;font-size:12pt;line-height:1.7}#pr svg{filter:invert(1) hue-rotate(180deg);max-width:60%;height:auto}.pq{break-inside:avoid;border-bottom:1px solid #999;padding:8px 0}.pq li.c{font-weight:700;text-decoration:underline}.pq .ex p{margin:2px 0}}
 .tb{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}.tb th,.tb td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:start}.tb th{color:var(--brand)}.pr{margin-top:10px}.pbar{height:6px;background:#101a33;border-radius:6px;overflow:hidden;margin:4px 0}.pbar i{display:block;height:100%;background:linear-gradient(90deg,#00f0ff,#34e0a1)}</style>
 <script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+<style>.gl{font-size:12px;color:var(--mute);margin:10px 0 -4px}.lk{font:inherit;background:none;border:0;padding:0;color:var(--ink);text-decoration:underline;text-decoration-color:rgba(0,240,255,.5);text-underline-offset:4px;cursor:pointer;text-align:start}.lk:focus-visible{outline:2px solid var(--brand)}.nl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.nl button{font:inherit;font-size:14px;border:1px solid var(--line);background:#0a1124;color:var(--ink);border-radius:20px;padding:2px 12px;cursor:pointer}.hq{padding:12px 0;border-top:1px solid var(--line)}.hq .q{font-size:16px}.hq details{margin-top:6px}.hq summary{cursor:pointer;color:var(--brand);font-size:14px}.hq ol{margin:6px 0;padding-inline-start:22px}.hq li.c{color:var(--ok);font-weight:700}.sel{width:100%;font:inherit;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:#0a1124;color:var(--ink);margin-top:8px}.tw{overflow-x:auto}</style>
+<style>.rt{display:inline-flex;align-items:stretch;vertical-align:middle;margin:0 2px}.rt>svg{width:9px;height:auto;flex:none}.rt>span{border-top:1.5px solid currentColor;padding:1px 3px 0 2px}bdi{display:inline-block;max-width:100%}</style>
 </body>
 </html>
