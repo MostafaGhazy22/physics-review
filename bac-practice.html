@@ -98,8 +98,8 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 const AD='٠١٢٣٤٥٦٧٨٩';
 const parseNum=s=>Number(s.replace(/[٠-٩]/g,d=>AD.indexOf(d)).replace(/[٫,]/g,'.').replace(/\s/g,''));
 const done=()=>Object.keys(st.ans).length, right=()=>Object.values(st.ans).filter(a=>a.ok).length;
-const RUN=/[(A-Za-z0-9ΩσρπμℓΔηΣ°√φθλεωαβγ][A-Za-z0-9ΩσρπμℓΔηΣ°√φθλεωαβγ²³⁻⁰¹⁴⁵⁶⁷⁸⁹×÷=+−\-\/().,:₀-₉·%>≈∝|½⟹⟵\u0001\u0002 ]*[A-Za-z0-9ΩσρπμℓΔηΣ°√φθλεωαβγ)²³⁻⁰¹⁴⁵⁶⁷⁸⁹%\u0002]|[A-Za-z0-9ΩσρπμℓΔηΣ°√φθλεωαβγ]/g;
-const bx0=s=>s.replace(/<sub>(.*?)<\/sub>/g,'\u0001$1\u0002').replace(/[^\u0600-\u06FF]+/g,m=>{let a=m.match(/^[\s:،.؟=⟹⟵]*/)[0];let z=m.slice(a.length).match(/[\s:،.؟=⟹⟵]*$/)[0];{const c0=m.slice(a.length,m.length-z.length);const o=(c0.match(/\(/g)||[]).length,k=(c0.match(/\)/g)||[]).length;if(o>k&&c0.endsWith('('))z='('+z;if(k>o&&c0.startsWith(')'))a=a+')'}const c=m.slice(a.length,m.length-z.length);return /[A-Za-z0-9\u0001]/.test(c)?a+'<bdi dir="ltr">'+c+'</bdi>'+z:m}).replace(/\u0001/g,'<sub>').replace(/\u0002/g,'</sub>');
+const RUN=/[+−]?[(A-Za-z0-9ΩσρπμℓΔηΣ°√φθλεωαβγ][A-Za-z0-9ΩσρπμℓΔηΣ°√φθλεωαβγ²³⁻⁰¹⁴⁵⁶⁷⁸⁹×÷=+−\-\/().,:₀-₉·%>≈∝|½⟹⟵\u0001\u0002 ]*[A-Za-z0-9ΩσρπμℓΔηΣ°√φθλεωαβγ)²³⁻⁰¹⁴⁵⁶⁷⁸⁹%₀-₉\u0002]|[+−]?[A-Za-z0-9ΩσρπμℓΔηΣ°√φθλεωαβγ]/g;
+const bx0=s=>s.replace(/<sub>(.*?)<\/sub>/g,'\u0001$1\u0002').replace(/[^\u0600-\u06FF]+/g,m=>{let a=m.match(/^[\s:،.؟=⟹⟵]*/)[0];let z=m.slice(a.length).match(/[\s:،.؟=⟹⟵]*$/)[0];{const c0=m.slice(a.length,m.length-z.length);const o=(c0.match(/\(/g)||[]).length,k=(c0.match(/\)/g)||[]).length;if(o>k&&c0.endsWith('('))z='('+z;if(k>o&&c0.startsWith(')'))a=a+')'}const c=m.slice(a.length,m.length-z.length);return /[A-Za-z0-9₀-₉\u0001]/.test(c)?a+'<bdi dir="ltr">'+c+'</bdi>'+z:m}).replace(/\u0001/g,'<sub>').replace(/\u0002/g,'</sub>');
 const bi0=s=>s.replace(/<sub>(.*?)<\/sub>/g,'\u0001$1\u0002').replace(RUN,m=>'<bdi dir="ltr">'+m+'</bdi>').replace(/\u0001/g,'<sub>').replace(/\u0002/g,'</sub>');
 
 const FRA="(?:\\([^()]*(?:\\([^()]*\\)[^()]*)*\\)|[A-Za-z0-9ΩσρπμℓΔηΣ°√φθλεωαβγ²³⁻⁰¹⁴⁵⁶⁷⁸⁹·₀-₉]|\\.(?=\\d)|\\u0001[^\\u0002]*\\u0002)+";
@@ -208,7 +208,7 @@ function home(){
  <div class="m">الأسابيع</div><div class="flt" id="fw"></div><div class="m">عدد الأسئلة</div><div class="flt" id="fc"></div><div class="m">المستوى</div><div class="flt" id="fv"></div>
  <div class="note" id="pn"></div><div class="row"><button class="btn" id="st">ابدأ</button><button class="btn alt" id="bk">الرئيسية</button></div></article>`;
  const pool=()=>{if(mode==='due')return duePool().filter(q=>sel[q._w]&&(lvl==='all'||q.d===lvl));let p=[];avail.forEach(w=>{if(sel[w.n])DATA[w.n].QS.forEach(q=>{if(lvl==='all'||q.d===lvl)p.push(mk(w.n,q))})});return p};
- const mins=()=>Math.max(5,Math.ceil(Math.min(cnt,pool().length||cnt)*1.5));
+ const mins=()=>Math.max(5,Math.round(Math.min(cnt,pool().length||cnt)*90/35/5)*5);
  function upd(){const n=pool().length;$('#pn').textContent=n?`متاح ${n} سؤال بالاختيارات دي.${mode==='exam'?' مدة الامتحان '+mins()+' دقيقة.':''}`:(mode==='due'?'مفيش أسئلة مستحقة للمراجعة دلوقتي 🎉':'اختر أسبوعًا واحدًا على الأقل.');$('#st').disabled=!n;$('#md').textContent=mode==='due'?'الأسئلة اللي غلطت فيها بتتعرض عليك تاني بعد فترات متباعدة لتثبيت المعلومة.':(mode==='exam'?'وقت محدد، وبدون شرح فوري. الشرح بيظهر بعد الإنهاء.':'')}
  tg('fm',[['rand','عشوائي'],['due','مراجعة المستحق ('+nd+')'],['exam','وضع الامتحان']],k=>k===mode,k=>{mode=k;upd()});
  tg('fw',avail.map(w=>[w.n,'الأسبوع '+w.n]),k=>sel[k],k=>{sel[k]=!sel[k];upd()});
