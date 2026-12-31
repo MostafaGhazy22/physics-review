@@ -55,6 +55,13 @@ var CH='https://youtube.com/@engmostafaghazy',V=window.VIDEOS||{},m=document.get
 var k=(/[?&]l=(\d+)-(\d+)/.exec(location.search)||[]).slice(1).join('-'),d=L[k];
 function vid(u){var r=/(?:shorts\/|v=|youtu\.be\/|embed\/|live\/)([\w-]{11})/.exec(u);return r&&r[1]}
 function play(b){var f=document.createElement('iframe');f.className=b.className;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.title='فيديو الدرس';f.src='https://www.youtube.com/embed/'+b.dataset.v+'?autoplay=1&playsinline=1&rel=0';b.replaceWith(f)}
+var key=(/[?&]k=([\w]+)/.exec(location.search)||[])[1],raw=V[k],locked=0;
+// لينكات الدرس متشفّرة، والمفتاح مكتوب جوه الكود المطبوع في المذكرة
+function unlock(){
+ if(typeof raw!=='string'||raw.slice(0,2)!=='x:')return Promise.resolve(raw);
+ locked=1;if(!key||!window.crypto||!crypto.subtle)return Promise.resolve([]);
+ var b=Uint8Array.from(atob(raw.slice(2)),function(c){return c.charCodeAt(0)});
+ return crypto.subtle.digest('SHA-256',new TextEncoder().encode(k+':'+key)).then(function(h){return crypto.subtle.importKey('raw',h,'AES-GCM',false,['decrypt'])}).then(function(q){return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},q,b.slice(12))}).then(function(t){return JSON.parse(new TextDecoder().decode(t))}).catch(function(){return[]})}
 if(!d){
  // كود ناقص أو لينك اتكتب غلط: اختار الدرس بإيدك
  document.getElementById('t').textContent='اختار الدرس';
@@ -63,9 +70,11 @@ if(!d){
  document.title=d.t+' – PHYZIKA Explain';
  document.getElementById('c').textContent=d.c+' · '+d.n;
  document.getElementById('t').textContent=d.t;
- var us=[].concat(V[k]||[]).filter(vid),h='';
+ unlock().then(function(got){
+ var us=[].concat(got||[]).filter(vid),h='';
  if(us.length)h='<section><h2>'+(us.length>1?'فيديوهات الدرس':'فيديو الدرس')+'</h2>'+us.map(function(u){var i=vid(u),s=/shorts\//.test(u);
   return '<button class="v'+(s?'':' wide')+'" data-v="'+i+'" aria-label="شغّل الفيديو" style="background-image:url(https://i.ytimg.com/vi/'+i+'/hqdefault.jpg)" onclick="play(this)"></button><a class="yt" href="https://'+(s?'www.youtube.com/shorts/':'youtu.be/')+i+'">مش شغال؟ افتحه على يوتيوب</a>'}).join('')+'</section>';
+ else if(locked)h='<section class="soon"><b>الفيديو لأصحاب المذكرة</b><p>امسح الكود اللي في أول صفحة من الدرس في مذكرة PHYZIKA Explain.</p></section>';
  else h='<section class="soon"><b>الفيديو قريبًا</b><p>أول ما ينزل هتلاقيه هنا بنفس الكود.</p><a class="go" href="'+CH+'">تابع القناة على يوتيوب</a></section>';
  h+='<section class="zat"><h2>الزتونة</h2><p>'+d.z+'</p></section>';
  h+='<section><h2>أهم القوانين</h2>'+d.l.map(function(x){return '<div class="law" style="direction:rtl;text-align:right;font-size:inherit;color:inherit;overflow:visible"><span class="a">'+x[0]+'</span><div>'+x[1]+'</div>'+(x[2]?'<small>'+x[2]+'</small>':'')+'</div>'}).join('')+'</section>';
@@ -73,6 +82,7 @@ if(!d){
  // قانون أعرض من الشاشة: صغّره لحد ما يدخل
  function fit(){document.querySelectorAll('.law div').forEach(function(e){for(var z=23;e.style.fontSize=z+'px',e.scrollWidth>e.clientWidth&&z>14;)z--})}
  fit();if(document.fonts)document.fonts.ready.then(fit);addEventListener('resize',fit);
+ })
 }
 </script>
 </body>
